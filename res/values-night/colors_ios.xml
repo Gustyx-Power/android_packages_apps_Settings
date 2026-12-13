@@ -21,4 +21,5 @@
     <color name="ios_label_inverse">#FF000000</color>
     <color name="ios_accent_inverse">#FF007AFF</color>
     <color name="ios_chevron">#FF5B5B5F</color>
+    <color name="ios_search_pill_bg">#D91C1C1E</color>
 </resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- iOS style: floating search field at the bottom of the homepage. The container is what
+     SearchFeatureProvider.initSearchToolbar() hides when search is unavailable. -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ios_search_pill_container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:id="@+id/ios_search_pill"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:background="@drawable/ios_search_pill_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/homepage_search">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_homepage_search"
+            android:tint="@color/ios_label_secondary"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:singleLine="true"
+            android:ellipsize="end"
+            android:text="@string/homepage_search"
+            android:textSize="17sp"
+            android:textColor="@color/ios_label_secondary"
+            android:importantForAccessibility="no" />
+    </LinearLayout>
+</FrameLayout>
