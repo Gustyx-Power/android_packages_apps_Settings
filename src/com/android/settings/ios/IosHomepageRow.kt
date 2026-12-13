@@ -7,6 +7,7 @@ package com.android.settings.ios
 
 import android.content.res.ColorStateList
 import android.graphics.Color
+import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
@@ -21,7 +22,7 @@ import com.google.android.material.materialswitch.MaterialSwitch
  *
  * Row data travels in the preference extras so plain XML preferences, injected tiles and
  * [IosHomepagePreference] share one binder:
- * - [EXTRA_GLYPH_COLOR]: `#RRGGBB` tint for the glyph inside the icon tile.
+ * - [EXTRA_GLYPH_COLOR]: tint for the glyph inside the icon tile (color or `#RRGGBB`).
  * - [EXTRA_STATUS]: short status shown before the chevron ("On", a network name, "80%").
  * - [EXTRA_SHOW_SUMMARY]: show the summary line under the title. Otherwise the summary is
  *   only shown for disabled (restricted) rows, where it explains why.
@@ -39,7 +40,7 @@ object IosHomepageRow {
     @JvmStatic
     fun bind(holder: PreferenceViewHolder, preference: Preference) {
         val extras = preference.peekExtras()
-        bindIcon(holder, extras?.getString(EXTRA_GLYPH_COLOR))
+        bindIcon(holder, glyphColor(extras))
 
         val summaryView = holder.findViewById(android.R.id.summary) as? TextView
         val showSummary = !preference.isEnabled ||
@@ -68,7 +69,19 @@ object IosHomepageRow {
             listOfNotNull(preference.title, spoken).filter { it.isNotEmpty() }.joinToString(", ")
     }
 
-    private fun bindIcon(holder: PreferenceViewHolder, glyphColor: String?) {
+    /**
+     * XML `<extra android:value="#RRGGBB">` is parsed as a color and stored as an Int;
+     * a value set from code may be a string.
+     */
+    private fun glyphColor(extras: Bundle?): Int? =
+        @Suppress("DEPRECATION")
+        when (val value = extras?.get(EXTRA_GLYPH_COLOR)) {
+            is Int -> value
+            is CharSequence -> Color.parseColor(value.toString())
+            else -> null
+        }
+
+    private fun bindIcon(holder: PreferenceViewHolder, glyphColor: Int?) {
         val icon = holder.findViewById(android.R.id.icon) as? ImageView ?: return
         val drawable = icon.drawable
         if (drawable is AdaptiveIcon && drawable.numberOfLayers > 1) {
@@ -76,7 +89,7 @@ object IosHomepageRow {
             icon.setImageDrawable(drawable.getDrawable(1))
         }
         icon.imageTintList = when {
-            glyphColor != null -> ColorStateList.valueOf(Color.parseColor(glyphColor))
+            glyphColor != null -> ColorStateList.valueOf(glyphColor)
             drawable is AdaptiveIcon ->
                 ColorStateList.valueOf(icon.context.getColor(R.color.ios_label_secondary))
             else -> null
