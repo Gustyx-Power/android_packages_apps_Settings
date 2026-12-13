@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- iOS style: fixed palette, light -->
+    <color name="ios_bg">#FFF2F2F7</color>
+    <color name="ios_card">#FFFFFFFF</color>
+    <color name="ios_pressed">#FFD1D1D6</color>
+    <color name="ios_tile">#FFE5E5EA</color>
+    <color name="ios_switch_off">#FFE9E9EA</color>
+    <color name="ios_switch_on">#FF34C759</color>
+    <color name="ios_thumb">#FFFFFFFF</color>
+    <color name="ios_label">#FF000000</color>
+    <color name="ios_label_secondary">#FF8E8E93</color>
+    <color name="ios_separator">#FFC6C6C8</color>
+    <color name="ios_accent">#FF007AFF</color>
+    <color name="ios_red">#FFFF3B30</color>
+    <color name="ios_bg_inverse">#FF1C1C1E</color>
+    <color name="ios_label_inverse">#FFFFFFFF</color>
+    <color name="ios_accent_inverse">#FF0A84FF</color>
+</resources>

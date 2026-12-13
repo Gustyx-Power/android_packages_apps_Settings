@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- iOS style: replace the dynamic (Monet) SettingsLib tokens with the fixed
+         palette. Must match the library qualifiers (values-v34, values-night-v34). -->
+    <color name="settingslib_materialColorBackground">@color/ios_bg</color>
+    <color name="settingslib_materialColorError">@color/ios_red</color>
+    <color name="settingslib_materialColorErrorContainer">@color/ios_card</color>
+    <color name="settingslib_materialColorOnBackground">@color/ios_label</color>
+    <color name="settingslib_materialColorOnError">@color/ios_thumb</color>
+    <color name="settingslib_materialColorOnErrorContainer">@color/ios_label</color>
+    <color name="settingslib_materialColorOnPrimary">@color/ios_thumb</color>
+    <color name="settingslib_materialColorOnPrimaryContainer">@color/ios_label</color>
+    <color name="settingslib_materialColorOnPrimaryFixed">@color/ios_label</color>
+    <color name="settingslib_materialColorOnPrimaryFixedVariant">@color/ios_label</color>
+    <color name="settingslib_materialColorOnSecondary">@color/ios_thumb</color>
+    <color name="settingslib_materialColorOnSecondaryContainer">@color/ios_label</color>
+    <color name="settingslib_materialColorOnSecondaryFixed">@color/ios_label</color>
+    <color name="settingslib_materialColorOnSecondaryFixedVariant">@color/ios_label</color>
+    <color name="settingslib_materialColorOnSurface">@color/ios_label</color>
+    <color name="settingslib_materialColorOnSurfaceInverse">@color/ios_label_inverse</color>
+    <color name="settingslib_materialColorOnSurfaceVariant">@color/ios_label_secondary</color>
+    <color name="settingslib_materialColorOnTertiary">@color/ios_thumb</color>
+    <color name="settingslib_materialColorOnTertiaryContainer">@color/ios_label</color>
+    <color name="settingslib_materialColorOnTertiaryFixed">@color/ios_label</color>
+    <color name="settingslib_materialColorOnTertiaryFixedVariant">@color/ios_label</color>
+    <color name="settingslib_materialColorOutline">@color/ios_separator</color>
+    <color name="settingslib_materialColorOutlineVariant">@color/ios_separator</color>
+    <color name="settingslib_materialColorPrimary">@color/ios_accent</color>
+    <color name="settingslib_materialColorPrimaryContainer">@color/ios_card</color>
+    <color name="settingslib_materialColorPrimaryFixed">@color/ios_accent</color>
+    <color name="settingslib_materialColorPrimaryFixedDim">@color/ios_accent</color>
+    <color name="settingslib_materialColorPrimaryInverse">@color/ios_accent_inverse</color>
+    <color name="settingslib_materialColorSecondary">@color/ios_label_secondary</color>
+    <color name="settingslib_materialColorSecondaryContainer">@color/ios_switch_off</color>
+    <color name="settingslib_materialColorSecondaryFixed">@color/ios_label_secondary</color>
+    <color name="settingslib_materialColorSecondaryFixedDim">@color/ios_label_secondary</color>
+    <color name="settingslib_materialColorSurface">@color/ios_bg</color>
+    <color name="settingslib_materialColorSurfaceBright">@color/ios_card</color>
+    <color name="settingslib_materialColorSurfaceContainer">@color/ios_bg</color>
+    <color name="settingslib_materialColorSurfaceContainerHigh">@color/ios_pressed</color>
+    <color name="settingslib_materialColorSurfaceContainerHighest">@color/ios_switch_off</color>
+    <color name="settingslib_materialColorSurfaceContainerLow">@color/ios_bg</color>
+    <color name="settingslib_materialColorSurfaceContainerLowest">@color/ios_bg</color>
+    <color name="settingslib_materialColorSurfaceDim">@color/ios_bg</color>
+    <color name="settingslib_materialColorSurfaceInverse">@color/ios_bg_inverse</color>
+    <color name="settingslib_materialColorSurfaceVariant">@color/ios_switch_off</color>
+    <color name="settingslib_materialColorTertiary">@color/ios_switch_on</color>
+    <color name="settingslib_materialColorTertiaryContainer">@color/ios_card</color>
+    <color name="settingslib_materialColorTertiaryFixed">@color/ios_switch_on</color>
+    <color name="settingslib_materialColorTertiaryFixedDim">@color/ios_switch_on</color>
+</resources>
