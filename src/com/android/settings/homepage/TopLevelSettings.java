@@ -394,7 +394,7 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
         }
 
         return SettingsThemeHelper.isExpressiveTheme(context)
-                ? R.xml.top_level_settings_expressive
+                ? R.xml.top_level_settings_ios // iOS style
                 : R.xml.top_level_settings;
     }
 

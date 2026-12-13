@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Homepage row that opens the mobile network (SIM) list. [CHAR LIMIT=40] -->
+    <string name="ios_cellular_title">Cellular</string>
+    <!-- Homepage row that opens hotspot and tethering settings. [CHAR LIMIT=40] -->
+    <string name="ios_personal_hotspot_title">Personal Hotspot</string>
+    <!-- Homepage row that opens the remaining network settings (VPN, private DNS, ...). [CHAR LIMIT=40] -->
+    <string name="ios_other_networks_title">Other networks</string>
+    <!-- Homepage row that opens display settings. [CHAR LIMIT=40] -->
+    <string name="ios_display_brightness_title">Display &amp; Brightness</string>
+</resources>
