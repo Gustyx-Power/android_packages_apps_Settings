@@ -5,7 +5,8 @@
 -->
 <!-- iOS style: homepage row. Keeps every view id that HomepagePreferenceLayoutHelper binds
      (icon_frame, text_frame, alert_*). IosHomepageRow fills ios_status, ios_switch and
-     ios_chevron. -->
+     ios_chevron. The card background does not pad the row, so the 16dp inner spacing on
+     both sides lives here (as in homepage_preference_expressive). -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -21,7 +22,8 @@
     <FrameLayout
         android:id="@+id/icon_frame"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp">
 
         <androidx.preference.internal.PreferenceImageView
             android:id="@android:id/icon"
@@ -129,12 +131,14 @@
         android:id="@+id/ios_switch"
         android:theme="@style/Theme.Material3.DynamicColors.DayNight"
         style="@style/SettingslibSwitchStyle.Expressive"
+        android:layout_marginEnd="16dp"
         android:visibility="gone" />
 
     <ImageView
         android:id="@+id/ios_chevron"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginEnd="16dp"
         android:src="@drawable/ios_chevron"
         android:importantForAccessibility="no" />
 
