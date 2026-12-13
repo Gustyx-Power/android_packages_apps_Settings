@@ -1,0 +1,39 @@
+//
+// SPDX-FileCopyrightText: 2025-2026 Kyant
+// SPDX-License-Identifier: Apache-2.0
+//
+
+package {
+    default_applicable_licenses: ["Settings_backdrop_license"],
+}
+
+license {
+    name: "Settings_backdrop_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: [
+        "backdrop/LICENSE",
+        "shapes/LICENSE",
+    ],
+}
+
+android_library {
+    name: "SettingsBackdrop",
+    srcs: [
+        "backdrop/src/main/java/**/*.kt",
+        "shapes/src/commonMain/kotlin/**/*.kt",
+    ],
+    manifest: "AndroidManifest.xml",
+    static_libs: [
+        "androidx.annotation_annotation",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.compose.ui_ui-graphics",
+        "jetbrains-annotations",
+    ],
+    kotlincflags: ["-Xcontext-parameters"],
+    sdk_version: "current",
+    min_sdk_version: "31",
+    visibility: ["//packages/apps/Settings:__pkg__"],
+}
