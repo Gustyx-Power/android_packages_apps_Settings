@@ -101,6 +101,7 @@ android_library {
         "FingerprintManagerInteractor",
         "MediaDrmSettingsFlagsLib",
         "Settings-change-ids",
+        "SettingsBackdrop",
         "SettingsLib",
         "SettingsLibActivityEmbedding",
         "SettingsLibService",
