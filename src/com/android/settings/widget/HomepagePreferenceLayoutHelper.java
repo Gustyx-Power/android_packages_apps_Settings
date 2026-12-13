@@ -24,6 +24,7 @@ import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
 import com.android.settings.flags.Flags;
+import com.android.settings.ios.IosHomepageRow;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
 /** Helper for homepage preference to manage layout. */
@@ -39,6 +40,7 @@ public class HomepagePreferenceLayoutHelper {
     private int mIconPaddingStart = -1;
     private int mTextPaddingStart = -1;
     private int mAlertValue = -1;
+    private final Preference mPreference; // iOS style
 
     /** The interface for managing preference layouts on homepage */
     public interface HomepagePreferenceLayout {
@@ -47,9 +49,10 @@ public class HomepagePreferenceLayoutHelper {
     }
 
     public HomepagePreferenceLayoutHelper(Preference preference) {
+        mPreference = preference; // iOS style
         preference.setLayoutResource(
                 SettingsThemeHelper.isExpressiveTheme(preference.getContext())
-                        ? R.layout.homepage_preference_expressive
+                        ? R.layout.homepage_preference_ios // iOS style
                         : R.layout.homepage_preference);
     }
 
@@ -115,5 +118,8 @@ public class HomepagePreferenceLayoutHelper {
         setIconPaddingStart(mIconPaddingStart);
         setTextPaddingStart(mTextPaddingStart);
         setAlert(mAlertValue);
+        if (SettingsThemeHelper.isExpressiveTheme(holder.itemView.getContext())) {
+            IosHomepageRow.bind(holder, mPreference); // iOS style
+        }
     }
 }

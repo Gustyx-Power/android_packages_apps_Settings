@@ -20,4 +20,5 @@
     <color name="ios_bg_inverse">#FFF2F2F7</color>
     <color name="ios_label_inverse">#FF000000</color>
     <color name="ios_accent_inverse">#FF007AFF</color>
+    <color name="ios_chevron">#FF5B5B5F</color>
 </resources>
