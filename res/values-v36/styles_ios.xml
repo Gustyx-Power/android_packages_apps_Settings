@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- iOS style: overrides the SettingsLib style of the same name, which both the
+         preference switch (?expressiveSwitchStyle) and SettingslibMainSwitchStyle.Expressive
+         use. Green track, no outline, and a full-size white thumb: the check-mark icon is
+         kept only for its size and tinted transparent. -->
+    <style name="SettingslibSwitchStyle.Expressive" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minWidth">@dimen/settingslib_expressive_space_medium4</item>
+        <item name="android:background">@null</item>
+        <item name="android:clickable">false</item>
+        <item name="android:focusable">false</item>
+        <item name="thumbIcon">@drawable/settingslib_expressive_switch_thumb_icon</item>
+        <item name="thumbIconTint">@android:color/transparent</item>
+        <item name="thumbTint">@color/ios_switch_thumb</item>
+        <item name="trackTint">@color/ios_switch_track</item>
+        <item name="trackDecorationTint">@android:color/transparent</item>
+    </style>
+</resources>
