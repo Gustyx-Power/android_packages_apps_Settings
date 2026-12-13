@@ -51,6 +51,7 @@ import com.android.settings.accessibility.AccessibilityFragmentUtils;
 import com.android.settings.core.InstrumentedPreferenceFragment;
 import com.android.settings.core.instrumentation.InstrumentedDialogFragment;
 import com.android.settings.flags.Flags;
+import com.android.settings.ios.IosGroupDividerDecoration;
 import com.android.settings.restriction.UserRestrictionBindingHelper;
 import com.android.settings.support.actionbar.HelpResourceProvider;
 import com.android.settings.widget.HighlightablePreferenceGroupAdapter;
@@ -63,6 +64,7 @@ import com.android.settingslib.preference.PreferenceScreenBindingHelper;
 import com.android.settingslib.preference.PreferenceScreenCreator;
 import com.android.settingslib.search.Indexable;
 import com.android.settingslib.widget.LayoutPreference;
+import com.android.settingslib.widget.SettingsThemeHelper;
 
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.setupcompat.util.WizardManagerHelper;
@@ -179,7 +181,18 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
         RecyclerView recyclerView =
                 super.onCreateRecyclerView(inflater, parent, savedInstanceState);
         recyclerView.setFocusable(false);
+        // iOS style: hairlines between rows of a group.
+        if (SettingsThemeHelper.isExpressiveTheme(recyclerView.getContext())) {
+            recyclerView.addItemDecoration(
+                    new IosGroupDividerDecoration(recyclerView.getContext()));
+        }
         return AccessibilityFragmentUtils.addCollectionInfoToAccessibilityDelegate(recyclerView);
+    }
+
+    // iOS style: rows of a group touch; IosGroupDividerDecoration separates them.
+    @Override
+    protected boolean isPreferenceSpacingEnabled() {
+        return false;
     }
 
     @Override

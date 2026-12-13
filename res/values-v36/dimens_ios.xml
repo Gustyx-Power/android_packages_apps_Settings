@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- iOS style: outer radius of grouped cards (SettingsLib default is 20dp). -->
+    <dimen name="settingslib_preference_corner_radius">26dp</dimen>
+</resources>
