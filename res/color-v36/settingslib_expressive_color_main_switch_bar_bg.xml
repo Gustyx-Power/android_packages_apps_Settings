@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- iOS style: overrides the SettingsLib color of the same name. The main switch bar is a
+     regular card in every state; a disabled bar only dims its text and switch. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/ios_card" />
+</selector>
