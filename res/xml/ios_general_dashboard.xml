@@ -12,9 +12,11 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="ios_general_intro"
         android:order="-410">
+        <!-- The AndroidX-only title keeps this decorative heading from shadowing the
+             PreferenceScreen title in the platform search index. -->
         <com.android.settings.ios.IosPageHeaderPreference
             android:key="ios_page_header_general"
-            android:title="@string/general_category_title"
+            settings:title="@string/general_category_title"
             android:summary="@string/ios_general_description"
             android:icon="@drawable/ios_glyph_general"
             settings:searchable="false" />

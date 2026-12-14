@@ -168,6 +168,11 @@ public class SystemDashboardFragment extends DashboardFragment {
         return R.xml.system_dashboard_fragment;
     }
 
+    /** Whether About and Storage are nested under General on this device. */
+    public static boolean usesGeneralDashboard(Context context) {
+        return getResId(context) == R.xml.ios_general_dashboard;
+    }
+
     /**
      * For Search.
      */

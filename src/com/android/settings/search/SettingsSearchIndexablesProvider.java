@@ -69,9 +69,11 @@ import com.android.settings.SettingsActivity;
 import com.android.settings.dashboard.CategoryManager;
 import com.android.settings.dashboard.DashboardFeatureProvider;
 import com.android.settings.dashboard.DashboardFragmentRegistry;
+import com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment;
 import com.android.settings.flags.Flags;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.slices.SettingsSliceProvider;
+import com.android.settings.system.SystemDashboardFragment;
 import com.android.settingslib.drawer.ActivityTile;
 import com.android.settingslib.drawer.DashboardCategory;
 import com.android.settingslib.drawer.Tile;
@@ -247,6 +249,16 @@ public class SettingsSearchIndexablesProvider extends PreferenceSearchIndexables
                         .add(SearchIndexablesContract.SiteMapColumns.CHILD_CLASS, childClass)
                         .add(SearchIndexablesContract.SiteMapColumns.CHILD_TITLE, childTitle);
             }
+        }
+
+        if (SystemDashboardFragment.usesGeneralDashboard(context)) {
+            // Search targets the full Android page. Its title differs from the About tile,
+            // so let the indexer resolve both screen titles from their classes.
+            cursor.newRow()
+                    .add(SearchIndexablesContract.SiteMapColumns.PARENT_CLASS,
+                            SystemDashboardFragment.class.getName())
+                    .add(SearchIndexablesContract.SiteMapColumns.CHILD_CLASS,
+                            MyDeviceInfoFragment.class.getName());
         }
 
         // Loop through custom site map registry to build additional SiteMapPairs
