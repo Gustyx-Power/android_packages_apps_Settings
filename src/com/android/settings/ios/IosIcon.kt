@@ -59,6 +59,8 @@ object IosIcon {
         // The profile uses its own layout with a full-color user photo.
         if (preference is IosProfilePreference) return
 
+        // A recycled ImageView may retain the tint applied to a previous provider icon.
+        icon.imageTintList = null
         val spec = tiles[preference.key]
         icon.backgroundTintList =
             icon.context.getColorStateList(spec?.color ?: R.color.ios_icon_gray)
