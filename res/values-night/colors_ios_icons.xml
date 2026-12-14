@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <color name="ios_icon_orange">#FF9F0A</color>
+    <color name="ios_icon_blue">#0A84FF</color>
+    <color name="ios_icon_green">#30D158</color>
+    <color name="ios_icon_red">#FF453A</color>
+    <color name="ios_icon_pink">#FF375F</color>
+    <color name="ios_icon_indigo">#5E5CE6</color>
+    <color name="ios_icon_purple">#BF5AF2</color>
+    <color name="ios_icon_sky">#15AFE2</color>
+    <color name="ios_icon_gray">#8E8E93</color>
+</resources>

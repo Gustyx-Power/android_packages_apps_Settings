@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M4.4 3H17.8Q21.3 3 21.3 6.5V7H19V6.6Q19 5.25 17.6 5.25H4.6Q3.2 5.25 3.2 6.6V13Q3.2 14.35 4.6 14.35H11.8V17.1H10.7L11.08 18.82H11.8V21H5.65C4.2 21 4.2 18.82 5.65 18.82H7.8L8.14 17.1H4.4Q.9 17.1 .9 13.6V6.5Q.9 3 4.4 3Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M16 8.65H20.6Q23 8.65 23 11.05V19.5Q23 21.9 20.6 21.9H16Q13.6 21.9 13.6 19.5V11.05Q13.6 8.65 16 8.65ZM17.3 18.7C16.07 18.7 16.07 20.35 17.3 20.35H19.3C20.53 20.35 20.53 18.7 19.3 18.7Z" />
+</vector>

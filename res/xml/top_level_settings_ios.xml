@@ -6,7 +6,7 @@
 <!-- iOS style: homepage. Every key of top_level_settings_expressive.xml stays here (search,
      deep links, two-pane highlight and tile injection depend on them), including the empty
      category keys that injected tiles group into. Only grouping, order, a few titles and
-     the icons change. Rows carry ios_glyph_color for IosHomepageRow. -->
+     the icons change. IosIcon uses the preference key to style each row. -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
@@ -33,9 +33,7 @@
             android:key="top_level_ios_airplane"
             android:order="-90"
             android:title="@string/airplane_mode"
-            settings:controller="com.android.settings.ios.homepage.IosAirplaneModeController">
-            <extra android:name="ios_glyph_color" android:value="#FF9500"/>
-        </com.android.settings.ios.IosHomepagePreference>
+            settings:controller="com.android.settings.ios.homepage.IosAirplaneModeController"/>
 
         <com.android.settings.ios.IosHomepagePreference
             android:fragment="com.android.settings.network.NetworkProviderSettings"
@@ -43,9 +41,7 @@
             android:key="top_level_ios_wifi"
             android:order="-80"
             android:title="@string/wifi_settings"
-            settings:controller="com.android.settings.ios.homepage.IosWifiEntryController">
-            <extra android:name="ios_glyph_color" android:value="#0A84FF"/>
-        </com.android.settings.ios.IosHomepagePreference>
+            settings:controller="com.android.settings.ios.homepage.IosWifiEntryController"/>
 
         <com.android.settings.ios.IosHomepagePreference
             android:fragment="com.android.settings.connecteddevice.BluetoothDashboardFragment"
@@ -53,9 +49,7 @@
             android:key="top_level_ios_bluetooth"
             android:order="-70"
             android:title="@string/bluetooth_settings"
-            settings:controller="com.android.settings.ios.homepage.IosBluetoothEntryController">
-            <extra android:name="ios_glyph_color" android:value="#0A84FF"/>
-        </com.android.settings.ios.IosHomepagePreference>
+            settings:controller="com.android.settings.ios.homepage.IosBluetoothEntryController"/>
 
         <com.android.settings.ios.IosHomepagePreference
             android:fragment="com.android.settings.network.MobileNetworkListFragment"
@@ -63,9 +57,7 @@
             android:key="top_level_ios_cellular"
             android:order="-60"
             android:title="@string/ios_cellular_title"
-            settings:controller="com.android.settings.ios.homepage.IosCellularEntryController">
-            <extra android:name="ios_glyph_color" android:value="#30D158"/>
-        </com.android.settings.ios.IosHomepagePreference>
+            settings:controller="com.android.settings.ios.homepage.IosCellularEntryController"/>
 
         <com.android.settings.ios.IosHomepagePreference
             android:fragment="com.android.settings.network.tether.TetherSettings"
@@ -73,9 +65,7 @@
             android:key="top_level_ios_hotspot"
             android:order="-50"
             android:title="@string/ios_personal_hotspot_title"
-            settings:controller="com.android.settings.ios.homepage.IosHotspotEntryController">
-            <extra android:name="ios_glyph_color" android:value="#30D158"/>
-        </com.android.settings.ios.IosHomepagePreference>
+            settings:controller="com.android.settings.ios.homepage.IosHotspotEntryController"/>
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.network.NetworkDashboardFragment"
@@ -85,9 +75,7 @@
             android:title="@string/ios_other_networks_title"
             android:summary="@string/summary_placeholder"
             settings:highlightableMenuKey="@string/menu_key_network"
-            settings:controller="com.android.settings.network.TopLevelNetworkEntryPreferenceController">
-            <extra android:name="ios_glyph_color" android:value="#0A84FF"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:controller="com.android.settings.network.TopLevelNetworkEntryPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.connecteddevice.ConnectedDeviceDashboardFragment"
@@ -97,9 +85,7 @@
             android:title="@string/connected_devices_dashboard_title"
             android:summary="@string/connected_devices_dashboard_default_summary"
             settings:highlightableMenuKey="@string/menu_key_connected_devices"
-            settings:controller="com.android.settings.connecteddevice.TopLevelConnectedDevicesPreferenceController">
-            <extra android:name="ios_glyph_color" android:value="#0A84FF"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:controller="com.android.settings.connecteddevice.TopLevelConnectedDevicesPreferenceController"/>
 
         <com.android.settings.ios.IosHomepagePreference
             android:fragment="com.android.settings.fuelgauge.batteryusage.PowerUsageSummary"
@@ -108,9 +94,7 @@
             android:order="-20"
             android:title="@string/power_usage_summary_title"
             settings:highlightableMenuKey="@string/menu_key_battery"
-            settings:controller="com.android.settings.ios.homepage.IosBatteryEntryController">
-            <extra android:name="ios_glyph_color" android:value="#30D158"/>
-        </com.android.settings.ios.IosHomepagePreference>
+            settings:controller="com.android.settings.ios.homepage.IosBatteryEntryController"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
@@ -124,9 +108,7 @@
             android:order="-60"
             android:title="@string/general_category_title"
             android:summary="@string/system_dashboard_summary"
-            settings:highlightableMenuKey="@string/menu_key_system">
-            <extra android:name="ios_glyph_color" android:value="#8E8E93"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:highlightableMenuKey="@string/menu_key_system"/>
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.accessibility.AccessibilitySettings"
@@ -136,9 +118,7 @@
             android:title="@string/accessibility_settings"
             android:summary="@string/accessibility_settings_summary"
             settings:highlightableMenuKey="@string/menu_key_accessibility"
-            settings:controller="com.android.settings.accessibility.TopLevelAccessibilityPreferenceController">
-            <extra android:name="ios_glyph_color" android:value="#0A84FF"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:controller="com.android.settings.accessibility.TopLevelAccessibilityPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.DisplaySettings"
@@ -148,9 +128,7 @@
             android:title="@string/ios_display_brightness_title"
             android:summary="@string/display_dashboard_summary"
             settings:highlightableMenuKey="@string/menu_key_display"
-            settings:controller="com.android.settings.display.TopLevelDisplayPreferenceController">
-            <extra android:name="ios_glyph_color" android:value="#0A84FF"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:controller="com.android.settings.display.TopLevelDisplayPreferenceController"/>
 
         <com.android.settings.widget.RestrictedHomepagePreference
             android:icon="@drawable/ic_settings_wallpaper_expressive"
@@ -159,9 +137,7 @@
             android:title="@string/wallpaper_settings_title"
             android:summary="@string/wallpaper_dashboard_summary"
             settings:highlightableMenuKey="@string/menu_key_wallpaper"
-            settings:controller="com.android.settings.display.TopLevelWallpaperPreferenceController">
-            <extra android:name="ios_glyph_color" android:value="#64D2FF"/>
-        </com.android.settings.widget.RestrictedHomepagePreference>
+            settings:controller="com.android.settings.display.TopLevelWallpaperPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.communal.CommunalDashboardFragment"
@@ -171,9 +147,7 @@
             android:title="@string/communal_settings_title"
             android:summary="@string/communal_settings_summary"
             settings:highlightableMenuKey="@string/menu_key_communal"
-            settings:controller="com.android.settings.communal.CommunalPreferenceController">
-            <extra android:name="ios_glyph_color" android:value="#5E5CE6"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:controller="com.android.settings.communal.CommunalPreferenceController"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
@@ -187,9 +161,7 @@
             android:order="-50"
             android:title="@string/configure_notification_settings"
             android:summary="@string/notification_dashboard_summary"
-            settings:highlightableMenuKey="@string/menu_key_notifications">
-            <extra android:name="ios_glyph_color" android:value="#FF453A"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:highlightableMenuKey="@string/menu_key_notifications"/>
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.notification.SoundSettings"
@@ -198,9 +170,7 @@
             android:order="-40"
             android:title="@string/sound_settings"
             android:summary="@string/sound_dashboard_summary"
-            settings:highlightableMenuKey="@string/menu_key_sound">
-            <extra android:name="ios_glyph_color" android:value="#FF375F"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:highlightableMenuKey="@string/menu_key_sound"/>
 
         <com.android.settings.widget.RestrictedHomepagePreference
             android:fragment="com.android.settings.notification.modes.ZenModesListFragment"
@@ -210,9 +180,7 @@
             android:title="@string/zen_modes_list_title"
             settings:useAdminDisabledSummary="true"
             settings:highlightableMenuKey="@string/menu_key_priority_modes"
-            settings:controller="com.android.settings.notification.modes.ZenModesLinkPreferenceController">
-            <extra android:name="ios_glyph_color" android:value="#5E5CE6"/>
-        </com.android.settings.widget.RestrictedHomepagePreference>
+            settings:controller="com.android.settings.notification.modes.ZenModesLinkPreferenceController"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
@@ -226,9 +194,7 @@
             android:order="-60"
             android:title="@string/apps_dashboard_title"
             android:summary="@string/app_and_notification_dashboard_summary"
-            settings:highlightableMenuKey="@string/menu_key_apps">
-            <extra android:name="ios_glyph_color" android:value="#BF5AF2"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:highlightableMenuKey="@string/menu_key_apps"/>
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.deviceinfo.StorageDashboardFragment"
@@ -238,9 +204,7 @@
             android:title="@string/storage_settings"
             android:summary="@string/summary_placeholder"
             settings:highlightableMenuKey="@string/menu_key_storage"
-            settings:controller="com.android.settings.deviceinfo.TopLevelStoragePreferenceController">
-            <extra android:name="ios_glyph_color" android:value="#8E8E93"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:controller="com.android.settings.deviceinfo.TopLevelStoragePreferenceController"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
@@ -254,9 +218,7 @@
             android:title="@string/safety_center_title"
             android:summary="@string/safety_center_summary"
             settings:highlightableMenuKey="@string/menu_key_safety_center"
-            settings:controller="com.android.settings.safetycenter.TopLevelSafetyCenterEntryPreferenceController">
-            <extra android:name="ios_glyph_color" android:value="#0A84FF"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:controller="com.android.settings.safetycenter.TopLevelSafetyCenterEntryPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.security.SecuritySettings"
@@ -266,9 +228,7 @@
             android:title="@string/security_settings_title"
             android:summary="@string/security_dashboard_summary"
             settings:highlightableMenuKey="@string/menu_key_security"
-            settings:controller="com.android.settings.security.TopLevelSecurityEntryPreferenceController">
-            <extra android:name="ios_glyph_color" android:value="#0A84FF"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:controller="com.android.settings.security.TopLevelSecurityEntryPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.privacy.PrivacyDashboardFragment"
@@ -278,9 +238,7 @@
             android:title="@string/privacy_dashboard_title"
             android:summary="@string/privacy_dashboard_summary"
             settings:highlightableMenuKey="@string/menu_key_privacy"
-            settings:controller="com.android.settings.privacy.TopLevelPrivacyEntryPreferenceController">
-            <extra android:name="ios_glyph_color" android:value="#0A84FF"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:controller="com.android.settings.privacy.TopLevelPrivacyEntryPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.location.LocationSettings"
@@ -290,9 +248,7 @@
             android:title="@string/location_settings_title"
             android:summary="@string/location_settings_loading_app_permission_stats"
             settings:highlightableMenuKey="@string/menu_key_location"
-            settings:controller="com.android.settings.location.TopLevelLocationPreferenceController">
-            <extra android:name="ios_glyph_color" android:value="#0A84FF"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:controller="com.android.settings.location.TopLevelLocationPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
             android:key="top_level_emergency"
@@ -302,9 +258,7 @@
             android:order="10"
             android:fragment="com.android.settings.emergency.EmergencyDashboardFragment"
             settings:isPreferenceVisible="@bool/config_show_emergency_settings"
-            settings:highlightableMenuKey="@string/menu_key_emergency">
-            <extra android:name="ios_glyph_color" android:value="#FF453A"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:highlightableMenuKey="@string/menu_key_emergency"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
@@ -324,9 +278,7 @@
             android:title="@string/about_settings"
             android:summary="@string/summary_placeholder"
             settings:highlightableMenuKey="@string/menu_key_about_device"
-            settings:controller="com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController">
-            <extra android:name="ios_glyph_color" android:value="#8E8E93"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:controller="com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController"/>
 
         <!-- TODO(b/460772532): Set highlightableMenuKey to menu_key_accounts once this screen
                 is ready to display user's accounts instead of AccountDashboardFragment. -->
@@ -338,9 +290,7 @@
             android:title="@string/accounts_and_backup_title"
             android:summary="@string/accounts_and_backup_summary"
             settings:highlightableMenuKey="@string/menu_key_accounts_and_backup"
-            settings:controller="com.android.settings.backup.TopLevelAccountsAndBackupEntryPreferenceController">
-            <extra android:name="ios_glyph_color" android:value="#8E8E93"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:controller="com.android.settings.backup.TopLevelAccountsAndBackupEntryPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
             android:key="top_level_supervision"
@@ -349,9 +299,7 @@
             android:icon="@drawable/ic_account_child_invert_expressive"
             android:order="-20"
             settings:highlightableMenuKey="@string/menu_key_supervision"
-            settings:controller="com.android.settings.supervision.TopLevelSupervisionPreferenceController">
-            <extra android:name="ios_glyph_color" android:value="#FF9F0A"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:controller="com.android.settings.supervision.TopLevelSupervisionPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
             android:icon="@drawable/ic_help_expressive"
@@ -360,8 +308,6 @@
             android:title="@string/page_tab_title_support"
             android:summary="@string/support_summary"
             settings:highlightableMenuKey="@string/menu_key_support"
-            settings:controller="com.android.settings.support.SupportPreferenceController">
-            <extra android:name="ios_glyph_color" android:value="#0A84FF"/>
-        </com.android.settings.widget.HomepagePreference>
+            settings:controller="com.android.settings.support.SupportPreferenceController"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 </PreferenceScreen>
