@@ -1,0 +1,162 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Gustyx-Power
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.android.settings.ios
+
+import android.view.View
+import android.view.ViewGroup
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableIntState
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.unit.dp
+import androidx.core.widget.NestedScrollView
+import com.android.settings.R
+import com.kyant.backdrop.backdrops.rememberCanvasBackdrop
+import com.kyant.backdrop.drawBackdrop
+import com.kyant.backdrop.effects.blur
+import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.effects.vibrancy
+import com.kyant.shapes.Capsule
+
+/**
+ * Liquid glass behind a homepage view.
+ *
+ * The glass is a ComposeView placed just below the target in the container's drawing order. It
+ * redraws the scrolling list through a Backdrop canvas backdrop, so the fragments and containers
+ * stay as they are, and the target keeps its clicks and accessibility.
+ */
+object IosGlass {
+
+    enum class Style {
+        SEARCH,
+        HEADER,
+    }
+
+    /** Adds the glass behind [target] in [container] and keeps it on the target's bounds. */
+    fun attachBehind(
+        target: View,
+        source: NestedScrollView,
+        container: ViewGroup,
+        id: Int,
+        style: Style,
+    ): ComposeView {
+        var anchor = target
+        while (anchor.parent !== container) anchor = anchor.parent as View
+
+        // The glass samples the list; bump this whenever the list moves or relayouts.
+        val revision = mutableIntStateOf(0)
+        source.viewTreeObserver.addOnScrollChangedListener { revision.intValue++ }
+        source.viewTreeObserver.addOnGlobalLayoutListener { revision.intValue++ }
+
+        val glass =
+            ComposeView(container.context).apply {
+                this.id = id
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                setViewCompositionStrategy(
+                    ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed
+                )
+                setContent { GlassContent(source, revision, style) }
+            }
+        container.addView(glass, container.indexOfChild(anchor), ViewGroup.LayoutParams(0, 0))
+
+        val targetLocation = IntArray(2)
+        val containerLocation = IntArray(2)
+        val follow =
+            View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                target.getLocationInWindow(targetLocation)
+                container.getLocationInWindow(containerLocation)
+                val params = glass.layoutParams
+                if (params.width != target.width || params.height != target.height) {
+                    params.width = target.width
+                    params.height = target.height
+                    glass.layoutParams = params
+                }
+                glass.translationX = (targetLocation[0] - containerLocation[0]).toFloat()
+                glass.translationY = (targetLocation[1] - containerLocation[1]).toFloat()
+                revision.intValue++
+            }
+        target.addOnLayoutChangeListener(follow)
+        container.addOnLayoutChangeListener(follow)
+        return glass
+    }
+}
+
+@Composable
+private fun GlassContent(
+    source: NestedScrollView,
+    revision: MutableIntState,
+    style: IosGlass.Style,
+) {
+    val dark = isSystemInDarkTheme()
+    val glassPosition = remember { FloatArray(2) }
+    val sourcePosition = remember { IntArray(2) }
+    val backdrop = rememberCanvasBackdrop {
+        revision.intValue // Redraw when the list scrolls or relayouts.
+        source.getLocationInWindow(sourcePosition)
+        drawIntoCanvas { canvas ->
+            val native = canvas.nativeCanvas
+            native.save()
+            // View.draw() skips the scroll offset its parent normally applies.
+            native.translate(
+                sourcePosition[0] - glassPosition[0],
+                sourcePosition[1] - glassPosition[1] - source.scrollY,
+            )
+            source.draw(native)
+            native.restore()
+        }
+    }
+    val positioned =
+        Modifier.fillMaxSize().onGloballyPositioned {
+            val position = it.positionInWindow()
+            glassPosition[0] = position.x
+            glassPosition[1] = position.y
+        }
+    val glass =
+        when (style) {
+            IosGlass.Style.SEARCH -> {
+                // Values of the spike the owner reviewed.
+                val surface = Color.White.copy(alpha = if (dark) 0.08f else 0.35f)
+                positioned.drawBackdrop(
+                    backdrop = backdrop,
+                    shape = { Capsule() },
+                    effects = {
+                        vibrancy()
+                        blur(4.dp.toPx())
+                        lens(16.dp.toPx(), 32.dp.toPx())
+                    },
+                    onDrawSurface = { drawRect(surface) },
+                )
+            }
+            IosGlass.Style.HEADER -> {
+                val surface = colorResource(R.color.ios_bg).copy(alpha = 0.7f)
+                positioned.drawBackdrop(
+                    backdrop = backdrop,
+                    shape = { RectangleShape },
+                    effects = {
+                        vibrancy()
+                        blur(12.dp.toPx())
+                    },
+                    highlight = null,
+                    shadow = null,
+                    onDrawSurface = { drawRect(surface) },
+                )
+            }
+        }
+    Box(glass)
+}

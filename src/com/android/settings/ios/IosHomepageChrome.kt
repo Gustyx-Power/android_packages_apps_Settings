@@ -7,6 +7,7 @@ package com.android.settings.ios
 
 import android.app.settings.SettingsEnums
 import android.graphics.Typeface
+import android.os.Build
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -116,11 +117,19 @@ object IosHomepageChrome {
                         dp(SEARCH_BOTTOM_MARGIN_DP))
                 },
         )
+        val pill = search.findViewById<View>(R.id.ios_search_pill)
         FeatureFactory.featureFactory.searchFeatureProvider.initSearchToolbar(
             activity,
-            search.findViewById(R.id.ios_search_pill),
+            pill,
             SettingsEnums.SETTINGS_HOMEPAGE,
         )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            // The pill keeps clicks and TalkBack; the glass behind it replaces its tint.
+            IosGlass.attachBehind(pill, scroll, container, R.id.ios_search_glass,
+                    IosGlass.Style.SEARCH)
+                .visibility = search.visibility
+            pill.background = null
+        }
 
         // Let the last rows scroll above the floating field.
         scroll.clipToPadding = false

@@ -132,6 +132,9 @@ android_library {
         // Lineage dependencies
         "org.lineageos.platform.internal",
         "LineagePreferenceLib",
+
+        // iOS style: liquid glass (libs/backdrop)
+        "SettingsBackdrop",
     ],
 
     plugins: [
