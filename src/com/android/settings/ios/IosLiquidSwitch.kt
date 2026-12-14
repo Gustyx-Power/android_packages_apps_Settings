@@ -118,22 +118,19 @@ class IosLiquidSwitch : MaterialSwitch {
         super.setChecked(checked)
         if (!ready) return
         if (pendingState == checked) pendingState = null
-        if (!changed || tracking) return
-        if (isAttachedToWindow && isLaidOut && isShown) {
-            // Like LiquidToggle.animateToValue: the thumb swells into glass while it slides.
-            press.target = 1f
-            thumbScaleX.target = PRESSED_SCALE
-            thumbScaleY.target = PRESSED_SCALE
-            releaseWhenSettled = true
-            invalidate()
-        } else {
+        if (!changed) return
+        if (!isAttachedToWindow || !isLaidOut || !isShown) {
+            // A row bound off screen (RecyclerView pool) shows its state without animation.
             settle()
+            return
         }
-    }
-
-    override fun jumpDrawablesToCurrentState() {
-        super.jumpDrawablesToCurrentState()
-        if (ready) settle()
+        if (tracking) return
+        // Like LiquidToggle.animateToValue: the thumb swells into glass while it slides.
+        press.target = 1f
+        thumbScaleX.target = PRESSED_SCALE
+        thumbScaleY.target = PRESSED_SCALE
+        releaseWhenSettled = true
+        invalidate()
     }
 
     override fun onDetachedFromWindow() {
@@ -226,9 +223,11 @@ class IosLiquidSwitch : MaterialSwitch {
         }
 
     private fun hitsTrack(x: Float): Boolean {
-        val bounds = trackDrawable?.bounds ?: return false
+        // SwitchCompat lays the switch out at the end edge (the spacers have no optical
+        // insets). Its track bounds are only set while drawing, so derive them from layout.
+        val left = if (isRtl) paddingLeft.toFloat() else width - paddingRight - trackWidth
         val slop = 8 * density
-        return x >= bounds.left - slop && x <= bounds.right + slop
+        return x >= left - slop && x <= left + trackWidth + slop
     }
 
     private fun endGesture() {
