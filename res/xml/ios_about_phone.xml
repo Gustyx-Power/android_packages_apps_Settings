@@ -21,7 +21,7 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory android:key="basic_info_category">
         <com.android.settings.widget.ValidatedEditTextPreference
             android:key="device_name"
-            android:layout="@layout/ios_about_value"
+            settings:layout="@layout/ios_about_value"
             android:widgetLayout="@layout/ios_disclosure"
             android:title="@string/ios_name_title"
             android:dialogTitle="@string/my_device_info_device_name_preference_title"
@@ -112,4 +112,7 @@
             <extra android:name="ios_android_details" android:value="true" />
         </com.android.settings.widget.HomepagePreference>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <!-- Keep the group targeted by the LineageParts Contributors tile. -->
+    <com.android.settingslib.widget.UntitledPreferenceCategory android:key="legal_category" />
 </PreferenceScreen>
