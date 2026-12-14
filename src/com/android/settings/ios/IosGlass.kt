@@ -15,15 +15,19 @@ import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.core.widget.NestedScrollView
 import com.android.settings.R
@@ -33,6 +37,8 @@ import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
 import com.kyant.backdrop.effects.vibrancy
 import com.kyant.shapes.Capsule
+
+private const val HEADER_SCALE = 2
 
 /**
  * Liquid glass behind a homepage view.
@@ -112,6 +118,9 @@ private fun GlassContent(
         drawIntoCanvas { canvas ->
             val native = canvas.nativeCanvas
             native.save()
+            if (style == IosGlass.Style.HEADER) {
+                native.scale(1f / HEADER_SCALE, 1f / HEADER_SCALE)
+            }
             // View.draw() skips the scroll offset its parent normally applies.
             native.translate(
                 sourcePosition[0] - glassPosition[0],
@@ -145,17 +154,38 @@ private fun GlassContent(
             }
             IosGlass.Style.HEADER -> {
                 val surface = colorResource(R.color.ios_bg).copy(alpha = 0.7f)
-                positioned.drawBackdrop(
-                    backdrop = backdrop,
-                    shape = { RectangleShape },
-                    effects = {
-                        vibrancy()
-                        blur(12.dp.toPx())
-                    },
-                    highlight = null,
-                    shadow = null,
-                    onDrawSurface = { drawRect(surface) },
-                )
+                // Only the diffuse background needs filtering. Keep the title at full resolution.
+                positioned
+                    .clipToBounds()
+                    .layout { measurable, constraints ->
+                        val width = constraints.maxWidth
+                        val height = constraints.maxHeight
+                        val layer =
+                            measurable.measure(
+                                Constraints.fixed(
+                                    (width + HEADER_SCALE - 1) / HEADER_SCALE,
+                                    (height + HEADER_SCALE - 1) / HEADER_SCALE,
+                                )
+                            )
+                        layout(width, height) {
+                            layer.placeWithLayer(0, 0) {
+                                transformOrigin = TransformOrigin(0f, 0f)
+                                scaleX = HEADER_SCALE.toFloat()
+                                scaleY = HEADER_SCALE.toFloat()
+                            }
+                        }
+                    }
+                    .drawBackdrop(
+                        backdrop = backdrop,
+                        shape = { RectangleShape },
+                        effects = {
+                            vibrancy()
+                            blur(12.dp.toPx() / HEADER_SCALE)
+                        },
+                        highlight = null,
+                        shadow = null,
+                        onDrawSurface = { drawRect(surface) },
+                    )
             }
         }
     Box(glass)
