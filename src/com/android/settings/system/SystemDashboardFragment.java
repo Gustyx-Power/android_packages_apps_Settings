@@ -140,7 +140,8 @@ public class SystemDashboardFragment extends DashboardFragment {
 
     @Override
     public @Nullable String getPreferenceScreenBindingKey(@NonNull Context context) {
-        return SystemDashboardScreen.KEY;
+        // The hybrid System screen would overwrite the General title from XML on resume.
+        return getResId(context) == R.xml.ios_general_dashboard ? null : SystemDashboardScreen.KEY;
     }
 
     private static int getResId(Context context) {
