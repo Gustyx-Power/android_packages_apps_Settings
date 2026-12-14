@@ -6,13 +6,13 @@
 <!-- iOS style: homepage row. Keeps every view id that HomepagePreferenceLayoutHelper binds
      (icon_frame, text_frame, alert_*). IosHomepageRow fills ios_status, ios_switch and
      ios_chevron. The card background does not pad the row, so the 16dp inner spacing on
-     both sides lives here. It is fixed because subpages use a wider list padding. -->
+     both sides lives here (as in homepage_preference_expressive). -->
 <com.android.settings.ios.IosRowLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:paddingStart="@dimen/ios_row_padding"
-    android:paddingEnd="@dimen/ios_row_padding"
+    android:paddingStart="?android:attr/listPreferredItemPaddingStart"
+    android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
     android:minHeight="52dp"
     android:gravity="center_vertical"
     android:background="?android:attr/selectableItemBackground"
