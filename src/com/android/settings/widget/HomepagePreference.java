@@ -25,10 +25,12 @@ import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.flags.Flags;
 import com.android.settingslib.drawer.EntriesProvider;
+import com.android.settingslib.widget.NormalPaddingMixin;
 
 /** A customized layout for homepage preference. */
 public class HomepagePreference extends Preference implements
-        HomepagePreferenceLayoutHelper.HomepagePreferenceLayout {
+        HomepagePreferenceLayoutHelper.HomepagePreferenceLayout,
+        NormalPaddingMixin /* iOS style: keep the homepage inset on subpages */ {
 
     private final HomepagePreferenceLayoutHelper mHelper;
 

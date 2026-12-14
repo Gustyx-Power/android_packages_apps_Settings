@@ -22,10 +22,12 @@ import android.util.AttributeSet;
 import androidx.preference.PreferenceViewHolder;
 
 import com.android.settingslib.RestrictedTopLevelPreference;
+import com.android.settingslib.widget.NormalPaddingMixin;
 
 /** Homepage preference that can be disabled by a device admin using a user restriction. */
 public class RestrictedHomepagePreference extends RestrictedTopLevelPreference implements
-        HomepagePreferenceLayoutHelper.HomepagePreferenceLayout {
+        HomepagePreferenceLayoutHelper.HomepagePreferenceLayout,
+        NormalPaddingMixin /* iOS style: keep the homepage inset on subpages */ {
 
     private final HomepagePreferenceLayoutHelper mHelper;
 
