@@ -12,4 +12,5 @@
     <string name="ios_other_networks_title">Other networks</string>
     <!-- Homepage row that opens display settings. [CHAR LIMIT=40] -->
     <string name="ios_display_brightness_title">Display &amp; Brightness</string>
+    <string name="ios_general_description">Manage your device settings and preferences, including software updates, language, keyboard, and more.</string>
 </resources>

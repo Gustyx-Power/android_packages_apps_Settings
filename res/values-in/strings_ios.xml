@@ -8,4 +8,5 @@
     <string name="ios_personal_hotspot_title">Hotspot Pribadi</string>
     <string name="ios_other_networks_title">Jaringan lainnya</string>
     <string name="ios_display_brightness_title">Layar &amp; Kecerahan</string>
+    <string name="ios_general_description">Kelola pengaturan dan preferensi perangkat, termasuk pembaruan perangkat lunak, bahasa, papan ketik, dan lainnya.</string>
 </resources>

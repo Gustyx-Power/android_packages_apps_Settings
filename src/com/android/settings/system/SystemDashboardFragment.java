@@ -32,6 +32,7 @@ import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.utils.DesktopSettingsUtils;
 import com.android.settingslib.search.SearchIndexable;
+import com.android.settingslib.widget.SettingsThemeHelper;
 
 import java.util.Arrays;
 import java.util.List;
@@ -129,6 +130,10 @@ public class SystemDashboardFragment extends DashboardFragment {
     private static int getResId(Context context) {
         if (DesktopSettingsUtils.shouldShowTopLevelDeviceCategory(context)) {
             return R.xml.system_dashboard_fragment_desktop;
+        }
+
+        if (SettingsThemeHelper.isExpressiveTheme(context)) {
+            return R.xml.ios_general_dashboard;
         }
 
         return R.xml.system_dashboard_fragment;

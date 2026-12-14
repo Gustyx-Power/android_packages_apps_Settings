@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="ios_general_dashboard_screen"
+    android:title="@string/general_category_title">
+
+    <com.android.settings.ios.IosPageHeaderPreference
+        android:key="ios_page_header_general"
+        android:title="@string/general_category_title"
+        android:summary="@string/ios_general_description"
+        android:icon="@drawable/ios_glyph_general" />
+
+</PreferenceScreen>
