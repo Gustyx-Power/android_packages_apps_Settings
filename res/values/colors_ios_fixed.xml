@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- iOS style: the palette as explicit light and dark resources. Overrides of library
+         tokens in values-night must point at different resources than in values: aapt2
+         drops a night entry equal to the default one, and the library's dynamic night
+         color would then win when the app is linked. -->
+    <color name="ios_light_accent">#FF007AFF</color>
+    <color name="ios_light_accent_inverse">#FF0A84FF</color>
+    <color name="ios_light_bg">#FFF2F2F7</color>
+    <color name="ios_light_bg_inverse">#FF1C1C1E</color>
+    <color name="ios_light_card">#FFFFFFFF</color>
+    <color name="ios_light_chevron">#FFC4C4C6</color>
+    <color name="ios_light_label">#FF000000</color>
+    <color name="ios_light_label_inverse">#FFFFFFFF</color>
+    <color name="ios_light_label_secondary">#FF8E8E93</color>
+    <color name="ios_light_pressed">#FFD1D1D6</color>
+    <color name="ios_light_red">#FFFF3B30</color>
+    <color name="ios_light_search_pill_bg">#D9FFFFFF</color>
+    <color name="ios_light_separator">#FFC6C6C8</color>
+    <color name="ios_light_switch_off">#FFE9E9EA</color>
+    <color name="ios_light_switch_on">#FF34C759</color>
+    <color name="ios_light_thumb">#FFFFFFFF</color>
+    <color name="ios_light_tile">#FFE5E5EA</color>
+    <color name="ios_dark_accent">#FF0A84FF</color>
+    <color name="ios_dark_accent_inverse">#FF007AFF</color>
+    <color name="ios_dark_bg">#FF000000</color>
+    <color name="ios_dark_bg_inverse">#FFF2F2F7</color>
+    <color name="ios_dark_card">#FF1C1C1E</color>
+    <color name="ios_dark_chevron">#FF5B5B5F</color>
+    <color name="ios_dark_label">#FFFFFFFF</color>
+    <color name="ios_dark_label_inverse">#FF000000</color>
+    <color name="ios_dark_label_secondary">#FF8E8E93</color>
+    <color name="ios_dark_pressed">#FF2C2C2E</color>
+    <color name="ios_dark_red">#FFFF453A</color>
+    <color name="ios_dark_search_pill_bg">#D91C1C1E</color>
+    <color name="ios_dark_separator">#FF38383A</color>
+    <color name="ios_dark_switch_off">#FF39393D</color>
+    <color name="ios_dark_switch_on">#FF34C759</color>
+    <color name="ios_dark_thumb">#FFFFFFFF</color>
+    <color name="ios_dark_tile">#FF2C2C2E</color>
+    <color name="ios_light_black">#FF000000</color>
+    <color name="ios_dark_black">#FF000000</color>
+    <color name="ios_light_clear">#00000000</color>
+    <color name="ios_dark_clear">#00000000</color>
+</resources>
