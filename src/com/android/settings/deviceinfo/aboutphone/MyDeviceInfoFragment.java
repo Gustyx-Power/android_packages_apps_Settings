@@ -29,9 +29,11 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
+import com.android.settings.SettingsActivity;
 import com.android.settings.Utils;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.deviceinfo.BluetoothAddressPreferenceController;
@@ -52,11 +54,14 @@ import com.android.settings.deviceinfo.simstatus.SimStatusPreferenceController;
 import com.android.settings.deviceinfo.simstatus.SlotSimStatus;
 import com.android.settings.flags.Flags;
 import com.android.settings.search.BaseSearchIndexProvider;
+import com.android.settings.system.SystemUpdateRepository;
+import com.android.settings.utils.DesktopSettingsUtils;
 import com.android.settings.widget.EntityHeaderController;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.core.lifecycle.Lifecycle;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
+import com.android.settingslib.widget.SettingsThemeHelper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -113,9 +118,31 @@ public class MyDeviceInfoFragment extends DashboardFragment
     }
 
     @Override
+    public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+        super.onCreatePreferences(savedInstanceState, rootKey);
+        final Context context = requireContext();
+        if (!useAboutCards(context) || !context.getSystemService(UserManager.class).isAdminUser()
+                || !getResources().getBoolean(R.bool.config_show_system_update_settings)) {
+            return;
+        }
+        final Intent update = new SystemUpdateRepository(context).getSystemUpdateIntent();
+        final Preference version = findPreference("lineage_os_version");
+        if (update != null && version != null) {
+            version.setWidgetLayoutResource(R.layout.ios_disclosure);
+            version.setSelectable(true);
+            version.setOnPreferenceClickListener(preference -> {
+                startActivity(update);
+                return true;
+            });
+        }
+    }
+
+    @Override
     public void onStart() {
         super.onStart();
-        initHeader();
+        if (!useAboutCards(requireContext())) {
+            initHeader();
+        }
     }
 
     @Override
@@ -125,11 +152,30 @@ public class MyDeviceInfoFragment extends DashboardFragment
 
     @Override
     protected int getPreferenceScreenResId() {
-        return R.xml.my_device_info;
+        return useAboutCards(requireContext()) ? R.xml.ios_about_phone : R.xml.my_device_info;
+    }
+
+    private boolean useAboutCards(Context context) {
+        // A targeted search result needs the full Android hierarchy, including dynamic SIM rows.
+        final Bundle args = getArguments();
+        if (args != null && (args.getBoolean("ios_android_details")
+                || args.getString(SettingsActivity.EXTRA_FRAGMENT_ARG_KEY) != null)) {
+            return false;
+        }
+        final Activity activity = getActivity();
+        return SettingsThemeHelper.isExpressiveTheme(context)
+                && !DesktopSettingsUtils.shouldShowTopLevelDeviceCategory(context)
+                && (activity == null || !activity.getIntent().hasExtra(
+                        SettingsActivity.EXTRA_FRAGMENT_ARG_KEY));
     }
 
     @Override
     protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
+        if (useAboutCards(context)) {
+            final Lifecycle lifecycle = getSettingsLifecycle();
+            return List.of(new WifiMacAddressPreferenceController(context, lifecycle),
+                    new BluetoothAddressPreferenceController(context, lifecycle));
+        }
         return buildPreferenceControllers(context, this /* fragment */, getSettingsLifecycle());
     }
 
@@ -249,7 +295,7 @@ public class MyDeviceInfoFragment extends DashboardFragment
 
     @Override
     public @Nullable String getPreferenceScreenBindingKey(@NonNull Context context) {
-        return MyDeviceInfoScreen.KEY;
+        return useAboutCards(context) ? null : MyDeviceInfoScreen.KEY;
     }
 
     /**

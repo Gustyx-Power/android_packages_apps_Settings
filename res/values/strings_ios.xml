@@ -20,4 +20,17 @@
     <string name="ios_other_title">Other Settings</string>
     <string name="ios_reset_title">Transfer or Reset</string>
     <string name="ios_shutdown_title">Shut Down</string>
+    <string name="ios_about_description">Device information, software versions, and storage.</string>
+    <string name="ios_name_title">Name</string>
+    <string name="ios_model_title">Model Number</string>
+    <string name="ios_maintainer_title">Maintainer</string>
+    <string name="ios_maintainer_value" translatable="false">GustyxPower - XMSROM</string>
+    <string name="ios_empty_value" translatable="false">-</string>
+    <string name="ios_capacity">Capacity</string>
+    <string name="ios_available">Available</string>
+    <string name="ios_used">Used</string>
+    <string name="ios_wifi_address">Wi-Fi Address</string>
+    <string name="ios_bluetooth_address">Bluetooth</string>
+    <string name="ios_certificate_trust">Certificate Trust Settings</string>
+    <string name="ios_android_details">Android Details</string>
 </resources>

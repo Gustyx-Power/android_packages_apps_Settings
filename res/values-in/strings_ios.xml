@@ -16,4 +16,15 @@
     <string name="ios_other_title">Lainnya</string>
     <string name="ios_reset_title">Transfer atau Atur Ulang</string>
     <string name="ios_shutdown_title">Matikan</string>
+    <string name="ios_about_description">Informasi perangkat, versi perangkat lunak, dan penyimpanan.</string>
+    <string name="ios_name_title">Nama</string>
+    <string name="ios_model_title">Nomor Model</string>
+    <string name="ios_maintainer_title">Maintainer</string>
+    <string name="ios_capacity">Kapasitas</string>
+    <string name="ios_available">Tersedia</string>
+    <string name="ios_used">Terpakai</string>
+    <string name="ios_wifi_address">Alamat Wi-Fi</string>
+    <string name="ios_bluetooth_address">Bluetooth</string>
+    <string name="ios_certificate_trust">Pengaturan Kepercayaan Sertifikat</string>
+    <string name="ios_android_details">Detail Android</string>
 </resources>
