@@ -18,6 +18,9 @@ import com.android.settingslib.widget.AdaptiveIcon
 object IosIcon {
     private class Spec(@DrawableRes val glyph: Int, @ColorRes val color: Int)
 
+    // Private in DashboardFeatureProviderImpl.
+    private const val TILE = "dashboard_tile_pref_"
+
     private val tiles =
         mapOf(
             "top_level_ios_airplane" to
@@ -59,6 +62,16 @@ object IosIcon {
             "date_time_settings" to Spec(R.drawable.ios_glyph_time, R.color.ios_icon_blue),
             "ios_autofill" to Spec(R.drawable.ios_glyph_lock, R.color.ios_icon_indigo),
             "ios_shutdown" to Spec(R.drawable.ios_glyph_power, R.color.ios_icon_red),
+            "developer_options" to Spec(R.drawable.ios_glyph_developer, R.color.ios_icon_gray),
+            // Injected tiles use DashboardFeatureProvider's key: the prefix and the activity name.
+            "${TILE}org.lineageos.lineageparts.input.ButtonSettings" to
+                Spec(R.drawable.ios_glyph_buttons, R.color.ios_icon_gray),
+            "${TILE}org.lineageos.lineageparts.profiles.ProfilesSettings" to
+                Spec(R.drawable.ios_glyph_profiles, R.color.ios_icon_purple),
+            "${TILE}org.lineageos.lineageparts.statusbar.StatusBarSettings" to
+                Spec(R.drawable.ios_glyph_statusbar, R.color.ios_icon_blue),
+            "${TILE}com.android.settings.backup.UserBackupSettingsActivity" to
+                Spec(R.drawable.ios_glyph_backup, R.color.ios_icon_sky),
         )
 
     fun bind(icon: ImageView, preference: Preference) {

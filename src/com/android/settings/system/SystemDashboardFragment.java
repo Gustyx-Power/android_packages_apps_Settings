@@ -34,6 +34,8 @@ import com.android.settings.Utils;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.utils.DesktopSettingsUtils;
+import com.android.settings.widget.HomepagePreference;
+import com.android.settingslib.drawer.Tile;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.SettingsThemeHelper;
 
@@ -103,6 +105,16 @@ public class SystemDashboardFragment extends DashboardFragment {
         // Remove from the root screen and add to the target category
         getPreferenceScreen().removePreference(preference);
         targetCategory.addPreference(preference);
+    }
+
+    @Override
+    protected Preference createPreference(Tile tile) {
+        // iOS style: injected pages get the same tile, title and chevron as the XML rows.
+        if (tile.getType() == Tile.Type.ACTION
+                && getResId(getContext()) == R.xml.ios_general_dashboard) {
+            return new HomepagePreference(getPrefContext());
+        }
+        return super.createPreference(tile);
     }
 
     @Override
