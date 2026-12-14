@@ -8,6 +8,7 @@ package com.android.settings.ios
 import android.content.Context
 import android.util.AttributeSet
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
@@ -28,6 +29,11 @@ constructor(context: Context, attrs: AttributeSet? = null) : Preference(context,
 
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
+        // AndroidX greys the title of a preference that is not selectable. A page header is
+        // the page's name, as on iOS, not a row that cannot be tapped.
+        (holder.findViewById(android.R.id.title) as? TextView)?.setTextColor(
+            context.getColorStateList(R.color.ios_label)
+        )
         if (tintedTile) {
             (holder.findViewById(android.R.id.icon) as? ImageView)?.let { IosIcon.bind(it, this) }
         }
