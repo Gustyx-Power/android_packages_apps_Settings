@@ -3,13 +3,15 @@
      SPDX-FileCopyrightText: 2026 Gustyx-Power
      SPDX-License-Identifier: Apache-2.0
 -->
-<com.android.settings.ios.IosRowLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/ios_page_header"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="horizontal"
-    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:screenReaderFocusable="true"
+    android:accessibilityHeading="true"
     android:paddingStart="16dp"
     android:paddingEnd="16dp"
     android:paddingTop="16dp"
@@ -20,38 +22,28 @@
         android:id="@android:id/icon"
         android:layout_width="44dp"
         android:layout_height="44dp"
-        android:padding="12dp"
+        android:importantForAccessibility="no"
+        android:padding="7dp"
         android:background="@drawable/ios_icon_tile"
         android:scaleType="fitCenter" />
 
-    <LinearLayout
-        android:id="@+id/text_frame"
-        android:layout_width="0dp"
+    <TextView
+        android:id="@android:id/title"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:layout_marginStart="16dp"
-        android:orientation="vertical">
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:textColor="@color/ios_label"
+        android:textSize="17sp"
+        android:textStyle="bold" />
 
-        <TextView
-            android:id="@android:id/title"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textAlignment="viewStart"
-            android:textColor="@color/ios_label"
-            android:textSize="17sp"
-            android:textStyle="bold" />
+    <TextView
+        android:id="@android:id/summary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:textColor="@color/ios_detail"
+        android:textSize="14sp" />
 
-        <TextView
-            android:id="@android:id/summary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textAlignment="viewStart"
-            android:textColor="@color/ios_label_secondary"
-            android:textSize="14sp"
-            android:maxLines="3"
-            android:ellipsize="end" />
-
-    </LinearLayout>
-
-</com.android.settings.ios.IosRowLayout>
+</LinearLayout>

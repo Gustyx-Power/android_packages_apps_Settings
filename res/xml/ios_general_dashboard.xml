@@ -5,13 +5,209 @@
 -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:key="ios_general_dashboard_screen"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="system_dashboard_screen"
     android:title="@string/general_category_title">
 
-    <com.android.settings.ios.IosPageHeaderPreference
-        android:key="ios_page_header_general"
-        android:title="@string/general_category_title"
-        android:summary="@string/ios_general_description"
-        android:icon="@drawable/ios_glyph_general" />
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="ios_general_intro"
+        android:order="-410">
+        <com.android.settings.ios.IosPageHeaderPreference
+            android:key="ios_page_header_general"
+            android:title="@string/general_category_title"
+            android:summary="@string/ios_general_description"
+            android:icon="@drawable/ios_glyph_general"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <!-- Preserve the System group keys used by injected tiles and controller lookups. -->
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="software_update_category"
+        android:order="-400">
+        <com.android.settings.widget.HomepagePreference
+            android:key="top_level_about_device"
+            android:title="@string/ios_about_title"
+            android:icon="@drawable/ios_glyph_about"
+            android:fragment="com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment"
+            settings:controller="com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="system_update_settings"
+            android:title="@string/ios_software_update_title"
+            android:singleLineTitle="false"
+            android:icon="@drawable/ios_glyph_update"
+            settings:keywords="@string/keywords_system_update_settings"
+            settings:controller="com.android.settings.system.SystemUpdatePreferenceController">
+            <intent android:action="android.settings.SYSTEM_UPDATE_SETTINGS" />
+        </com.android.settings.widget.HomepagePreference>
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="additional_system_update_settings"
+            android:title="@string/additional_system_update_settings_list_item_title"
+            android:icon="@drawable/ios_glyph_update"
+            settings:controller="com.android.settings.system.AdditionalSystemUpdatePreferenceController">
+            <intent android:action="android.intent.action.MAIN"
+                android:targetPackage="@string/additional_system_update"
+                android:targetClass="@string/additional_system_update_menu" />
+        </com.android.settings.widget.HomepagePreference>
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="top_level_storage"
+            android:title="@string/storage_settings"
+            android:icon="@drawable/ios_glyph_storage"
+            android:fragment="com.android.settings.deviceinfo.StorageDashboardFragment"
+            settings:controller="com.android.settings.deviceinfo.TopLevelStoragePreferenceController" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="languages_input_category"
+        android:order="-390">
+        <com.android.settings.widget.HomepagePreference
+            android:key="language_and_region_settings"
+            android:title="@string/language_and_region_settings"
+            android:icon="@drawable/ios_glyph_network"
+            android:fragment="com.android.settings.language.LanguageAndRegionSettings"
+            settings:controller="com.android.settings.language.LanguageAndRegionPreferenceController" />
+
+        <com.android.settings.widget.RestrictedHomepagePreference
+            android:key="vpn_settings"
+            android:title="@string/vpn_settings_title"
+            android:icon="@drawable/ios_glyph_vpn"
+            android:fragment="com.android.settings.vpn2.VpnSettings"
+            settings:userRestriction="no_config_vpn"
+            settings:useAdminDisabledSummary="true" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="manage_device_admin"
+            android:title="@string/ios_device_management_title"
+            android:icon="@drawable/ios_glyph_devices"
+            android:fragment="com.android.settings.applications.specialaccess.deviceadmin.DeviceAdminSettings"
+            settings:controller="com.android.settings.enterprise.ManageDeviceAdminPreferenceController" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="ios_autofill"
+            android:title="@string/ios_autofill_passwords_title"
+            android:singleLineTitle="false"
+            android:icon="@drawable/ios_glyph_lock"
+            android:fragment="com.android.settings.accounts.AccountDashboardFragment" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="interaction_category"
+        android:order="-380">
+        <com.android.settings.widget.HomepagePreference
+            android:key="Keyboard_settings"
+            android:title="@string/keyboard_settings"
+            android:icon="@drawable/ios_glyph_keyboard"
+            android:fragment="com.android.settings.inputmethod.KeyboardSettings"
+            settings:controller="com.android.settings.inputmethod.KeyboardPreferenceController" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="date_time_settings"
+            android:title="@string/date_and_time"
+            android:icon="@drawable/ios_glyph_time"
+            android:fragment="com.android.settings.datetime.DateTimeSettings"
+            settings:controller="com.android.settings.datetime.DateTimePreferenceController" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <PreferenceCategory
+        android:key="system_management_category"
+        android:title="@string/ios_other_title"
+        android:order="-370">
+        <com.android.settings.widget.HomepagePreference
+            android:key="legal_container"
+            android:title="@string/legal_information"
+            android:icon="@drawable/ios_glyph_legal"
+            android:fragment="com.android.settings.LegalSettings" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="system_multiuser"
+            android:title="@string/user_settings_title"
+            android:icon="@drawable/ios_glyph_account"
+            android:fragment="com.android.settings.users.UserSettings"
+            settings:controller="com.android.settings.users.MultiUserPreferenceController" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="gesture_settings"
+            android:title="@string/gesture_preference_title"
+            android:icon="@drawable/ios_glyph_accessibility"
+            android:fragment="com.android.settings.gestures.GestureSettings"
+            settings:controller="com.android.settings.gestures.GesturesSettingPreferenceController" />
+
+        <SwitchPreferenceCompat
+            android:key="search_gesture_press_hold"
+            android:title="@string/search_gesture_feature_title"
+            android:summary="@string/search_gesture_feature_summary"
+            android:icon="@drawable/ic_gesture_24px"
+            settings:controller="com.android.settings.gestures.NavigationSettingsContextualSearchController" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="trackpad_settings"
+            android:title="@string/trackpad_mouse_settings"
+            android:icon="@drawable/ios_glyph_devices"
+            android:fragment="com.android.settings.inputmethod.TouchpadAndMouseSettings"
+            settings:keywords="@string/keywords_touchpad"
+            settings:controller="com.android.settings.inputmethod.TouchpadAndMouseSettingsController" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="touchpad_settings"
+            android:title="@string/trackpad_settings"
+            android:icon="@drawable/ios_glyph_devices"
+            android:fragment="com.android.settings.inputmethod.TouchpadSettingFragment"
+            settings:keywords="@string/keywords_touchpad"
+            settings:controller="com.android.settings.inputmethod.TouchpadSettingsController" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="mouse_settings"
+            android:title="@string/mouse_settings"
+            android:icon="@drawable/ios_glyph_devices"
+            android:fragment="com.android.settings.inputmethod.MouseSettingFragment"
+            settings:controller="com.android.settings.inputmethod.MouseSettingsController" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="game_controller_settings"
+            android:title="@string/game_controller_settings_title"
+            android:icon="@drawable/ios_glyph_devices"
+            android:fragment="com.android.settings.input.gamecontroller.GameControllerListFragment"
+            settings:controller="com.android.settings.input.gamecontroller.GameControllerSettingsController" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="device_diagnostics"
+            android:title="@string/device_diagnostics_title"
+            android:icon="@drawable/ios_glyph_support"
+            settings:controller="com.android.settings.system.DeviceDiagnosticsPreferenceController" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        android:key="automation_intelligence_category"
+        android:title="@string/automation_intelligence_category_title"
+        android:order="-360"
+        settings:controller="com.android.settings.widget.SystemCategoryController" />
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="advanced_category"
+        android:order="-350"
+        settings:controller="com.android.settings.widget.SystemAdvancedCategoryController">
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="developer_options"
+            settings:controller="com.android.settings.system.DeveloperOptionsController" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="manage_data_category"
+        android:order="-340">
+        <com.android.settings.widget.HomepagePreference
+            android:key="reset_dashboard"
+            android:title="@string/ios_reset_title"
+            android:icon="@drawable/ios_glyph_reset"
+            android:fragment="com.android.settings.system.ResetDashboardFragment"
+            settings:controller="com.android.settings.system.ResetPreferenceController" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="ios_shutdown"
+            android:title="@string/ios_shutdown_title"
+            android:icon="@drawable/ios_glyph_power"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
 
 </PreferenceScreen>

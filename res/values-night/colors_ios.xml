@@ -14,6 +14,7 @@
     <color name="ios_thumb">#FFFFFFFF</color>
     <color name="ios_label">#FFFFFFFF</color>
     <color name="ios_label_secondary">#FF8E8E93</color>
+    <color name="ios_detail">#FFAEAEB2</color>
     <color name="ios_separator">#FF38383A</color>
     <color name="ios_accent">#FF0A84FF</color>
     <color name="ios_red">#FFFF453A</color>

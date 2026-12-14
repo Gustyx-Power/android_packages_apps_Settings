@@ -18,6 +18,8 @@ package com.android.settings.system;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.os.Bundle;
+import android.os.PowerManager;
+import android.os.UserManager;
 import android.provider.SearchIndexableResource;
 
 import androidx.annotation.NonNull;
@@ -28,6 +30,7 @@ import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
+import com.android.settings.Utils;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.utils.DesktopSettingsUtils;
@@ -63,6 +66,19 @@ public class SystemDashboardFragment extends DashboardFragment {
         final PreferenceScreen screen = getPreferenceScreen();
         if (screen == null) {
             return;
+        }
+
+        final Preference shutdown = findPreference("ios_shutdown");
+        if (shutdown != null) {
+            final Context context = requireContext();
+            shutdown.setVisible(context.getSystemService(UserManager.class).isAdminUser());
+            shutdown.setOnPreferenceClickListener(preference -> {
+                if (!Utils.isMonkeyRunning()) {
+                    context.getSystemService(PowerManager.class).shutdown(/* confirm= */ true,
+                            PowerManager.SHUTDOWN_USER_REQUESTED, /* wait= */ false);
+                }
+                return true;
+            });
         }
 
         // Move any remaining preferences that are not in a category to the Advanced category.

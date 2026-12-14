@@ -19,6 +19,7 @@ constructor(context: Context, attrs: AttributeSet? = null) : Preference(context,
 
     init {
         layoutResource = R.layout.ios_page_header_preference
+        setViewId(R.id.ios_page_header)
         isSelectable = false
         isIconSpaceReserved = true
     }

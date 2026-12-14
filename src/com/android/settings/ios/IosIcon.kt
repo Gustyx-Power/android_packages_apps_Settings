@@ -53,6 +53,12 @@ object IosIcon {
             "top_level_supervision" to
                 Spec(R.drawable.ios_glyph_supervision, R.color.ios_icon_orange),
             "top_level_support" to Spec(R.drawable.ios_glyph_support, R.color.ios_icon_blue),
+            "language_and_region_settings" to
+                Spec(R.drawable.ios_glyph_network, R.color.ios_icon_blue),
+            "vpn_settings" to Spec(R.drawable.ios_glyph_vpn, R.color.ios_icon_blue),
+            "date_time_settings" to Spec(R.drawable.ios_glyph_time, R.color.ios_icon_blue),
+            "ios_autofill" to Spec(R.drawable.ios_glyph_lock, R.color.ios_icon_indigo),
+            "ios_shutdown" to Spec(R.drawable.ios_glyph_power, R.color.ios_icon_red),
         )
 
     fun bind(icon: ImageView, preference: Preference) {

@@ -12,5 +12,12 @@
     <string name="ios_other_networks_title">Other networks</string>
     <!-- Homepage row that opens display settings. [CHAR LIMIT=40] -->
     <string name="ios_display_brightness_title">Display &amp; Brightness</string>
-    <string name="ios_general_description">Manage your device settings and preferences, including software updates, language, keyboard, and more.</string>
+    <string name="ios_general_description">Manage software updates, storage, language, keyboard, and other device settings.</string>
+    <string name="ios_about_title">About</string>
+    <string name="ios_software_update_title">Software Update</string>
+    <string name="ios_device_management_title">Device Management</string>
+    <string name="ios_autofill_passwords_title">AutoFill &amp; Passwords</string>
+    <string name="ios_other_title">Other Settings</string>
+    <string name="ios_reset_title">Transfer or Reset</string>
+    <string name="ios_shutdown_title">Shut Down</string>
 </resources>

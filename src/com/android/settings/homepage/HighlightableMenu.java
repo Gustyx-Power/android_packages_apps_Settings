@@ -26,6 +26,7 @@ import android.text.TextUtils;
 import android.util.ArrayMap;
 import android.util.Log;
 
+import com.android.settings.R;
 import com.android.settings.core.PreferenceXmlParserUtils;
 import com.android.settings.core.PreferenceXmlParserUtils.MetadataFlag;
 
@@ -95,6 +96,12 @@ public class HighlightableMenu {
             return;
         }
 
+        if (xmlResId == R.xml.top_level_settings_ios) {
+            // The activities keep their original menu keys even when nested under General.
+            final String general = context.getString(R.string.menu_key_system);
+            MENU_TO_PREFERENCE_KEY_MAP.put(context.getString(R.string.menu_key_about_device), general);
+            MENU_TO_PREFERENCE_KEY_MAP.put(context.getString(R.string.menu_key_storage), general);
+        }
         sXmlParsed = true;
         MENU_KEY_COMPAT_MAP.forEach((compatMenuKey, keyId) -> {
             final String prefKey = lookupPreferenceKey(context.getString(keyId));

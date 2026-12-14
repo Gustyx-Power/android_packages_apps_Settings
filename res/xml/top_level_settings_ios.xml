@@ -3,10 +3,8 @@
      SPDX-FileCopyrightText: 2026 Gustyx-Power
      SPDX-License-Identifier: Apache-2.0
 -->
-<!-- iOS style: homepage. Every key of top_level_settings_expressive.xml stays here (search,
-     deep links, two-pane highlight and tile injection depend on them), including the empty
-     category keys that injected tiles group into. Only grouping, order, a few titles and
-     the icons change. IosIcon uses the preference key to style each row. -->
+<!-- The original category keys remain available for tile injection. About and Storage live
+     in ios_general_dashboard and share the System highlight on this homepage. -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
@@ -196,15 +194,6 @@
             android:summary="@string/app_and_notification_dashboard_summary"
             settings:highlightableMenuKey="@string/menu_key_apps"/>
 
-        <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.deviceinfo.StorageDashboardFragment"
-            android:icon="@drawable/ic_storage_expressive"
-            android:key="top_level_storage"
-            android:order="-50"
-            android:title="@string/storage_settings"
-            android:summary="@string/summary_placeholder"
-            settings:highlightableMenuKey="@string/menu_key_storage"
-            settings:controller="com.android.settings.deviceinfo.TopLevelStoragePreferenceController"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory
@@ -270,16 +259,6 @@
         android:order="100"
         android:key="top_level_support_category"
         android:layout="@layout/settingslib_expressive_untitled_preference_category">
-        <com.android.settings.widget.HomepagePreference
-            android:fragment="com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment"
-            android:icon="@drawable/ic_settings_about_device_expressive"
-            android:key="top_level_about_device"
-            android:order="-40"
-            android:title="@string/about_settings"
-            android:summary="@string/summary_placeholder"
-            settings:highlightableMenuKey="@string/menu_key_about_device"
-            settings:controller="com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController"/>
-
         <!-- TODO(b/460772532): Set highlightableMenuKey to menu_key_accounts once this screen
                 is ready to display user's accounts instead of AccountDashboardFragment. -->
         <com.android.settings.widget.HomepagePreference
