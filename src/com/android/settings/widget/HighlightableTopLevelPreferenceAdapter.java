@@ -33,6 +33,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import androidx.window.embedding.ActivityEmbeddingController;
 
 import com.android.settings.core.RoundCornerPreferenceAdapter;
+import com.android.settings.homepage.HighlightableMenu;
 import com.android.settings.homepage.SettingsHomepageActivity;
 import com.android.settingslib.widget.SettingsThemeHelper;
 import com.android.settingslib.widget.theme.R;
@@ -61,7 +62,7 @@ public class HighlightableTopLevelPreferenceAdapter extends RoundCornerPreferenc
             boolean scrollNeeded) {
         super(preferenceGroup);
         mRecyclerView = recyclerView;
-        mHighlightKey = key;
+        mHighlightKey = HighlightableMenu.getHighlightKey(key);
         mScrolled = !scrollNeeded;
         mViewHolders = new SparseArray<>();
         mHomepageActivity = homepageActivity;
@@ -160,7 +161,7 @@ public class HighlightableTopLevelPreferenceAdapter extends RoundCornerPreferenc
      * preference is clicked.
      */
     public void highlightPreference(String key, boolean scrollNeeded) {
-        mHighlightKey = key;
+        mHighlightKey = HighlightableMenu.getHighlightKey(key);
         mScrolled = !scrollNeeded;
         requestHighlight();
     }

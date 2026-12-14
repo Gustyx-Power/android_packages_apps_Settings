@@ -46,6 +46,7 @@ public class HighlightableMenu {
      * Map from highlightable menu key to preference key.
      */
     private static final Map<String, String> MENU_TO_PREFERENCE_KEY_MAP;
+    private static final Map<String, String> NESTED_MENU_PARENTS = new ArrayMap<>();
 
     /**
      * Map from old menu key to current key string id.
@@ -97,10 +98,14 @@ public class HighlightableMenu {
         }
 
         if (xmlResId == R.xml.top_level_settings_ios) {
-            // The activities keep their original menu keys even when nested under General.
+            // Keep the actual destination for duplicate-click checks. Only the row shown in
+            // the first pane uses the parent key.
             final String general = context.getString(R.string.menu_key_system);
-            MENU_TO_PREFERENCE_KEY_MAP.put(context.getString(R.string.menu_key_about_device), general);
-            MENU_TO_PREFERENCE_KEY_MAP.put(context.getString(R.string.menu_key_storage), general);
+            for (String key : List.of(context.getString(R.string.menu_key_about_device),
+                    context.getString(R.string.menu_key_storage))) {
+                MENU_TO_PREFERENCE_KEY_MAP.put(key, key);
+                NESTED_MENU_PARENTS.put(key, general);
+            }
         }
         sXmlParsed = true;
         MENU_KEY_COMPAT_MAP.forEach((compatMenuKey, keyId) -> {
@@ -120,5 +125,10 @@ public class HighlightableMenu {
     /** Looks up the preference key by a specified menu key */
     public static String lookupPreferenceKey(String menuKey) {
         return MENU_TO_PREFERENCE_KEY_MAP.get(menuKey);
+    }
+
+    /** Returns the visible homepage row for a possibly nested destination. */
+    public static String getHighlightKey(String preferenceKey) {
+        return NESTED_MENU_PARENTS.getOrDefault(preferenceKey, preferenceKey);
     }
 }
