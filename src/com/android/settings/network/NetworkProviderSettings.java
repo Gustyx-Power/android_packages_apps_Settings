@@ -524,9 +524,11 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
                             .setShowAsActionFlags(MenuItem.SHOW_AS_ACTION_ALWAYS);
                     final ImageButton button = add.getActionView()
                             .findViewById(R.id.ios_toolbar_button);
+                    final CharSequence label =
+                            button.getContext().getText(R.string.wifi_add_network);
                     button.setImageResource(R.drawable.ios_toolbar_add);
-                    button.setContentDescription(getText(R.string.wifi_add_network));
-                    button.setTooltipText(getText(R.string.wifi_add_network));
+                    button.setContentDescription(label);
+                    button.setTooltipText(label);
                     button.setOnClickListener(v -> onMenuItemSelected(add));
                 }
                 MenuItem fixConnectivityItem = menu.add(0, MENU_FIX_CONNECTIVITY, 1,
@@ -808,7 +810,9 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
             mNetworkMobileProviderController.setWifiPickerTrackerHelper(mWifiPickerTrackerHelper);
         }
 
-        requireActivity().addMenuProvider(mMenuProvider);
+        // Remove the provider with this fragment. A recreated activity (configuration change)
+        // must not call into the destroyed instance.
+        requireActivity().addMenuProvider(mMenuProvider, this);
     }
 
     @Override
