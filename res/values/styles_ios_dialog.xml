@@ -20,8 +20,8 @@
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackgroundBlurRadius">@dimen/ios_alert_blur</item>
         <item name="android:backgroundDimAmount">0.3</item>
-        <item name="android:windowFixedWidthMinor">@dimen/ios_alert_width</item>
-        <item name="android:windowFixedWidthMajor">@dimen/ios_alert_width</item>
+        <item name="*android:windowFixedWidthMinor">@dimen/ios_alert_width</item>
+        <item name="*android:windowFixedWidthMajor">@dimen/ios_alert_width</item>
         <item name="android:windowMinWidthMinor">@dimen/ios_alert_width</item>
         <item name="android:windowMinWidthMajor">@dimen/ios_alert_width</item>
         <item name="windowFixedWidthMinor">@dimen/ios_alert_width</item>
@@ -47,8 +47,8 @@
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackgroundBlurRadius">@dimen/ios_alert_blur</item>
         <item name="android:backgroundDimAmount">0.3</item>
-        <item name="android:windowFixedWidthMinor">@dimen/ios_alert_width</item>
-        <item name="android:windowFixedWidthMajor">@dimen/ios_alert_width</item>
+        <item name="*android:windowFixedWidthMinor">@dimen/ios_alert_width</item>
+        <item name="*android:windowFixedWidthMajor">@dimen/ios_alert_width</item>
         <item name="android:windowMinWidthMinor">@dimen/ios_alert_width</item>
         <item name="android:windowMinWidthMajor">@dimen/ios_alert_width</item>
         <item name="android:colorBackground">@color/ios_alert_bg</item>
