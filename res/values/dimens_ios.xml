@@ -6,4 +6,6 @@
 <resources>
     <!-- iOS style: hairline between rows of the same group. -->
     <dimen name="ios_separator_height">1px</dimen>
+    <!-- iOS style: space between grouped cards (untitled categories). -->
+    <dimen name="ios_group_gap">20dp</dimen>
 </resources>

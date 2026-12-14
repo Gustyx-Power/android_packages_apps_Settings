@@ -20,7 +20,8 @@ import com.android.settings.R
  *
  * The line starts at the row title, so it never runs under the icon, and ends at the
  * card's inner edge. Nothing is drawn after the last row of a group, or for items without
- * a card background (footers, illustrations, category headers).
+ * a card background (footers, illustrations, category headers). It also collapses empty
+ * untitled categories, whose 20dp top margin would otherwise double the gap.
  */
 class IosGroupDividerDecoration(context: Context) : RecyclerView.ItemDecoration() {
 
@@ -30,7 +31,26 @@ class IosGroupDividerDecoration(context: Context) : RecyclerView.ItemDecoration(
     private val endInset: Int =
         context.obtainStyledAttributes(intArrayOf(android.R.attr.listPreferredItemPaddingEnd))
             .use { it.getDimensionPixelSize(0, 0) }
+    private val groupGap = context.resources.getDimensionPixelSize(R.dimen.ios_group_gap)
     private val titleBounds = Rect()
+
+    /** An empty untitled category (e.g. the homepage slot for injected tiles) takes no space. */
+    override fun getItemOffsets(
+        outRect: Rect,
+        view: View,
+        parent: RecyclerView,
+        state: RecyclerView.State,
+    ) {
+        val adapter = parent.adapter as? PreferenceGroupAdapter ?: return
+        val position = parent.getChildAdapterPosition(view)
+        if (position == RecyclerView.NO_POSITION) return
+        val category = adapter.getItem(position) as? PreferenceCategory ?: return
+        if (!category.title.isNullOrEmpty()) return
+        val next = if (position + 1 < adapter.itemCount) adapter.getItem(position + 1) else null
+        if (next == null || next is PreferenceCategory) {
+            outRect.top = -groupGap
+        }
+    }
 
     override fun onDrawOver(canvas: Canvas, parent: RecyclerView, state: RecyclerView.State) {
         val adapter = parent.adapter as? PreferenceGroupAdapter ?: return
@@ -40,10 +60,18 @@ class IosGroupDividerDecoration(context: Context) : RecyclerView.ItemDecoration(
             if (position == RecyclerView.NO_POSITION || position + 1 >= adapter.itemCount) {
                 continue
             }
-            if (adapter.getItem(position) is PreferenceCategory ||
-                adapter.getItem(position + 1) is PreferenceCategory ||
-                child.background == null
+            val item = adapter.getItem(position)
+            val nextItem = adapter.getItem(position + 1)
+            if (item == null || nextItem == null ||
+                item is PreferenceCategory || nextItem is PreferenceCategory ||
+                nextItem.parent !== item.parent || child.background == null
             ) {
+                continue
+            }
+            // The next row must be a card row that continues this card (not a footer or
+            // a header that happens to share the parent group).
+            val next = parent.findViewHolderForAdapterPosition(position + 1)?.itemView
+            if (next != null && (next.background == null || next.top != child.bottom)) {
                 continue
             }
             val title = child.findViewById<View>(android.R.id.title) ?: continue

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- iOS style: overrides the SettingsLib layout of the same name. Untitled categories only
+     separate grouped cards; the gap is 20dp. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/ios_group_gap"
+    android:baselineAligned="false"
+    android:filterTouchesWhenObscured="false">
+</LinearLayout>
