@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!--
+     iOS style: round glass button. A light rim fades from top to bottom around a translucent
+     fill, with a soft sheen on the upper half. Toolbars over solid page backgrounds have nothing
+     to refract, so the glass is drawn without sampling what lies behind it.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <size android:width="44dp" android:height="44dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="@color/ios_glass_rim_top"
+                android:endColor="@color/ios_glass_rim_bottom" />
+        </shape>
+    </item>
+    <item
+        android:left="1dp"
+        android:top="1dp"
+        android:right="1dp"
+        android:bottom="1dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/ios_glass_fill" />
+        </shape>
+    </item>
+    <item
+        android:left="1dp"
+        android:top="1dp"
+        android:right="1dp"
+        android:bottom="22dp">
+        <shape android:shape="oval">
+            <gradient
+                android:angle="270"
+                android:startColor="@color/ios_glass_sheen"
+                android:endColor="@android:color/transparent" />
+        </shape>
+    </item>
+</layer-list>

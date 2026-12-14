@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!--
+     iOS style: replaces SettingsLib's back button of the same name (collapsing toolbar,
+     expressive theme) with a glass circle and an iOS chevron.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ios_glass_circle" />
+    <item
+        android:width="22dp"
+        android:height="22dp"
+        android:gravity="center">
+        <vector
+            android:width="22dp"
+            android:height="22dp"
+            android:viewportWidth="24"
+            android:viewportHeight="24"
+            android:tint="@color/ios_label"
+            android:autoMirrored="true">
+            <path
+                android:pathData="M14.6,4.6L7.2,12L14.6,19.4"
+                android:strokeColor="@android:color/white"
+                android:strokeWidth="2.6"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round" />
+        </vector>
+    </item>
+    <item android:drawable="?android:attr/actionBarItemBackground" />
+</layer-list>

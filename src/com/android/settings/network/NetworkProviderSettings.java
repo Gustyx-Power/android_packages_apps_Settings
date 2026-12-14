@@ -62,6 +62,7 @@ import android.view.MenuInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -516,10 +517,17 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
             @Override
             public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
                 if (isIosWifiOnly()) {
-                    // iOS style: the top right button adds a network; repair stays in overflow.
-                    menu.add(0, MENU_ADD_NETWORK, 0, R.string.wifi_add_network)
-                            .setIcon(R.drawable.ic_add_24dp)
-                            .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+                    // iOS style: a glass button at the top right adds a network, the same size as
+                    // the back button. Repair connectivity stays in the overflow menu.
+                    final MenuItem add = menu.add(0, MENU_ADD_NETWORK, 0, R.string.wifi_add_network)
+                            .setActionView(R.layout.ios_toolbar_button)
+                            .setShowAsActionFlags(MenuItem.SHOW_AS_ACTION_ALWAYS);
+                    final ImageButton button = add.getActionView()
+                            .findViewById(R.id.ios_toolbar_button);
+                    button.setImageResource(R.drawable.ios_toolbar_add);
+                    button.setContentDescription(getText(R.string.wifi_add_network));
+                    button.setTooltipText(getText(R.string.wifi_add_network));
+                    button.setOnClickListener(v -> onMenuItemSelected(add));
                 }
                 MenuItem fixConnectivityItem = menu.add(0, MENU_FIX_CONNECTIVITY, 1,
                         R.string.fix_connectivity);
