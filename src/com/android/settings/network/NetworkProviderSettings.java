@@ -79,6 +79,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.settings.AirplaneModeEnabler;
 import com.android.settings.R;
+import com.android.settings.SettingsActivity;
 import com.android.settings.Utils;
 import com.android.settings.accessibility.AccessibilitySetupWizardUtils;
 import com.android.settings.core.SubSettingLauncher;
@@ -96,6 +97,7 @@ import com.android.settings.network.telephony.MobileDataPreferenceController;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.troubleshooting.TroubleshootingServiceConnection;
 import com.android.settings.troubleshooting.TroubleshootingUtils;
+import com.android.settings.utils.DesktopSettingsUtils;
 import com.android.settings.widget.GearPreference;
 import com.android.settings.wifi.AddNetworkFragment;
 import com.android.settings.wifi.AddWifiNetworkPreference;
@@ -120,6 +122,7 @@ import com.android.settingslib.utils.StringUtil;
 import com.android.settingslib.utils.ThreadUtils;
 import com.android.settingslib.widget.FooterPreference;
 import com.android.settingslib.widget.LayoutPreference;
+import com.android.settingslib.widget.SettingsThemeHelper;
 import com.android.settingslib.wifi.WifiEnterpriseRestrictionUtils;
 import com.android.settingslib.wifi.WifiSavedConfigUtils;
 import com.android.wifi.flags.Flags;
@@ -160,6 +163,10 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
     static final int MENU_ID_MODIFY = Menu.FIRST + 4;
     static final int MENU_FIX_CONNECTIVITY = Menu.FIRST + 5;
     static final int MENU_ID_SHARE = Menu.FIRST + 6;
+    static final int MENU_ADD_NETWORK = Menu.FIRST + 7;
+
+    /** iOS style: set by the homepage Wi-Fi row to open the Wi-Fi only layout. */
+    public static final String EXTRA_IOS_WIFI_ONLY = "ios_wifi_only";
 
     @VisibleForTesting
     static final int ADD_NETWORK_REQUEST = 2;
@@ -417,6 +424,8 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
      */
     private boolean mClickedConnect;
 
+    private Boolean mIosWifiOnly;
+
     public NetworkProviderSettings() {
         super(DISALLOW_CONFIG_WIFI);
         mSubId = SubscriptionManager.getActiveDataSubscriptionId();
@@ -506,14 +515,25 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
         mMenuProvider = new MenuProvider() {
             @Override
             public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
-                MenuItem fixConnectivityItem = menu.add(0, MENU_FIX_CONNECTIVITY, 0,
+                if (isIosWifiOnly()) {
+                    // iOS style: the top right button adds a network; repair stays in overflow.
+                    menu.add(0, MENU_ADD_NETWORK, 0, R.string.wifi_add_network)
+                            .setIcon(R.drawable.ic_add_24dp)
+                            .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+                }
+                MenuItem fixConnectivityItem = menu.add(0, MENU_FIX_CONNECTIVITY, 1,
                         R.string.fix_connectivity);
                 fixConnectivityItem.setIcon(R.drawable.ic_repair_24dp);
-                fixConnectivityItem.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
+                fixConnectivityItem.setShowAsAction(isIosWifiOnly()
+                        ? MenuItem.SHOW_AS_ACTION_NEVER : MenuItem.SHOW_AS_ACTION_ALWAYS);
             }
 
             @Override
             public boolean onMenuItemSelected(@NonNull MenuItem menuItem) {
+                if (menuItem.getItemId() == MENU_ADD_NETWORK) {
+                    onAddNetworkPressed();
+                    return true;
+                }
                 if (menuItem.getItemId() == MENU_FIX_CONNECTIVITY) {
                     if (isPhoneOnCall()) {
                         showResetInternetDialog();
@@ -533,6 +553,11 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
                         && mWifiPickerTracker.getWifiState() == WifiManager.WIFI_STATE_ENABLED;
                 boolean isAirplaneModeOn =
                         mAirplaneModeEnabler != null && mAirplaneModeEnabler.isAirplaneModeOn();
+                MenuItem addNetworkItem = menu.findItem(MENU_ADD_NETWORK);
+                if (addNetworkItem != null) {
+                    addNetworkItem.setVisible(!mIsRestricted && mAddWifiNetworkPreference != null
+                            && mAddWifiNetworkPreference.isEnabled());
+                }
                 MenuItem fixConnectivityItem = menu.findItem(MENU_FIX_CONNECTIVITY);
                 if (fixConnectivityItem == null) {
                     return;
@@ -573,7 +598,36 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
 
     @Override
     protected int getPreferenceScreenResId() {
-        return R.xml.network_provider_settings;
+        return isIosWifiOnly() ? R.xml.ios_wifi_settings : R.xml.network_provider_settings;
+    }
+
+    /**
+     * iOS style: the homepage Wi-Fi row and {@code WIFI_SETTINGS} show Wi-Fi only, while mobile
+     * data moves to the Cellular page. The combined Internet page (Other networks, the
+     * NETWORK_PROVIDER_SETTINGS action, setup wizard and search results for mobile keys) is kept.
+     */
+    private boolean isIosWifiOnly() {
+        if (mIosWifiOnly != null) {
+            return mIosWifiOnly;
+        }
+        final Context context = getContext();
+        final Activity activity = getActivity();
+        if (context == null || activity == null) {
+            return false;
+        }
+        boolean wifiOnly = SettingsThemeHelper.isExpressiveTheme(context)
+                && !DesktopSettingsUtils.shouldShowTopLevelDeviceCategory(context)
+                && !WizardManagerHelper.isAnySetupWizard(activity.getIntent());
+        final Bundle args = getArguments();
+        final String target = args == null
+                ? null : args.getString(SettingsActivity.EXTRA_FRAGMENT_ARG_KEY);
+        if (PREF_KEY_MOBILE_DATA_TOGGLE.equals(target)
+                || PREF_KEY_PROVIDER_MOBILE_NETWORK.equals(target)) {
+            wifiOnly = false;
+        }
+        mIosWifiOnly = wifiOnly && ((args != null && args.getBoolean(EXTRA_IOS_WIFI_ONLY))
+                || activity instanceof com.android.settings.Settings.WifiSettingsActivity);
+        return mIosWifiOnly;
     }
 
     private void addPreferences() {
@@ -628,7 +682,7 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
     }
 
     private void addMobileDataPreferenceController() {
-        if (!showAnySubscriptionInfo(getContext())) {
+        if (!showAnySubscriptionInfo(getContext()) || isIosWifiOnly()) {
             return;
         }
         if (mMobileDataPreferenceController == null) {
@@ -640,7 +694,7 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
     }
 
     private void addNetworkMobileProviderController() {
-        if (!showAnySubscriptionInfo(getContext())) {
+        if (!showAnySubscriptionInfo(getContext()) || isIosWifiOnly()) {
             return;
         }
         if (mNetworkMobileProviderController == null) {
@@ -1854,6 +1908,7 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
 
     @Override
     public @Nullable String getPreferenceScreenBindingKey(@NonNull Context context) {
-        return NetworkProviderScreen.KEY;
+        // The Internet metadata would rebind the Wi-Fi only layout and its title.
+        return isIosWifiOnly() ? null : NetworkProviderScreen.KEY;
     }
 }

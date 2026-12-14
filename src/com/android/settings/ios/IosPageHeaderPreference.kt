@@ -34,6 +34,20 @@ constructor(context: Context, attrs: AttributeSet? = null) : Preference(context,
     }
 }
 
+/**
+ * A start-aligned header at the top of a card, followed by the rows it describes (for example the
+ * Wi-Fi switch). The group adapter gives it the top of the card background.
+ */
+class IosCardHeaderPreference
+@JvmOverloads
+constructor(context: Context, attrs: AttributeSet? = null) :
+    IosPageHeaderPreference(context, attrs) {
+
+    init {
+        layoutResource = R.layout.ios_page_header_start
+    }
+}
+
 /** A page header that keeps the colors of its brand mark. */
 class IosLogoHeaderPreference
 @JvmOverloads

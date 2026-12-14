@@ -29,4 +29,6 @@
     <string name="ios_bluetooth_address">Bluetooth</string>
     <string name="ios_certificate_trust">Pengaturan Kepercayaan Sertifikat</string>
     <string name="ios_android_details">Detail Android</string>
+    <string name="ios_wifi_description">Hubungkan ke Wi-Fi, lihat jaringan yang tersedia, dan kelola pengaturan untuk bergabung dengan jaringan dan hotspot di sekitar.</string>
+    <string name="ios_wifi_note">Akurasi lokasi, Quick Share, dan transmisi layar menggunakan Wi-Fi.</string>
 </resources>

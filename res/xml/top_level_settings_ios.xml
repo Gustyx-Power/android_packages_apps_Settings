@@ -39,7 +39,10 @@
             android:key="top_level_ios_wifi"
             android:order="-80"
             android:title="@string/wifi_settings"
-            settings:controller="com.android.settings.ios.homepage.IosWifiEntryController"/>
+            settings:controller="com.android.settings.ios.homepage.IosWifiEntryController">
+            <!-- Open the Wi-Fi only layout; the combined Internet page stays under Other networks. -->
+            <extra android:name="ios_wifi_only" android:value="true"/>
+        </com.android.settings.ios.IosHomepagePreference>
 
         <com.android.settings.ios.IosHomepagePreference
             android:fragment="com.android.settings.connecteddevice.BluetoothDashboardFragment"

@@ -37,4 +37,8 @@
     <string name="ios_bluetooth_address">Bluetooth</string>
     <string name="ios_certificate_trust">Certificate Trust Settings</string>
     <string name="ios_android_details">Android Details</string>
+    <!-- Description in the Wi-Fi page card. [CHAR LIMIT=NONE] -->
+    <string name="ios_wifi_description">Connect to Wi-Fi, view available networks, and manage settings for joining networks and nearby hotspots.</string>
+    <!-- Note below the Wi-Fi card. [CHAR LIMIT=NONE] -->
+    <string name="ios_wifi_note">Location accuracy, Quick Share and casting use Wi-Fi.</string>
 </resources>

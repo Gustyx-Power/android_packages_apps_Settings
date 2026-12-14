@@ -26,6 +26,8 @@ object IosIcon {
             "top_level_ios_airplane" to
                 Spec(R.drawable.ios_glyph_airplane, R.color.ios_icon_orange),
             "top_level_ios_wifi" to Spec(R.drawable.ios_glyph_wifi, R.color.ios_icon_blue),
+            "ios_wifi_header" to Spec(R.drawable.ios_glyph_wifi, R.color.ios_icon_blue),
+            "ios_cellular_header" to Spec(R.drawable.ios_glyph_cellular, R.color.ios_icon_green),
             "top_level_ios_bluetooth" to
                 Spec(R.drawable.ios_glyph_bluetooth, R.color.ios_icon_blue),
             "top_level_ios_cellular" to Spec(R.drawable.ios_glyph_cellular, R.color.ios_icon_green),
