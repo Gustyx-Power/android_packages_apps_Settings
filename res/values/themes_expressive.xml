@@ -18,9 +18,10 @@
     xmlns:androidprv="http://schemas.android.com/apk/prv/res/android">
 
     <style name="Transparent.Expressive">
-        <item name="alertDialogTheme">@style/Theme.AlertDialog.SettingsLib.Expressive</item>
+        <!-- iOS style: glass alerts (styles_ios_dialog.xml) -->
+        <item name="alertDialogTheme">@style/Theme.Ios.AlertDialog</item>
         <!-- For AlertDialog -->
-        <item name="android:alertDialogTheme">@style/Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive</item>
+        <item name="android:alertDialogTheme">@style/Theme.Ios.AlertDialog.Platform</item>
     </style>
 
     <style name="Theme.Settings.Expressive" parent="Theme.SettingsBase.Expressive">
@@ -54,9 +55,10 @@
         <item name="preferenceBackgroundColor">@drawable/preference_background</item>
 
         <!-- For AndroidX AlertDialog -->
-        <item name="alertDialogTheme">@style/Theme.AlertDialog.SettingsLib.Expressive</item>
+        <!-- iOS style: glass alerts (styles_ios_dialog.xml) -->
+        <item name="alertDialogTheme">@style/Theme.Ios.AlertDialog</item>
         <!-- For AlertDialog -->
-        <item name="android:alertDialogTheme">@style/Theme.DeviceDefault.AlertDialog.SettingsLib.Expressive</item>
+        <item name="android:alertDialogTheme">@style/Theme.Ios.AlertDialog.Platform</item>
 
         <item name="*android:lockPatternStyle">@style/LockPatternStyleExpressive</item>
 

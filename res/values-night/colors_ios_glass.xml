@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- iOS style: glass buttons in the toolbar, dark -->
+    <color name="ios_glass_fill">#E62C2C2E</color>
+    <color name="ios_glass_rim_top">#66FFFFFF</color>
+    <color name="ios_glass_rim_bottom">#14FFFFFF</color>
+    <color name="ios_glass_sheen">#14FFFFFF</color>
+    <!-- iOS style: alerts -->
+    <color name="ios_alert_bg">#E6262628</color>
+    <color name="ios_alert_button">#FF3A3A3C</color>
+    <color name="ios_alert_ripple">#29FFFFFF</color>
+</resources>
