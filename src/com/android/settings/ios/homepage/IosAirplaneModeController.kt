@@ -8,7 +8,6 @@ package com.android.settings.ios.homepage
 import android.content.Context
 import android.content.Intent
 import android.telephony.TelephonyManager
-import androidx.preference.Preference
 import androidx.preference.PreferenceScreen
 import com.android.settings.AirplaneModeEnabler
 import com.android.settings.Utils
@@ -45,6 +44,12 @@ class IosAirplaneModeController(context: Context, key: String) :
         super.displayPreference(screen)
         preference = screen.findPreference(preferenceKey)
         preference?.setSwitchChecked(enabler.isAirplaneModeOn)
+        // A switch row toggles in place; returning true also keeps TopLevelSettings from
+        // treating the tap as navigation (two-pane highlight, duplicate-click guard).
+        preference?.setOnPreferenceClickListener {
+            toggle()
+            true
+        }
     }
 
     override fun onStart() {
@@ -65,8 +70,7 @@ class IosAirplaneModeController(context: Context, key: String) :
         preference?.setSwitchChecked(isAirplaneModeOn)
     }
 
-    override fun handlePreferenceTreeClick(preference: Preference): Boolean {
-        if (preference.key != preferenceKey) return false
+    private fun toggle() {
         if (enabler.isInEcmMode) {
             // Leaving emergency callback mode needs the phone app's confirmation.
             mContext.startActivity(
@@ -74,12 +78,11 @@ class IosAirplaneModeController(context: Context, key: String) :
                     .setPackage(Utils.PHONE_PACKAGE_NAME)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             )
-            return true
+            return
         }
         val turnOn = !enabler.isAirplaneModeOn
         enabler.setAirplaneMode(turnOn)
-        this.preference?.setSwitchChecked(turnOn)
-        return true
+        preference?.setSwitchChecked(turnOn)
     }
 
     // The destination page already indexes this title; avoid a duplicate search result.

@@ -14,6 +14,7 @@ import android.widget.TextView
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
+import com.android.settingslib.RestrictedTopLevelPreference
 import com.android.settingslib.widget.AdaptiveIcon
 import com.google.android.material.materialswitch.MaterialSwitch
 
@@ -43,7 +44,9 @@ object IosHomepageRow {
         bindIcon(holder, glyphColor(extras))
 
         val summaryView = holder.findViewById(android.R.id.summary) as? TextView
+        // Restricted rows keep explaining why they are blocked, even while still enabled.
         val showSummary = !preference.isEnabled ||
+            (preference as? RestrictedTopLevelPreference)?.isDisabledByAdmin == true ||
             extras?.getBoolean(EXTRA_SHOW_SUMMARY, false) == true
         summaryView?.visibility =
             if (showSummary && !summaryView?.text.isNullOrEmpty()) View.VISIBLE else View.GONE
@@ -56,11 +59,13 @@ object IosHomepageRow {
         }
 
         val isSwitchRow = extras?.containsKey(EXTRA_SWITCH_CHECKED) == true
+        val checked = extras?.getBoolean(EXTRA_SWITCH_CHECKED, false) == true
         (holder.findViewById(R.id.ios_switch) as? MaterialSwitch)?.apply {
             visibility = if (isSwitchRow) View.VISIBLE else View.GONE
-            isChecked = extras?.getBoolean(EXTRA_SWITCH_CHECKED, false) == true
+            isChecked = checked
             isEnabled = preference.isEnabled
         }
+        (holder.itemView as? IosRowLayout)?.switchState = if (isSwitchRow) checked else null
         holder.findViewById(R.id.ios_chevron)?.visibility =
             if (isSwitchRow) View.GONE else View.VISIBLE
 

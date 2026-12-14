@@ -7,7 +7,7 @@
      (icon_frame, text_frame, alert_*). IosHomepageRow fills ios_status, ios_switch and
      ios_chevron. The card background does not pad the row, so the 16dp inner spacing on
      both sides lives here (as in homepage_preference_expressive). -->
-<LinearLayout
+<com.android.settings.ios.IosRowLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -142,4 +142,4 @@
         android:src="@drawable/ios_chevron"
         android:importantForAccessibility="no" />
 
-</LinearLayout>
+</com.android.settings.ios.IosRowLayout>
