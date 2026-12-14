@@ -16,10 +16,12 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.coordinatorlayout.widget.CoordinatorLayout
+import androidx.core.view.updatePadding
 import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.FragmentActivity
 import com.android.settings.R
 import com.android.settings.overlay.FeatureFactory
+import com.google.android.material.appbar.AppBarLayout
 import kotlin.math.roundToInt
 
 /**
@@ -27,8 +29,8 @@ import kotlin.math.roundToInt
  * list that hands over to a small centered title in the pinned bar while scrolling, and a
  * floating search field at the bottom instead of the search card on top.
  *
- * Only views are added or hidden; the homepage container, fragments and the app bar
- * behavior stay as upstream.
+ * Only views are added or hidden, and the list now scrolls under the bar (its app bar
+ * behavior is dropped). The homepage container and fragments stay as upstream.
  */
 object IosHomepageChrome {
 
@@ -46,6 +48,7 @@ object IosHomepageChrome {
             activity.findViewById<NestedScrollView>(R.id.main_content_scrollable_container) ?: return
         val content = activity.findViewById<LinearLayout>(R.id.homepage_container) ?: return
         val bar = activity.findViewById<LinearLayout>(R.id.app_bar_container) ?: return
+        val appBar = activity.findViewById<AppBarLayout>(R.id.app_bar) ?: return
         val density = activity.resources.displayMetrics.density
         fun dp(value: Int) = (value * density).roundToInt()
 
@@ -83,26 +86,47 @@ object IosHomepageChrome {
             smallTitle,
             LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f),
         )
-        val hairline = View(activity).apply {
-            setBackgroundColor(activity.getColor(R.color.ios_separator))
-            alpha = 0f
+        // The list scrolls under a transparent bar; glass appears behind the small title
+        // instead of a hairline. Before RuntimeShader, the bar stays solid above the list.
+        val glass = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+        var headerGlass: View? = null
+        if (glass) {
+            (scroll.layoutParams as? CoordinatorLayout.LayoutParams)?.behavior = null
+            appBar.background = null
+            bar.background = null
+            appBar.addOnLayoutChangeListener { _, _, top, _, bottom, _, _, _, _ ->
+                if (scroll.paddingTop != bottom - top) scroll.updatePadding(top = bottom - top)
+            }
+            headerGlass =
+                IosGlass.attachBehind(appBar, scroll, container, R.id.ios_header_glass,
+                        IosGlass.Style.HEADER)
+                    .apply {
+                        alpha = 0f
+                        visibility = View.INVISIBLE
+                    }
         }
-        (bar.parent as? ViewGroup)?.addView(
-            hairline,
-            ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1),
-        )
 
+        val titleLocation = IntArray(2)
+        val barLocation = IntArray(2)
         val updateTitles = {
             val half = largeTitle.height / 2f
             if (half > 0f) {
-                val start = content.top + largeTitle.top + half
-                val progress = ((scroll.scrollY - start) / half).coerceIn(0f, 1f)
+                // Fade in once the middle of the large title passes under the bar.
+                largeTitle.getLocationInWindow(titleLocation)
+                appBar.getLocationInWindow(barLocation)
+                val barBottom = barLocation[1] + appBar.height
+                val progress = ((barBottom - titleLocation[1] - half) / half).coerceIn(0f, 1f)
                 smallTitle.alpha = progress
-                hairline.alpha = progress
+                headerGlass?.apply {
+                    alpha = progress
+                    // An invisible glass is neither drawn nor sampling the list.
+                    visibility = if (progress > 0f) View.VISIBLE else View.INVISIBLE
+                }
             }
         }
         scroll.viewTreeObserver.addOnScrollChangedListener { updateTitles() }
         largeTitle.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> updateTitles() }
+        appBar.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> updateTitles() }
 
         val search = LayoutInflater.from(activity).inflate(R.layout.ios_search_pill, container, false)
         container.addView(
