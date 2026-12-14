@@ -8,4 +8,6 @@
     <dimen name="ios_separator_height">1px</dimen>
     <!-- iOS style: space between grouped cards (untitled categories). -->
     <dimen name="ios_group_gap">20dp</dimen>
+    <!-- iOS style: inset of the row content from the card edge, on every page. -->
+    <dimen name="ios_row_padding">16dp</dimen>
 </resources>
