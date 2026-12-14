@@ -101,8 +101,10 @@ object IosHomepageChrome {
                 IosGlass.attachBehind(appBar, scroll, container, R.id.ios_header_glass,
                         IosGlass.Style.HEADER)
                     .apply {
+                        // Keep the filtered layer in the render tree before the first scroll.
+                        // Backdrop already composites the tint and blur into a single layer.
+                        forceHasOverlappingRendering(false)
                         alpha = 0f
-                        visibility = View.INVISIBLE
                     }
         }
 
@@ -117,11 +119,7 @@ object IosHomepageChrome {
                 val barBottom = barLocation[1] + appBar.height
                 val progress = ((barBottom - titleLocation[1] - half) / half).coerceIn(0f, 1f)
                 smallTitle.alpha = progress
-                headerGlass?.apply {
-                    alpha = progress
-                    // An invisible glass is neither drawn nor sampling the list.
-                    visibility = if (progress > 0f) View.VISIBLE else View.INVISIBLE
-                }
+                headerGlass?.alpha = progress
             }
         }
         scroll.viewTreeObserver.addOnScrollChangedListener { updateTitles() }
