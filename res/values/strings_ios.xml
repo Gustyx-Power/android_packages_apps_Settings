@@ -17,6 +17,8 @@
     <string name="ios_software_update_title">Software Update</string>
     <string name="ios_device_management_title">Device Management</string>
     <string name="ios_autofill_passwords_title">AutoFill &amp; Passwords</string>
+    <string name="ios_profile_summary">Accounts, passwords &amp; users</string>
+    <string name="ios_device_profile">Device profile</string>
     <string name="ios_other_title">Other Settings</string>
     <string name="ios_reset_title">Transfer or Reset</string>
     <string name="ios_shutdown_title">Shut Down</string>

@@ -14,10 +14,10 @@
         android:order="-140"
         android:key="top_level_ios_profile_category">
         <com.android.settings.ios.IosProfilePreference
-            android:fragment="com.android.settings.accounts.AccountDashboardFragment"
+            android:fragment="com.android.settings.ios.IosAccountsFragment"
             android:key="top_level_accounts"
             android:order="-10"
-            android:summary="@string/summary_placeholder"
+            android:summary="@string/ios_profile_summary"
             settings:highlightableMenuKey="@string/menu_key_accounts"
             settings:controller="com.android.settings.ios.homepage.IosProfileController"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>

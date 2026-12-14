@@ -64,6 +64,9 @@ object IosIcon {
             "vpn_settings" to Spec(R.drawable.ios_glyph_vpn, R.color.ios_icon_blue),
             "date_time_settings" to Spec(R.drawable.ios_glyph_time, R.color.ios_icon_blue),
             "ios_autofill" to Spec(R.drawable.ios_glyph_lock, R.color.ios_icon_indigo),
+            "manage_accounts_screen" to Spec(R.drawable.ios_glyph_account, R.color.ios_icon_blue),
+            "ios_account_backup" to Spec(R.drawable.ios_glyph_backup, R.color.ios_icon_sky),
+            "ios_account_users" to Spec(R.drawable.ios_glyph_profiles, R.color.ios_icon_purple),
             "ios_shutdown" to Spec(R.drawable.ios_glyph_power, R.color.ios_icon_red),
             "developer_options" to Spec(R.drawable.ios_glyph_developer, R.color.ios_icon_gray),
             // Injected tiles use DashboardFeatureProvider's key: the prefix and the activity name.

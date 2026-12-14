@@ -57,8 +57,6 @@
             android:layout_below="@android:id/title"
             android:layout_alignStart="@android:id/title"
             android:textAlignment="viewStart"
-            android:singleLine="true"
-            android:ellipsize="end"
             android:textSize="15sp"
             android:textColor="@color/ios_label_secondary" />
     </RelativeLayout>

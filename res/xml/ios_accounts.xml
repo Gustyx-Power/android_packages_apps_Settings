@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="ios_accounts"
+    android:title="@string/account_settings">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="ios_account_intro">
+        <com.android.settings.ios.IosLogoHeaderPreference
+            android:key="ios_account_profile"
+            android:summary="@string/ios_device_profile"
+            settings:controller="com.android.settings.ios.homepage.IosProfileController" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="ios_account_services">
+        <com.android.settings.widget.HomepagePreference
+            android:key="manage_accounts_screen"
+            android:title="@string/accounts_and_backup_manage_accounts_title"
+            android:icon="@drawable/ios_glyph_account"
+            android:fragment="com.android.settings.accounts.ManageAccountsDashboardFragment" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="ios_autofill"
+            android:title="@string/ios_autofill_passwords_title"
+            android:singleLineTitle="false"
+            android:icon="@drawable/ios_glyph_lock"
+            android:fragment="com.android.settings.accounts.AccountDashboardFragment" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="ios_account_backup"
+            android:title="@string/accounts_and_backup_title"
+            android:icon="@drawable/ios_glyph_backup"
+            android:fragment="com.android.settings.backup.AccountsAndBackupDashboardFragment"
+            settings:controller="com.android.settings.backup.TopLevelAccountsAndBackupEntryPreferenceController" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="ios_account_device">
+        <com.android.settings.widget.HomepagePreference
+            android:key="ios_account_users"
+            android:title="@string/user_settings_title"
+            android:icon="@drawable/ios_glyph_profiles"
+            android:fragment="com.android.settings.users.UserSettings"
+            settings:controller="com.android.settings.users.MultiUserPreferenceController" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="top_level_safety_center"
+            android:title="@string/safety_center_title"
+            android:icon="@drawable/ios_glyph_safety"
+            settings:controller="com.android.settings.safetycenter.TopLevelSafetyCenterEntryPreferenceController" />
+
+        <com.android.settings.widget.HomepagePreference
+            android:key="top_level_security"
+            android:title="@string/security_settings_title"
+            android:icon="@drawable/ios_glyph_lock"
+            android:fragment="com.android.settings.security.SecuritySettings"
+            settings:controller="com.android.settings.security.TopLevelSecurityEntryPreferenceController" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>
