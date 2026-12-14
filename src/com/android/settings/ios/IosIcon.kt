@@ -56,6 +56,9 @@ object IosIcon {
             "top_level_supervision" to
                 Spec(R.drawable.ios_glyph_supervision, R.color.ios_icon_orange),
             "top_level_support" to Spec(R.drawable.ios_glyph_support, R.color.ios_icon_blue),
+            // Google services provide explicit key hints, independent of the activity alias.
+            "top_level_google" to Spec(R.drawable.ios_glyph_google, R.color.ios_icon_blue),
+            "top_level_wellbeing" to Spec(R.drawable.ios_glyph_wellbeing, R.color.ios_icon_green),
             "language_and_region_settings" to
                 Spec(R.drawable.ios_glyph_network, R.color.ios_icon_blue),
             "vpn_settings" to Spec(R.drawable.ios_glyph_vpn, R.color.ios_icon_blue),
