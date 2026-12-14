@@ -80,8 +80,9 @@ object IosIcon {
                 // neither the preference nor a recycled ImageView carries that tint forward.
                 val foreground = original.getDrawable(1)
                 val copy = foreground.constantState?.newDrawable(icon.resources)?.mutate()
-                copy?.setTint(Color.WHITE)
                 icon.setImageDrawable(copy ?: foreground)
+                // ImageView reapplies its cleared tint while assigning the drawable.
+                copy?.setTint(Color.WHITE)
             }
             // Account providers can supply raw photos instead of a monochrome glyph.
             else -> icon.setImageDrawable(original)
