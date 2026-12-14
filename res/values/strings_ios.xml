@@ -25,6 +25,8 @@
     <string name="ios_model_title">Model Number</string>
     <string name="ios_maintainer_title">Maintainer</string>
     <string name="ios_maintainer_value" translatable="false">GustyxPower - XMSROM</string>
+    <!-- ROM name in the About header. Not translated. -->
+    <string name="ios_about_header_title" translatable="false">LOSDOLIOS - LineageOS Delightful Operating Look iOS</string>
     <string name="ios_empty_value" translatable="false">-</string>
     <string name="ios_capacity">Capacity</string>
     <string name="ios_available">Available</string>

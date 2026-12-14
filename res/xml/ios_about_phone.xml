@@ -10,11 +10,11 @@
     android:title="@string/ios_about_title">
 
     <com.android.settingslib.widget.UntitledPreferenceCategory android:key="ios_about_intro">
-        <com.android.settings.ios.IosPageHeaderPreference
+        <com.android.settings.ios.IosLogoHeaderPreference
             android:key="ios_page_header_about"
-            android:title="@string/ios_about_title"
+            android:title="@string/ios_about_header_title"
             android:summary="@string/ios_about_description"
-            android:icon="@drawable/ios_glyph_about"
+            android:icon="@drawable/ios_lineage_logo"
             settings:searchable="false" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
@@ -39,7 +39,7 @@
             android:title="@*lineageos.platform:string/lineage_version"
             android:selectable="false"
             settings:enableCopying="true"
-            settings:controller="com.android.settings.deviceinfo.firmwareversion.LineageVersionDetailPreferenceController" />
+            settings:controller="com.android.settings.ios.IosLineageVersionController" />
 
         <com.android.settings.ios.IosAboutValuePreference
             android:key="firmware_version"
