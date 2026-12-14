@@ -15,7 +15,8 @@
   ~ limitations under the License.
   -->
 
-<com.google.android.material.materialswitch.MaterialSwitch
+<!-- iOS style: liquid glass switch -->
+<com.android.settings.ios.IosLiquidSwitch
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/switchWidget"
     android:layout_width="wrap_content"

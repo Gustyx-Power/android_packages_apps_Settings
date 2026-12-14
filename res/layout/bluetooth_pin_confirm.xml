@@ -114,7 +114,8 @@
                     android:hyphenationFrequency="normalFast"
                     android:textAppearance="@*android:style/TextAppearance.DeviceDefault.Caption" />
             </LinearLayout>
-            <com.google.android.material.materialswitch.MaterialSwitch
+            <!-- iOS style: liquid glass switch -->
+            <com.android.settings.ios.IosLiquidSwitch
                 android:theme="@style/Theme.Material3.DynamicColors.DayNight"
                 android:id="@+id/phonebook_sharing_message_confirm_pin"
                 android:layout_width="wrap_content"
@@ -122,7 +123,8 @@
                 android:gravity="center_vertical"
                 android:contentDescription="@string/bluetooth_pairing_phonebook_toggle_text"
                 android:switchMinWidth="48dp" />
-            <com.google.android.material.materialswitch.MaterialSwitch
+            <!-- iOS style: liquid glass switch -->
+            <com.android.settings.ios.IosLiquidSwitch
                 android:theme="@style/Theme.Material3.DynamicColors.DayNight"
                 android:id="@+id/phonebook_sharing_message_confirm_pin_expressive"
                 android:layout_width="wrap_content"

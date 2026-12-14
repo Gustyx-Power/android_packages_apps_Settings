@@ -448,7 +448,8 @@
                     android:textAppearance="?android:attr/textAppearanceSmall"/>
             </LinearLayout>
 
-            <com.google.android.material.materialswitch.MaterialSwitch
+            <!-- iOS style: liquid glass switch -->
+            <com.android.settings.ios.IosLiquidSwitch
                 android:id="@+id/share_wifi_network"
                 style="@style/SettingslibSwitchStyle.Expressive"
                 android:theme="@style/Theme.Material3.DynamicColors.DayNight"
@@ -492,7 +493,8 @@
                     android:textAppearance="?android:attr/textAppearanceSmall"/>
             </LinearLayout>
 
-            <com.google.android.material.materialswitch.MaterialSwitch
+            <!-- iOS style: liquid glass switch -->
+            <com.android.settings.ios.IosLiquidSwitch
                 android:id="@+id/edit_wifi_network_configuration"
                 style="@style/SettingslibSwitchStyle.Expressive"
                 android:theme="@style/Theme.Material3.DynamicColors.DayNight"

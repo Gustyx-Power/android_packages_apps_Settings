@@ -54,7 +54,8 @@
         android:textColor="@color/materialColorOnSurface"/>
 
     <!-- Toggle -->
-    <com.google.android.material.materialswitch.MaterialSwitch
+    <!-- iOS style: liquid glass switch -->
+    <com.android.settings.ios.IosLiquidSwitch
         android:layout_alignParentEnd="true"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

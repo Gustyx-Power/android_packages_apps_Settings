@@ -127,7 +127,7 @@
         </FrameLayout>
     </FrameLayout>
 
-    <com.google.android.material.materialswitch.MaterialSwitch
+    <com.android.settings.ios.IosLiquidSwitch
         android:id="@+id/ios_switch"
         android:theme="@style/Theme.Material3.DynamicColors.DayNight"
         style="@style/SettingslibSwitchStyle.Expressive"
