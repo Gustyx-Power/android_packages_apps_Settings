@@ -41,4 +41,18 @@
     <string name="ios_wifi_description">Connect to Wi-Fi, view available networks, and manage settings for joining networks and nearby hotspots.</string>
     <!-- Note below the Wi-Fi card. [CHAR LIMIT=NONE] -->
     <string name="ios_wifi_note">Location accuracy, Quick Share and casting use Wi-Fi.</string>
+    <!-- Description in the Cellular page card. [CHAR LIMIT=NONE] -->
+    <string name="ios_cellular_description">Manage mobile data, your SIMs, and calling options for this phone.</string>
+    <!-- Cellular page row that opens the network settings of the data SIM. [CHAR LIMIT=40] -->
+    <string name="ios_cellular_options">Cellular Data Options</string>
+    <!-- Cellular page group that lists the SIMs. [CHAR LIMIT=20] -->
+    <string name="ios_sims_title">SIMs</string>
+    <!-- Disabled row shown when no SIM is inserted. [CHAR LIMIT=30] -->
+    <string name="ios_no_sim">No SIM</string>
+    <!-- Cellular page row that downloads an eSIM. [CHAR LIMIT=30] -->
+    <string name="ios_add_esim">Add eSIM</string>
+    <!-- Cellular page row that opens the SIM lock settings. [CHAR LIMIT=30] -->
+    <string name="ios_sim_pin">SIM PIN</string>
+    <!-- Note below the Cellular card. [CHAR LIMIT=NONE] -->
+    <string name="ios_cellular_note">Turn off mobile data to restrict all data to Wi-Fi, including email, web browsing and push notifications.</string>
 </resources>

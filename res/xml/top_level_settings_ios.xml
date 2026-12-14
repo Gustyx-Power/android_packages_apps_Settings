@@ -53,7 +53,7 @@
             settings:controller="com.android.settings.ios.homepage.IosBluetoothEntryController"/>
 
         <com.android.settings.ios.IosHomepagePreference
-            android:fragment="com.android.settings.network.MobileNetworkListFragment"
+            android:fragment="com.android.settings.ios.IosCellularFragment"
             android:icon="@drawable/ic_network_cell"
             android:key="top_level_ios_cellular"
             android:order="-60"

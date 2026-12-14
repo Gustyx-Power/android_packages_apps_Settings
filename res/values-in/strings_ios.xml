@@ -31,4 +31,11 @@
     <string name="ios_android_details">Detail Android</string>
     <string name="ios_wifi_description">Hubungkan ke Wi-Fi, lihat jaringan yang tersedia, dan kelola pengaturan untuk bergabung dengan jaringan dan hotspot di sekitar.</string>
     <string name="ios_wifi_note">Akurasi lokasi, Quick Share, dan transmisi layar menggunakan Wi-Fi.</string>
+    <string name="ios_cellular_description">Kelola data seluler, SIM, dan opsi panggilan di ponsel ini.</string>
+    <string name="ios_cellular_options">Opsi Data Seluler</string>
+    <string name="ios_sims_title">SIM</string>
+    <string name="ios_no_sim">Tidak Ada SIM</string>
+    <string name="ios_add_esim">Tambah eSIM</string>
+    <string name="ios_sim_pin">PIN SIM</string>
+    <string name="ios_cellular_note">Matikan data seluler untuk membatasi semua data ke Wi-Fi, termasuk email, penjelajahan web, dan notifikasi push.</string>
 </resources>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!--
+     Cellular page opened from the homepage. Rows stay visible without a SIM and are disabled
+     until a SIM is active. Each row opens the Android screen that owns the setting.
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="ios_cellular_screen"
+    android:title="@string/ios_cellular_title">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="ios_cellular_main">
+        <com.android.settings.ios.IosCardHeaderPreference
+            android:key="ios_cellular_header"
+            settings:title="@string/ios_cellular_title"
+            android:summary="@string/ios_cellular_description"
+            android:icon="@drawable/ios_glyph_cellular"
+            settings:searchable="false"/>
+        <SwitchPreferenceCompat
+            android:key="ios_mobile_data"
+            android:title="@string/mobile_data_settings_title"
+            settings:controller="com.android.settings.ios.IosMobileDataController"/>
+        <Preference
+            android:key="ios_cellular_options"
+            android:title="@string/ios_cellular_options"
+            settings:controller="com.android.settings.ios.IosCellularLinkController"/>
+        <Preference
+            android:key="ios_cellular_hotspot"
+            android:title="@string/ios_personal_hotspot_title"
+            android:fragment="com.android.settings.network.tether.TetherSettings"/>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settings.ios.IosNotePreference
+        android:key="ios_cellular_note"
+        android:title="@string/ios_cellular_note"
+        settings:searchable="false"/>
+
+    <PreferenceCategory
+        android:key="ios_sims"
+        android:title="@string/ios_sims_title"
+        settings:controller="com.android.settings.ios.IosSimListController">
+        <Preference
+            android:key="ios_no_sim"
+            android:order="-1"
+            android:title="@string/ios_no_sim"
+            android:icon="@drawable/ic_sim_card"
+            android:enabled="false"
+            android:selectable="false"
+            settings:searchable="false"/>
+    </PreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="ios_cellular_more">
+        <Preference
+            android:key="ios_esim"
+            android:title="@string/ios_add_esim"
+            settings:controller="com.android.settings.ios.IosCellularLinkController">
+            <intent android:action="android.telephony.euicc.action.PROVISION_EMBEDDED_SUBSCRIPTION"
+                    android:targetPackage="com.android.phone">
+                <extra android:name="android.telephony.euicc.extra.FORCE_PROVISION"
+                       android:value="true"/>
+            </intent>
+        </Preference>
+        <Preference
+            android:key="ios_wifi_calling"
+            android:title="@string/wifi_calling_settings_title"
+            settings:controller="com.android.settings.ios.IosCellularLinkController"/>
+        <Preference
+            android:key="ios_sim_pin"
+            android:title="@string/ios_sim_pin"
+            settings:controller="com.android.settings.ios.IosCellularLinkController"/>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>
