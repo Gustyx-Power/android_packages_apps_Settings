@@ -35,26 +35,25 @@ import kotlinx.coroutines.launch
 open class SystemUpdatePreferenceController(context: Context, preferenceKey: String) :
     BasePreferenceController(context, preferenceKey) {
     private val userManager: UserManager = context.userManager
-    private val systemUpdateRepository = SystemUpdateRepository(context)
+    private val updateIntent by lazy { SystemUpdateRepository(context).getSystemUpdateIntent() }
     private val clientInitiatedActionRepository = ClientInitiatedActionRepository(context)
     private lateinit var preference: Preference
 
     override fun getAvailabilityStatus() =
-        if (mContext.resources.getBoolean(R.bool.config_show_system_update_settings) &&
-            userManager.isAdminUser
-        ) AVAILABLE else UNSUPPORTED_ON_DEVICE
+        if (
+            mContext.resources.getBoolean(R.bool.config_show_system_update_settings) &&
+                userManager.isAdminUser &&
+                updateIntent != null
+        ) {
+            AVAILABLE
+        } else {
+            UNSUPPORTED_ON_DEVICE
+        }
 
     override fun displayPreference(screen: PreferenceScreen) {
         super.displayPreference(screen)
         preference = screen.findPreference(preferenceKey)!!
-        if (isAvailable) {
-            val intent = systemUpdateRepository.getSystemUpdateIntent()
-            if (intent != null) {  // Replace the intent with this specific activity
-                preference.intent = intent
-            } else { // Did not find a matching activity, so remove the preference
-                screen.removePreference(preference)
-            }
-        }
+        if (isAvailable) preference.intent = updateIntent
     }
 
     override fun handlePreferenceTreeClick(preference: Preference): Boolean {
