@@ -35,6 +35,7 @@ import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
+import com.android.settings.ios.IosPages;
 import com.android.settings.core.BasePreferenceController;
 import com.android.settingslib.Utils;
 import com.android.settingslib.applications.ApplicationsState;
@@ -165,6 +166,12 @@ public class AppsPreferenceController extends BasePreferenceController implement
         mGeneralCategory = screen.findPreference(KEY_GENERAL_CATEGORY);
         mAllAppsInfoPref = screen.findPreference(KEY_ALL_APP_INFO);
         mSeeAllPref = screen.findPreference(KEY_SEE_ALL);
+        if (IosPages.isEnabled(mContext)) {
+            // The fragment destination already gives this row a trailing chevron. Load the XML
+            // icon first: setIcon(null) is a no-op while only its resource id is set.
+            mSeeAllPref.getIcon();
+            mSeeAllPref.setIcon(null);
+        }
         mRecentAppsCategory.setVisible(false);
         mGeneralCategory.setVisible(false);
         mAllAppsInfoPref.setVisible(false);
