@@ -12,6 +12,7 @@
     <dimen name="ios_row_min_height">52dp</dimen>
     <!-- iOS style: text inside a card starts here, measured from the screen edge. -->
     <dimen name="ios_text_inset">16dp</dimen>
+    <dimen name="ios_volume_vertical_padding">6dp</dimen>
 
     <!-- iOS style: overrides of the SliderPreference dimens with the same names. -->
     <dimen name="settingslib_expressive_slider_track_height">6dp</dimen>

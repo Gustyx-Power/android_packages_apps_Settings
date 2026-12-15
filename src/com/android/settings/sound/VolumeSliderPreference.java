@@ -32,6 +32,7 @@ import androidx.preference.PreferenceViewHolder;
 
 import com.android.internal.jank.InteractionJankMonitor;
 import com.android.settings.R;
+import com.android.settings.ios.IosPages;
 import com.android.settingslib.RestrictedSliderPreference;
 
 import com.google.android.material.slider.Slider;
@@ -128,6 +129,12 @@ public class VolumeSliderPreference extends RestrictedSliderPreference {
     @Override
     public void onBindViewHolder(PreferenceViewHolder view) {
         super.onBindViewHolder(view);
+        View content = view.findViewById(R.id.volume_slider_content);
+        if (content != null && IosPages.isEnabled(getContext())) {
+            int padding = getContext().getResources().getDimensionPixelSize(
+                    R.dimen.ios_volume_vertical_padding);
+            content.setPaddingRelative(0, padding, 0, padding);
+        }
         mIconView = (ImageView) view.findViewById(com.android.internal.R.id.icon);
         mSuppressionTextView = (TextView) view.findViewById(R.id.suppression_text);
         mTitle = (TextView) view.findViewById(com.android.internal.R.id.title);
