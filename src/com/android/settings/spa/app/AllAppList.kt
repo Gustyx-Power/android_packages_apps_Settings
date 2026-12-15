@@ -25,6 +25,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
 import com.android.settings.flags.Flags
+import com.android.settings.ios.compose.IosAppRow
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
 import com.android.settings.utils.HsuUtils
 import com.android.settingslib.spa.framework.common.SettingsEntryBuilder
@@ -38,6 +39,7 @@ import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spa.widget.ui.SpinnerOption
 import com.android.settingslib.spaprivileged.framework.compose.getPlaceholder
+import com.android.settingslib.spaprivileged.model.app.rememberAppRepository
 import com.android.settingslib.spaprivileged.model.app.AppListModel
 import com.android.settingslib.spaprivileged.model.app.AppRecord
 import com.android.settingslib.spaprivileged.model.app.installed
@@ -162,9 +164,12 @@ class AllAppListModel(
         val enabled =
             !android.multiuser.Flags.hsuAppManagement() ||
                 HsuUtils.canControlHsuApp(context, record.app)
-        AppListItem(
-            onClick = if (enabled) AppInfoSettingsProvider.navigator(app = record.app) else null,
+        IosAppRow(
+            icon = rememberAppRepository().produceIcon(record.app).value,
+            label = label,
+            summary = summary,
             enabled = enabled,
+            onClick = if (enabled) AppInfoSettingsProvider.navigator(app = record.app) else null,
         )
     }
 }
