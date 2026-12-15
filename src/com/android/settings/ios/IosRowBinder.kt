@@ -7,6 +7,7 @@ package com.android.settings.ios
 
 import android.content.Context
 import android.text.Spanned
+import android.text.method.PasswordTransformationMethod
 import android.text.style.ClickableSpan
 import android.util.AttributeSet
 import android.view.View
@@ -71,6 +72,8 @@ object IosRowBinder {
                 title != null &&
                 summary != null &&
                 summary.isVisible &&
+                // Only the original summary view applies the password transformation.
+                summary.transformationMethod !is PasswordTransformationMethod &&
                 !hasLinks(text) &&
                 IosRowValue.fitsAtEnd(
                     text,
