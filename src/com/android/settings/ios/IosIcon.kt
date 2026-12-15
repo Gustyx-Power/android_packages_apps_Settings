@@ -33,6 +33,7 @@ object IosIcon {
             "ios_bluetooth_header" to Spec(R.drawable.ios_glyph_bluetooth, R.color.ios_icon_blue),
             "top_level_ios_cellular" to Spec(R.drawable.ios_glyph_cellular, R.color.ios_icon_green),
             "top_level_ios_hotspot" to Spec(R.drawable.ios_glyph_hotspot, R.color.ios_icon_green),
+            "tether_prefs_top_intro" to Spec(R.drawable.ios_glyph_hotspot, R.color.ios_icon_green),
             "top_level_network" to Spec(R.drawable.ios_glyph_network, R.color.ios_icon_blue),
             "top_level_connected_devices" to
                 Spec(R.drawable.ios_glyph_devices, R.color.ios_icon_blue),

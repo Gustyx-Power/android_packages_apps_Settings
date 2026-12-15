@@ -21,11 +21,13 @@ import android.content.Intent;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
 import com.android.settings.SettingsDumpService;
 import com.android.settings.core.OnActivityResultListener;
 import com.android.settings.dashboard.DashboardFragment;
+import com.android.settings.ios.IosPreferenceGroups;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.core.lifecycle.Lifecycle;
@@ -53,6 +55,16 @@ public class NetworkDashboardFragment extends DashboardFragment implements
     @Override
     protected int getPreferenceScreenResId() {
         return R.xml.network_provider_internet;
+    }
+
+    @Override
+    protected void displayResourceTilesToScreen(PreferenceScreen screen) {
+        IosPreferenceGroups.group(screen, "internet_settings", "calls_and_sms",
+                "mobile_network_list", "airplane_mode_on", "airplane_mode_settings");
+        IosPreferenceGroups.group(screen, "tether_settings", "restrict_background_parent_entry");
+        IosPreferenceGroups.group(screen, "vpn_settings", "private_dns_settings",
+                "adaptive_connectivity", "cellular_security_network_internet");
+        super.displayResourceTilesToScreen(screen);
     }
 
     @Override

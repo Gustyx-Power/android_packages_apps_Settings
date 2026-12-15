@@ -59,6 +59,8 @@ import com.android.settings.Utils;
 import com.android.settings.dashboard.RestrictedDashboardFragment;
 import com.android.settings.datausage.DataSaverBackend;
 import com.android.settings.flags.Flags;
+import com.android.settings.ios.IosCardHeaderPreference;
+import com.android.settings.ios.IosPages;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.wifi.WifiUtils;
 import com.android.settings.wifi.tether.WifiTetherPreferenceController;
@@ -154,7 +156,7 @@ public class TetherSettings extends RestrictedDashboardFragment
 
     @Override
     protected int getPreferenceScreenResId() {
-        return R.xml.tether_prefs;
+        return IosPages.select(getContext(), R.xml.ios_tether, R.xml.tether_prefs);
     }
 
     @SuppressWarnings("NullAway")
@@ -208,7 +210,7 @@ public class TetherSettings extends RestrictedDashboardFragment
         final boolean ethernetAvailable = (mEm != null);
 
         if (!usbAvailable || Utils.isMonkeyRunning()) {
-            getPreferenceScreen().removePreference(mUsbTether);
+            removePreference(KEY_USB_TETHER_SETTINGS);
         }
 
         if (!isCatalystEnabled() && mWifiTetherPreferenceController != null) {
@@ -217,7 +219,7 @@ public class TetherSettings extends RestrictedDashboardFragment
 
         if (!isBluetoothTetherSwitchMigrated()) {
             if (!bluetoothAvailable) {
-                getPreferenceScreen().removePreference(mBluetoothTether);
+                removePreference(KEY_ENABLE_BLUETOOTH_TETHERING);
             } else {
                 BluetoothPan pan = mBluetoothPan.get();
                 if (pan != null && pan.isTetheringOn()) {
@@ -227,7 +229,7 @@ public class TetherSettings extends RestrictedDashboardFragment
                 }
             }
         }
-        if (!ethernetAvailable) getPreferenceScreen().removePreference(mEthernetTether);
+        if (!ethernetAvailable) removePreference(KEY_ENABLE_ETHERNET_TETHERING);
         // Set initial state based on Data Saver mode.
         onDataSaverChanged(mDataSaverBackend.isDataSaverEnabled());
     }
@@ -300,10 +302,14 @@ public class TetherSettings extends RestrictedDashboardFragment
     void setTopIntroPreferenceTitle() {
         final Preference topIntroPreference = findPreference(KEY_TETHER_PREFS_TOP_INTRO);
         final WifiManager wifiManager = mContext.getSystemService(WifiManager.class);
-        if (wifiManager.isStaApConcurrencySupported()) {
-            topIntroPreference.setTitle(R.string.tethering_footer_info_sta_ap_concurrency);
+        final int description = wifiManager != null && wifiManager.isStaApConcurrencySupported()
+                ? R.string.tethering_footer_info_sta_ap_concurrency
+                : R.string.tethering_footer_info;
+        if (topIntroPreference instanceof IosCardHeaderPreference) {
+            topIntroPreference.setSummary(description);
+            requireActivity().setTitle(R.string.ios_personal_hotspot_title);
         } else {
-            topIntroPreference.setTitle(R.string.tethering_footer_info);
+            topIntroPreference.setTitle(description);
         }
     }
 
