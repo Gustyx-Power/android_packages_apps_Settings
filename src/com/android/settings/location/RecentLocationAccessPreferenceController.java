@@ -35,6 +35,7 @@ import com.android.internal.config.sysui.SystemUiDeviceConfigFlags;
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.dashboard.profileselector.ProfileSelectFragment;
+import com.android.settings.ios.IosPages;
 import com.android.settingslib.applications.RecentAppOpsAccess;
 import com.android.settingslib.utils.StringUtil;
 import com.android.settingslib.widget.AppPreference;
@@ -49,6 +50,7 @@ public class RecentLocationAccessPreferenceController extends LocationBasePrefer
     private static final String TAG = RecentLocationAccessPreferenceController.class
             .getSimpleName();
     public static final int MAX_APPS = 3;
+    private static final String KEY_IOS_SEE_ALL = "ios_recent_location_access_see_all";
     @VisibleForTesting
     RecentAppOpsAccess mRecentLocationApps;
     private PreferenceCategory mCategoryRecentLocationRequests;
@@ -157,6 +159,13 @@ public class RecentLocationAccessPreferenceController extends LocationBasePrefer
             banner.setTitle(R.string.location_no_recent_accesses);
             banner.setSelectable(false);
             mCategoryRecentLocationRequests.addPreference(banner);
+        }
+        if (IosPages.isEnabled(mContext)) {
+            final Preference seeAll = new Preference(prefContext);
+            seeAll.setKey(KEY_IOS_SEE_ALL);
+            seeAll.setTitle(R.string.location_recent_location_access_see_all);
+            seeAll.setFragment(RecentLocationAccessSeeAllFragment.class.getName());
+            mCategoryRecentLocationRequests.addPreference(seeAll);
         }
     }
 

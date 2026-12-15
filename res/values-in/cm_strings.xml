@@ -91,4 +91,6 @@
     <string name="battery_design_capacity_summary">%1$d mAh</string>
     <string name="battery_maximum_capacity">Kapasitas maksimum</string>
     <string name="battery_maximum_capacity_summary">%1$d mAh (%2$d%%)</string>
+    <string name="assisted_gps">Gunakan GPS berbantuan</string>
+    <string name="assisted_gps_summary">Unduh data bantuan satelit dari internet agar GPS lebih cepat menemukan lokasi. Untuk panggilan darurat, GPS berbantuan selalu diizinkan.</string>
 </resources>

@@ -33,10 +33,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
+import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
 import com.android.settings.SettingsActivity;
 import com.android.settings.dashboard.DashboardFragment;
+import com.android.settings.ios.IosPages;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.widget.SettingsMainSwitchBar;
 import com.android.settingslib.location.RecentLocationApps;
@@ -70,6 +72,7 @@ public class LocationSettings extends DashboardFragment implements
 
     private static final String TAG = "LocationSettings";
     private static final String RECENT_LOCATION_ACCESS_PREF_KEY = "recent_location_access";
+    private static final String SEE_ALL_PREF_KEY = "recent_location_access_see_all_button";
 
     private LocationSwitchBarController mSwitchBarController;
     private LocationEnabler mLocationEnabler;
@@ -135,6 +138,20 @@ public class LocationSettings extends DashboardFragment implements
     @Override
     protected int getPreferenceScreenResId() {
         return R.xml.location_settings;
+    }
+
+    @Override
+    public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+        super.onCreatePreferences(savedInstanceState, rootKey);
+        final PreferenceScreen screen = getPreferenceScreen();
+        if (screen == null || !IosPages.isEnabled(requireContext())) {
+            return;
+        }
+        // This category only holds the legacy button and would leave an empty gap.
+        final Preference seeAll = screen.findPreference(SEE_ALL_PREF_KEY);
+        if (seeAll != null && seeAll.getParent() != null && seeAll.getParent() != screen) {
+            screen.removePreference(seeAll.getParent());
+        }
     }
 
     @Override
