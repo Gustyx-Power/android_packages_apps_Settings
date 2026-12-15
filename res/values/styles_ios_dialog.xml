@@ -29,6 +29,9 @@
         <item name="windowMinWidthMinor">@dimen/ios_alert_width</item>
         <item name="windowMinWidthMajor">@dimen/ios_alert_width</item>
         <item name="android:colorBackground">@color/ios_alert_bg</item>
+        <!-- Plain text in custom dialog views uses these; the Material values fade on this card. -->
+        <item name="android:textColorSecondary">@color/ios_detail</item>
+        <item name="android:textColorTertiary">@color/ios_detail</item>
         <item name="colorAccent">@color/ios_accent</item>
         <item name="android:colorAccent">@color/ios_accent</item>
         <item name="android:windowTitleStyle">@style/Ios.AlertTitle</item>
@@ -52,6 +55,9 @@
         <item name="android:windowMinWidthMinor">@dimen/ios_alert_width</item>
         <item name="android:windowMinWidthMajor">@dimen/ios_alert_width</item>
         <item name="android:colorBackground">@color/ios_alert_bg</item>
+        <!-- Plain text in custom dialog views uses these; the Material values fade on this card. -->
+        <item name="android:textColorSecondary">@color/ios_detail</item>
+        <item name="android:textColorTertiary">@color/ios_detail</item>
         <item name="android:colorAccent">@color/ios_accent</item>
         <item name="android:windowTitleStyle">@style/Ios.AlertTitle</item>
         <item name="android:dialogPreferredPadding">20dp</item>
@@ -59,6 +65,20 @@
         <item name="android:buttonBarPositiveButtonStyle">@style/Ios.AlertButton.Primary</item>
         <item name="android:buttonBarNegativeButtonStyle">@style/Ios.AlertButton</item>
         <item name="android:buttonBarNeutralButtonStyle">@style/Ios.AlertButton</item>
+    </style>
+
+    <!-- Replaces the SettingsLib theme of CreateUserActivity, a window that only hosts dialogs and
+         would otherwise take its colors from the wallpaper. -->
+    <style name="Theme.Transparent" parent="@android:style/Theme.DeviceDefault.Settings">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:colorAccent">@color/ios_accent</item>
+        <item name="android:textColorPrimary">@color/ios_label</item>
+        <item name="android:textColorSecondary">@color/ios_detail</item>
+        <item name="android:alertDialogTheme">@style/Theme.Ios.AlertDialog.Platform</item>
     </style>
 
     <style name="Ios.AlertDialogStyle" parent="AlertDialog.AppCompat">
@@ -85,8 +105,9 @@
         <item name="android:textAllCaps">false</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:minWidth">88dp</item>
-        <item name="android:paddingStart">12dp</item>
-        <item name="android:paddingEnd">12dp</item>
+        <!-- Narrow enough to keep a word like "Berikutnya" on one line at 130% text size. -->
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
         <item name="android:layout_marginStart">4dp</item>
         <item name="android:layout_marginEnd">4dp</item>
         <item name="android:stateListAnimator">@null</item>
