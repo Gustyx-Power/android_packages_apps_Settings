@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ios_language_edit"
+    android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:paddingEnd="16dp" android:paddingStart="4dp">
+    <Button
+        android:id="@+id/ios_language_edit_button"
+        style="?android:attr/borderlessButtonStyle"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:background="@drawable/ios_language_pill"
+        android:foreground="?android:attr/selectableItemBackgroundBorderless"
+        android:paddingHorizontal="14dp"
+        android:minHeight="48dp" android:minWidth="48dp"
+        android:textAllCaps="false" android:textSize="15sp"
+        android:textColor="@color/ios_accent" />
+</FrameLayout>

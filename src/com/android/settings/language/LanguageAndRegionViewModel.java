@@ -35,6 +35,10 @@ public class LanguageAndRegionViewModel extends AndroidViewModel {
     protected LocaleStore.LocaleInfo mDefaultAfterChange;
     protected LocaleStore.LocaleInfo mSelectedLocaleInfo;
     protected int mMenuItemId;
+    // Only the original list and indices survive recreation, never a pending system write.
+    String mDragSource = "";
+    int mDragFrom;
+    int mDragTo;
 
     public LanguageAndRegionViewModel(@NonNull Application application) {
         super(application);

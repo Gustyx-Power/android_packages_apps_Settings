@@ -58,6 +58,7 @@ import com.android.internal.app.LocaleStore;
 import com.android.settings.R;
 import com.android.settings.core.SubSettingLauncher;
 import com.android.settings.dashboard.RestrictedDashboardFragment;
+import com.android.settings.ios.IosPages;
 import com.android.settings.localepicker.LocaleDialogFragment;
 import com.android.settings.localepicker.LocaleUtils;
 import com.android.settings.localepicker.SystemLocalePickerFragment;
@@ -104,6 +105,7 @@ public class LanguageAndRegionSettings extends RestrictedDashboardFragment {
     private boolean mIsUiRestricted;
     private UserPreferredLocalePreferenceController mUserPreferredLocalePreferenceController;
     private LanguageAndRegionViewModel mViewModel;
+    private @Nullable IosLanguageEditor mEditor;
 
     @SuppressWarnings("NullAway")
     public LanguageAndRegionSettings() {
@@ -131,6 +133,10 @@ public class LanguageAndRegionSettings extends RestrictedDashboardFragment {
             @NonNull ViewGroup container, @NonNull Bundle savedInstanceState) {
         mAddLanguagePreference = (ButtonPreference) getPreferenceScreen().findPreference(
                 KEY_ADD_A_LANGUAGE);
+        if (IosPages.isEnabled(requireContext())) {
+            mAddLanguagePreference.setLayoutResource(R.layout.ios_language_add);
+            mAddLanguagePreference.setIcon((android.graphics.drawable.Drawable) null);
+        }
         mAddLanguagePreference.setOnClickListener(v -> {
             FeatureFactory.getFeatureFactory().getMetricsFeatureProvider()
                     .logSettingsTileClick(INDEX_KEY_ADD_LANGUAGE, getMetricsCategory());
@@ -146,7 +152,10 @@ public class LanguageAndRegionSettings extends RestrictedDashboardFragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         mViewModel = new ViewModelProvider(this).get(LanguageAndRegionViewModel.class);
-        mViewModel.getDialogType().observe(this, this::showConfirmDialogByType);
+        mViewModel.getDialogType().observe(getViewLifecycleOwner(), this::showConfirmDialogByType);
+        if (IosPages.isEnabled(requireContext())) {
+            mEditor = new IosLanguageEditor(this, mUserPreferredLocalePreferenceController);
+        }
 
         Intent intent = getIntent();
         String action = intent != null ? intent.getAction() : "";
@@ -170,6 +179,9 @@ public class LanguageAndRegionSettings extends RestrictedDashboardFragment {
 
         final boolean previouslyRestricted = mIsUiRestricted;
         mIsUiRestricted = isUiRestricted();
+        if (mEditor != null) {
+            mEditor.refresh(mIsUiRestricted);
+        }
         final TextView emptyView = getEmptyTextView();
         if (mIsUiRestricted && !previouslyRestricted) {
             // Lock it down.
@@ -179,6 +191,12 @@ public class LanguageAndRegionSettings extends RestrictedDashboardFragment {
             // Unlock it.
             emptyView.setVisibility(View.GONE);
         }
+    }
+
+    @Override
+    public void onDestroyView() {
+        mEditor = null;
+        super.onDestroyView();
     }
 
     @Override
@@ -202,6 +220,10 @@ public class LanguageAndRegionSettings extends RestrictedDashboardFragment {
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        if (mEditor != null && (resultCode != Activity.RESULT_OK || isUiRestricted())) {
+            mUserPreferredLocalePreferenceController.updatePreferences();
+            return;
+        }
         if (data == null || data.getExtras() == null) {
             Log.d(TAG, "Fail to get intent from dialog. Request code = " + requestCode);
             return;
@@ -268,6 +290,14 @@ public class LanguageAndRegionSettings extends RestrictedDashboardFragment {
     }
 
     private void updatePreference(LocaleStore.LocaleInfo localeInfo, int menuId) {
+        if (menuId == R.id.ios_language_handle) {
+            mUserPreferredLocalePreferenceController.confirmDrag();
+            return;
+        }
+        if (mEditor != null && !mUserPreferredLocalePreferenceController.canApply(localeInfo, menuId)) {
+            mUserPreferredLocalePreferenceController.updatePreferences();
+            return;
+        }
         mUserPreferredLocalePreferenceController.setUpdatedLocaleList(localeInfo, menuId);
         mUserPreferredLocalePreferenceController.doTheUpdate();
         mUserPreferredLocalePreferenceController.updatePreferences();

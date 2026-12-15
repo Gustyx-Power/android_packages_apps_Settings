@@ -23,9 +23,11 @@ import static com.android.settings.localepicker.LocaleDialogFragment.DIALOG_REMO
 import static com.android.settings.localepicker.LocaleUtils.getFirstTranslatedLocalePosition;
 import static com.android.settings.localepicker.LocaleUtils.getUserLocaleList;
 
+import android.app.LocaleManager;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.os.LocaleList;
+import android.os.UserManager;
 import android.util.ArrayMap;
 import android.util.Log;
 
@@ -42,6 +44,7 @@ import androidx.preference.PreferenceScreen;
 import com.android.internal.app.LocalePicker;
 import com.android.internal.app.LocaleStore;
 import com.android.settings.core.BasePreferenceController;
+import com.android.settings.ios.IosPages;
 import com.android.settings.localepicker.NotificationController;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.R;
@@ -49,6 +52,7 @@ import com.android.settingslib.core.instrumentation.MetricsFeatureProvider;
 import com.android.settingslib.core.lifecycle.Lifecycle;
 import com.android.settingslib.widget.OrderMenuPreference;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -68,6 +72,7 @@ public class UserPreferredLocalePreferenceController extends BasePreferenceContr
     private LocaleStore.LocaleInfo mSelectedLocaleInfo;
     private int mMenuItemId;
     private LanguageAndRegionViewModel mViewModel;
+    private boolean mEditing;
 
     @SuppressWarnings("NullAway")
     public UserPreferredLocalePreferenceController(@NonNull Context context,
@@ -117,13 +122,20 @@ public class UserPreferredLocalePreferenceController extends BasePreferenceContr
     @VisibleForTesting
     void setupPreference(Map<String, OrderMenuPreference> existingPreferences) {
         Log.d(TAG, "setupPreference");
-        List<LocaleStore.LocaleInfo> localeInfoList = getUserLocaleList();
+        boolean ios = IosPages.isEnabled(mContext);
+        List<LocaleStore.LocaleInfo> localeInfoList = localesForPage();
         int listSize = localeInfoList.size();
+        Locale primary = ios && listSize > 0 ? localeInfoList.stream()
+                .filter(LocaleStore.LocaleInfo::isTranslated).findFirst()
+                .orElse(localeInfoList.get(0)).getLocale() : Locale.getDefault();
         for (int i = 0; i < listSize; i++) {
             LocaleStore.LocaleInfo localeInfo = localeInfoList.get(i);
             OrderMenuPreference pref = existingPreferences.remove(localeInfo.getId());
             if (pref == null) {
                 pref = new OrderMenuPreference(mContext);
+                if (ios) {
+                    pref.setWidgetLayoutResource(R.layout.ios_language_menu);
+                }
                 mPreferenceCategory.addPreference(pref);
             }
             String localeName = localeInfo.getFullNameNative();
@@ -131,14 +143,18 @@ public class UserPreferredLocalePreferenceController extends BasePreferenceContr
             String summary = null;
             if (!localeInfo.isTranslated()) {
                 summary = mContext.getString(R.string.locale_not_translated);
-            } else if (localeInfo.getLocale().equals(Locale.getDefault())) {
+            } else if (localeInfo.getLocale().equals(primary)) {
                 summary = mContext.getString(R.string.desc_current_default_language);
+            } else if (ios) {
+                summary = localeInfo.getLocale().getDisplayName(
+                        mContext.getResources().getConfiguration().getLocales().get(0));
             }
             pref.setSummary(summary);
             pref.setKey(localeInfo.toString());
-            if (listSize == 1) {
+            if (listSize == 1 || (ios && !mEditing)) {
                 pref.setMenuButtonVisible(false);
             } else {
+                pref.setMenuButtonVisible(true);
                 int menuId = R.menu.preferred_locale_menu;
                 if (i == 0) {
                     menuId = R.menu.preferred_locale_menu_down;
@@ -170,6 +186,11 @@ public class UserPreferredLocalePreferenceController extends BasePreferenceContr
                 pref.setMenuResId(menuId);
                 pref.setMenuItemClickListener((item, preference) -> {
                     int menuItemId = item.getItemId();
+                    if (ios && (!mEditing || !canApply(localeInfo, menuItemId)
+                            || !localeInfoList.equals(localesForPage()))) {
+                        updatePreferences();
+                        return true;
+                    }
                     mMenuItemId = menuItemId;
                     if (menuItemId == R.id.move_top || menuItemId == R.id.move_up
                             || menuItemId == R.id.move_down) {
@@ -199,8 +220,8 @@ public class UserPreferredLocalePreferenceController extends BasePreferenceContr
                         int position = localeInfoList.indexOf(localeInfo);
                         localeInfoList.remove(position);
                         mUpdatedLocaleInfoList = localeInfoList;
-                        if (localeInfo.isTranslated() && (position == 0 || Locale.getDefault()
-                                .equals(localeInfo.getLocale()))) {
+                        if (localeInfo.isTranslated() && (position == 0
+                                || primary.equals(localeInfo.getLocale()))) {
                             LocaleStore.LocaleInfo defaultAfterChange =
                                     localeInfoList.stream().filter(
                                             first -> first.isTranslated()).findFirst().orElse(
@@ -217,21 +238,94 @@ public class UserPreferredLocalePreferenceController extends BasePreferenceContr
                     return true;
                 });
             }
-            pref.setNumber(i + 1);
+            if (ios) {
+                pref.setOrder(i);
+            }
+            pref.setNumber(ios ? 0 : i + 1);
             pref.setShowIconsInPopupMenu(true);
             mPreferences.put(localeInfo.getId(), pref);
         }
+    }
+
+    void setEditing(boolean editing) {
+        mEditing = editing;
+        updatePreferences();
+    }
+
+    private List<LocaleStore.LocaleInfo> localesForPage() {
+        if (!IosPages.isEnabled(mContext)) {
+            return getUserLocaleList();
+        }
+        // A language override for Settings must not become a preferred system language.
+        LocaleList locales = mContext.getSystemService(LocaleManager.class).getSystemLocales();
+        List<LocaleStore.LocaleInfo> result = new ArrayList<>();
+        for (int i = 0; i < locales.size(); i++) {
+            result.add(LocaleStore.getLocaleInfo(locales.get(i)));
+        }
+        return result;
+    }
+
+    boolean canApply(LocaleStore.LocaleInfo item, int action) {
+        if (mContext.getSystemService(UserManager.class).hasUserRestriction(
+                UserManager.DISALLOW_CONFIG_LOCALE)) {
+            return false;
+        }
+        List<LocaleStore.LocaleInfo> list = localesForPage();
+        int index = list.stream().map(LocaleStore.LocaleInfo::getId).toList().indexOf(item.getId());
+        return list.size() > 1 && index >= 0
+                && (action != R.id.move_up || index > 0)
+                && (action != R.id.move_down || index + 1 < list.size());
+    }
+
+    void drag(String key, String destination) {
+        List<LocaleStore.LocaleInfo> list = localesForPage();
+        List<String> keys = list.stream().map(LocaleStore.LocaleInfo::toString).toList();
+        int from = keys.indexOf(key);
+        int to = keys.indexOf(destination);
+        if (!mEditing || from < 0 || to < 0 || from == to
+                || !canApply(list.get(from), R.id.ios_language_handle)) {
+            return;
+        }
+        mViewModel.mDragSource = String.join(",", keys);
+        mViewModel.mDragFrom = from;
+        mViewModel.mDragTo = to;
+        mSelectedLocaleInfo = list.get(from);
+        mMenuItemId = R.id.ios_language_handle;
+        mUpdatedLocaleInfoList = reordered(list);
+        showConfirmDialog(mUpdatedLocaleInfoList);
+    }
+
+    private List<LocaleStore.LocaleInfo> reordered(List<LocaleStore.LocaleInfo> list) {
+        List<String> tags = list.stream().map(LocaleStore.LocaleInfo::getId).toList();
+        return IosLanguageOrder.move(tags, mViewModel.mDragFrom, mViewModel.mDragTo).stream()
+                .map(tag -> list.get(tags.indexOf(tag))).toList();
+    }
+
+    void confirmDrag() {
+        List<LocaleStore.LocaleInfo> list = localesForPage();
+        String source = String.join(",", list.stream().map(LocaleStore.LocaleInfo::toString).toList());
+        if (source.equals(mViewModel.mDragSource) && list.size() > 1
+                && canApply(list.get(0), R.id.ios_language_handle)) {
+            mUpdatedLocaleInfoList = reordered(list);
+            doTheUpdate();
+        } else {
+            updatePreferences();
+        }
+        mViewModel.mDragSource = "";
     }
 
     protected void showConfirmDialog(List<LocaleStore.LocaleInfo> localeInfoList) {
         // localeInfoList is the list after user reorders
         LocaleStore.LocaleInfo firstLocaleInfo = localeInfoList.get(0);
         // LocalePicker.getLocales() is the list before user reorders
-        Locale defaultBeforeChange = LocalePicker.getLocales().get(0);
+        boolean ios = IosPages.isEnabled(mContext);
+        Locale defaultBeforeChange = ios ? localesForPage().get(0).getLocale()
+                : LocalePicker.getLocales().get(0);
         LocaleStore.LocaleInfo defaultAfterChange = localeInfoList.stream()
                 .filter(i -> i.isTranslated()).findFirst().orElse(firstLocaleInfo);
         boolean isSelectedLocaleInfoTranslated = mSelectedLocaleInfo.isTranslated();
-        boolean isSameDefaultInList = Locale.getDefault().equals(defaultAfterChange.getLocale());
+        boolean isSameDefaultInList = (ios ? defaultBeforeChange : Locale.getDefault())
+                .equals(defaultAfterChange.getLocale());
         if (localeInfoList.size() == 2) {
             boolean allTranslated = localeInfoList.stream()
                     .allMatch(LocaleStore.LocaleInfo::isTranslated);
@@ -241,7 +335,8 @@ public class UserPreferredLocalePreferenceController extends BasePreferenceContr
                         DIALOG_CONFIRM_SYSTEM_DEFAULT);
             } else {
                 // One is translated, the other is non-translated.
-                if (mMenuItemId == R.id.move_up) {
+                if (mMenuItemId == R.id.move_up || (mMenuItemId == R.id.ios_language_handle
+                        && mViewModel.mDragTo == 0)) {
                     if (!isSelectedLocaleInfoTranslated) {
                         setViewModelData(mSelectedLocaleInfo, mSelectedLocaleInfo, mMenuItemId,
                                 DIALOG_NOT_AVAILABLE_LOCALE_WITH_CANCEL);
@@ -323,7 +418,7 @@ public class UserPreferredLocalePreferenceController extends BasePreferenceContr
 
     protected List<LocaleStore.LocaleInfo> setUpdatedLocaleList(
             LocaleStore.LocaleInfo selectedLocaleInfo, int menuId) {
-        mUpdatedLocaleInfoList = getUserLocaleList();
+        mUpdatedLocaleInfoList = localesForPage();
         if (menuId == R.id.move_top || menuId == R.id.move_up || menuId == R.id.move_down) {
             LocaleStore.LocaleInfo saved = selectedLocaleInfo;
             mSelectedLocaleInfo = saved;
