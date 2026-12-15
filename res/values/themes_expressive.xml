@@ -34,6 +34,14 @@
         <!-- Default color of a plain TextView, also in preference dialogs. The Material value is
              almost invisible on the iOS cards. -->
         <item name="android:textColorTertiary">@color/ios_detail</item>
+        <!-- iOS style: round activity indicators (styles_ios_progress.xml) -->
+        <item name="android:progressBarStyle">@style/Ios.ProgressBar</item>
+        <item name="android:progressBarStyleInverse">@style/Ios.ProgressBar</item>
+        <item name="android:progressBarStyleLarge">@style/Ios.ProgressBar.Large</item>
+        <item name="android:progressBarStyleLargeInverse">@style/Ios.ProgressBar.Large</item>
+        <item name="android:progressBarStyleSmall">@style/Ios.ProgressBar.Small</item>
+        <item name="android:progressBarStyleSmallInverse">@style/Ios.ProgressBar.Small</item>
+        <item name="android:progressBarStyleSmallTitle">@style/Ios.ProgressBar.Small</item>
         <item name="android:datePickerDialogTheme">@style/PickerDialogTheme.Settings</item>
 
         <item name="fingerprint_layout_theme">@style/FingerprintLayoutTheme</item>

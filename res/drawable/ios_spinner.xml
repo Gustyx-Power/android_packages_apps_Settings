@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- iOS style: activity indicator. It advances one spoke at a time instead of turning smoothly. -->
+<animated-rotate xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:androidprv="http://schemas.android.com/apk/prv/res/android"
+    android:drawable="@drawable/ios_spinner_spokes"
+    android:pivotX="50%"
+    android:pivotY="50%"
+    androidprv:frameDuration="100"
+    androidprv:framesCount="8" />

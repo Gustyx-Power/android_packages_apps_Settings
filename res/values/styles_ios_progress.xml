@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- iOS style: the round activity indicator of every ProgressBar without a known end. Bars that show
+     an amount keep their own style. -->
+<resources>
+    <style name="Ios.ProgressBar" parent="@android:style/Widget.Material.ProgressBar">
+        <item name="android:minWidth">28dp</item>
+        <item name="android:maxWidth">28dp</item>
+        <item name="android:minHeight">28dp</item>
+        <item name="android:maxHeight">28dp</item>
+        <item name="android:indeterminateDrawable">@drawable/ios_spinner</item>
+        <item name="android:indeterminateTint">@null</item>
+    </style>
+
+    <style name="Ios.ProgressBar.Large">
+        <item name="android:minWidth">36dp</item>
+        <item name="android:maxWidth">36dp</item>
+        <item name="android:minHeight">36dp</item>
+        <item name="android:maxHeight">36dp</item>
+    </style>
+
+    <style name="Ios.ProgressBar.Small">
+        <item name="android:minWidth">20dp</item>
+        <item name="android:maxWidth">20dp</item>
+        <item name="android:minHeight">20dp</item>
+        <item name="android:maxHeight">20dp</item>
+    </style>
+</resources>

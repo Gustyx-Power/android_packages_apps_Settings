@@ -29,6 +29,9 @@
         <item name="windowMinWidthMinor">@dimen/ios_alert_width</item>
         <item name="windowMinWidthMajor">@dimen/ios_alert_width</item>
         <item name="android:colorBackground">@color/ios_alert_bg</item>
+        <item name="android:progressBarStyle">@style/Ios.ProgressBar</item>
+        <item name="android:progressBarStyleLarge">@style/Ios.ProgressBar.Large</item>
+        <item name="android:progressBarStyleSmall">@style/Ios.ProgressBar.Small</item>
         <!-- Plain text in custom dialog views uses these; the Material values fade on this card. -->
         <item name="android:textColorSecondary">@color/ios_detail</item>
         <item name="android:textColorTertiary">@color/ios_detail</item>
@@ -55,6 +58,9 @@
         <item name="android:windowMinWidthMinor">@dimen/ios_alert_width</item>
         <item name="android:windowMinWidthMajor">@dimen/ios_alert_width</item>
         <item name="android:colorBackground">@color/ios_alert_bg</item>
+        <item name="android:progressBarStyle">@style/Ios.ProgressBar</item>
+        <item name="android:progressBarStyleLarge">@style/Ios.ProgressBar.Large</item>
+        <item name="android:progressBarStyleSmall">@style/Ios.ProgressBar.Small</item>
         <!-- Plain text in custom dialog views uses these; the Material values fade on this card. -->
         <item name="android:textColorSecondary">@color/ios_detail</item>
         <item name="android:textColorTertiary">@color/ios_detail</item>

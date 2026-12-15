@@ -178,10 +178,9 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <com.google.android.material.progressindicator.CircularProgressIndicator
+                <ProgressBar
                     android:id="@+id/positive_button_progress_bar"
-                    android:theme="@style/Theme.Material3.DynamicColors.DayNight"
-                    style="@style/Widget.Material3.CircularProgressIndicator.ExtraSmall"
+                    style="@style/Ios.ProgressBar.Small"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_marginEnd="8dp"

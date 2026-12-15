@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- iOS style: spokes of the activity indicator. The gray works on both themes, as on iOS. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M12.00,6.40 L12.00,1.80"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeAlpha="1"
+        android:strokeColor="#FF8E8E93" />
+    <path
+        android:pathData="M8.04,8.04 L4.79,4.79"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeAlpha="0.84"
+        android:strokeColor="#FF8E8E93" />
+    <path
+        android:pathData="M6.40,12.00 L1.80,12.00"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeAlpha="0.7"
+        android:strokeColor="#FF8E8E93" />
+    <path
+        android:pathData="M8.04,15.96 L4.79,19.21"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeAlpha="0.57"
+        android:strokeColor="#FF8E8E93" />
+    <path
+        android:pathData="M12.00,17.60 L12.00,22.20"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeAlpha="0.45"
+        android:strokeColor="#FF8E8E93" />
+    <path
+        android:pathData="M15.96,15.96 L19.21,19.21"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeAlpha="0.35"
+        android:strokeColor="#FF8E8E93" />
+    <path
+        android:pathData="M17.60,12.00 L22.20,12.00"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeAlpha="0.27"
+        android:strokeColor="#FF8E8E93" />
+    <path
+        android:pathData="M15.96,8.04 L19.21,4.79"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeAlpha="0.2"
+        android:strokeColor="#FF8E8E93" />
+</vector>

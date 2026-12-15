@@ -32,6 +32,7 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.VisibleForTesting;
@@ -42,7 +43,6 @@ import com.android.settings.R;
 import com.android.settings.core.instrumentation.InstrumentedDialogFragment;
 import com.android.settings.flags.Flags;
 
-import com.google.android.material.progressindicator.CircularProgressIndicator;
 
 /**
  * A dialogFragment used by {@link BluetoothPairingDialog} to create an appropriately styled dialog
@@ -127,7 +127,7 @@ public class BluetoothPairingDialogFragment extends InstrumentedDialogFragment i
     }
 
     protected void onPassKeyOrPinDialogAcceptButtonClicked(View view) {
-        CircularProgressIndicator progressBar =
+        ProgressBar progressBar =
                 view.findViewById(R.id.positive_button_progress_bar);
         progressBar.setVisibility(View.VISIBLE);
         TextView positiveText = view.findViewById(R.id.positive_button_text);
