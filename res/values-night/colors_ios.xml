@@ -26,4 +26,7 @@
     <color name="ios_slider_track">#FF3A3A3E</color>
     <color name="ios_slider_tick">#FF6E6E73</color>
     <color name="ios_slider_thumb_disabled">#FF8E8E93</color>
+    <color name="ios_battery_level">#FFAEAEB2</color>
+    <color name="ios_usage_day">#FF48484C</color>
+    <color name="ios_usage_by_now">#FF8E8E93</color>
 </resources>

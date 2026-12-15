@@ -55,4 +55,45 @@
     <string name="ios_sim_pin">SIM PIN</string>
     <!-- Note below the Cellular card. [CHAR LIMIT=NONE] -->
     <string name="ios_cellular_note">Turn off mobile data to restrict all data to Wi-Fi, including email, web browsing and push notifications.</string>
+    <!-- Battery page. Title above the chart with the battery use per day. [CHAR LIMIT=40] -->
+    <string name="ios_daily_usage_title">Daily Usage</string>
+    <!-- Headline above the battery chart. The time is the current time. [CHAR LIMIT=NONE] -->
+    <string name="ios_usage_similar">You\'re using a similar amount of battery today as you usually do by <xliff:g id="time" example="9:41 AM">%1$s</xliff:g>.</string>
+    <string name="ios_usage_higher">You\'re using more battery today than you usually do by <xliff:g id="time" example="9:41 AM">%1$s</xliff:g>.</string>
+    <string name="ios_usage_lower">You\'re using less battery today than you usually do by <xliff:g id="time" example="9:41 AM">%1$s</xliff:g>.</string>
+    <!-- Headline while there are not yet two complete days to compare with. [CHAR LIMIT=NONE] -->
+    <string name="ios_usage_range">Battery use recorded today between <xliff:g id="start" example="6:00 AM">%1$s</xliff:g> and <xliff:g id="end" example="9:41 AM">%2$s</xliff:g>. More data is needed for a comparison.</string>
+    <string name="ios_usage_today_empty">Nothing was measured today yet.</string>
+    <string name="ios_usage_empty">Battery use appears here after the phone has been in use for a few hours.</string>
+    <string name="ios_usage_loading">Loading battery use…</string>
+    <!-- Label of the usual battery use, above a percentage and next to a line. [CHAR LIMIT=16] -->
+    <string name="ios_usage_average_label">Average</string>
+    <!-- Label of the battery use of today, above a percentage. [CHAR LIMIT=16] -->
+    <string name="ios_usage_today_label">Today</string>
+    <!-- Chart legend: the light part of a bar is the whole day. [CHAR LIMIT=24] -->
+    <string name="ios_usage_legend_day">All day</string>
+    <!-- Chart legend: the dark part of a bar is the use up to the current time. [CHAR LIMIT=24] -->
+    <string name="ios_usage_legend_by">Daily by <xliff:g id="time" example="9:41 AM">%1$s</xliff:g></string>
+    <!-- Spoken for one bar of the chart. [CHAR LIMIT=NONE] -->
+    <string name="ios_usage_day"><xliff:g id="weekday" example="Monday">%1$s</xliff:g>: <xliff:g id="percent" example="32%">%2$s</xliff:g></string>
+    <string name="ios_usage_day_empty"><xliff:g id="weekday" example="Monday">%1$s</xliff:g>: no data</string>
+    <!-- Title above the apps that used most battery in the given time. [CHAR LIMIT=60] -->
+    <string name="ios_usage_activity_title">App and system activity · <xliff:g id="period" example="6:00 AM—9:41 AM">%1$s</xliff:g></string>
+    <string name="ios_usage_app_share">Share of app usage</string>
+    <string name="ios_usage_system_share">Share of system usage</string>
+    <string name="ios_usage_duration"><xliff:g id="category">%1$s</xliff:g> · <xliff:g id="duration">%2$s</xliff:g></string>
+    <!-- Row that opens all battery usage details. [CHAR LIMIT=40] -->
+    <string name="ios_view_all_battery_usage">View All Battery Usage</string>
+    <!-- Line in the battery card with the time of the last full charge. [CHAR LIMIT=NONE] -->
+    <string name="ios_last_full_charge">Last fully charged: <xliff:g id="time" example="Dec 15, 9:41 AM">%1$s</xliff:g></string>
+    <string name="ios_battery_health">Battery Health</string>
+    <string name="ios_charging_title">Charging</string>
+    <string name="ios_battery_saver_options">Battery Saver Options</string>
+    <!-- Note below the Battery Saver switch. [CHAR LIMIT=NONE] -->
+    <string name="ios_battery_saver_note">Battery Saver temporarily reduces background activity, some visual effects and network use. It turns off while the phone is charging.</string>
+    <string name="ios_charge_limit">Charge Limit</string>
+    <!-- Notes below the charge limit slider. [CHAR LIMIT=NONE] -->
+    <string name="ios_charge_limit_off">The phone charges to 100%. A lower limit slows battery aging if the phone is often plugged in.</string>
+    <string name="ios_charge_limit_on">Charging stops at about <xliff:g id="percent" example="80%">%1$s</xliff:g>. This slows battery aging.</string>
+    <string name="ios_charge_limit_failed">The charge limit could not be changed.</string>
 </resources>

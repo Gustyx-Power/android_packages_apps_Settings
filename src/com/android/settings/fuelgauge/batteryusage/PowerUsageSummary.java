@@ -37,6 +37,7 @@ import androidx.preference.Preference;
 
 import com.android.internal.annotations.Initializer;
 import com.android.settings.R;
+import com.android.settings.SettingsActivity;
 import com.android.settings.Utils;
 import com.android.settings.fuelgauge.BatteryHeaderTextPreferenceController;
 import com.android.settings.fuelgauge.BatteryInfo;
@@ -46,6 +47,7 @@ import com.android.settings.fuelgauge.PowerUsageFeatureProvider;
 import com.android.settings.fuelgauge.batterytip.BatteryTipLoader;
 import com.android.settings.fuelgauge.batterytip.BatteryTipPreferenceController;
 import com.android.settings.fuelgauge.batterytip.tips.BatteryTip;
+import com.android.settings.ios.IosPages;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
@@ -175,7 +177,8 @@ public class PowerUsageSummary extends PowerUsageBase
 
     @Override
     protected int getPreferenceScreenResId() {
-        return R.xml.power_usage_summary;
+        return usesIosPage(getContext())
+                ? R.xml.ios_power_usage_summary : R.xml.power_usage_summary;
     }
 
     @Override
@@ -263,11 +266,26 @@ public class PowerUsageSummary extends PowerUsageBase
         restartBatteryTipLoader();
     }
 
+    /** Search results for the charging rows need the Android page, which still has them. */
+    private boolean usesIosPage(@Nullable Context context) {
+        if (context == null || !IosPages.isEnabled(context)) {
+            return false;
+        }
+        final Bundle args = getArguments();
+        String target = args == null
+                ? null : args.getString(SettingsActivity.EXTRA_FRAGMENT_ARG_KEY);
+        if (target == null && getActivity() != null) {
+            target = getActivity().getIntent().getStringExtra(SettingsActivity.EXTRA_FRAGMENT_ARG_KEY);
+        }
+        return !"charging_control".equals(target) && !"charging_speed".equals(target);
+    }
+
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
             new BaseSearchIndexProvider(R.xml.power_usage_summary);
 
     @Override
     public @Nullable String getPreferenceScreenBindingKey(@NonNull Context context) {
-        return PowerUsageSummaryScreen.KEY;
+        // iOS style: the hierarchy comes from XML; the hybrid screen would add a second header.
+        return usesIosPage(context) ? null : PowerUsageSummaryScreen.KEY;
     }
 }

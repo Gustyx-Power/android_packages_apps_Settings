@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- A filled circle with an "i". -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <path
+        android:fillColor="@color/ios_label_secondary"
+        android:fillType="evenOdd"
+        android:pathData="M10,1 A9,9 0 1,1 10,19 A9,9 0 1,1 10,1 Z M10,4.6 A1.3,1.3 0 1,0 10,7.2 A1.3,1.3 0 1,0 10,4.6 Z M8.9,8.6 h2.2 v6.6 h-2.2 Z" />
+</vector>

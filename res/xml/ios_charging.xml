@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="ios_charging_screen"
+    android:title="@string/ios_charging_title">
+
+    <PreferenceCategory
+        android:key="ios_charge_limit_category"
+        android:title="@string/ios_charge_limit">
+        <com.android.settings.ios.IosChargeLimitPreference
+            android:key="ios_charge_limit"
+            android:title="@string/ios_charge_limit"
+            settings:controller="com.android.settings.ios.IosChargeLimitController" />
+    </PreferenceCategory>
+
+    <com.android.settings.ios.IosNotePreference
+        android:key="ios_charge_limit_note"
+        android:title="@string/ios_charge_limit_off"
+        settings:searchable="false" />
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="charging_category">
+        <lineageos.preference.LineagePartsPreference
+            android:key="charging_control"
+            settings:requiresService="lineagehealth" />
+        <ListPreference
+            android:entries="@*lineageos.platform:array/charging_speed_entries"
+            android:entryValues="@*lineageos.platform:array/charging_speed_values"
+            android:key="charging_speed"
+            android:summary="%s"
+            android:title="@*lineageos.platform:string/charging_speed"
+            settings:controller="com.android.settings.fuelgauge.ChargingSpeedPreferenceController"
+            settings:requiresService="lineagehealth" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>

@@ -38,4 +38,32 @@
     <string name="ios_add_esim">Tambah eSIM</string>
     <string name="ios_sim_pin">PIN SIM</string>
     <string name="ios_cellular_note">Matikan data seluler untuk membatasi semua data ke Wi-Fi, termasuk email, penjelajahan web, dan notifikasi push.</string>
+    <string name="ios_daily_usage_title">Penggunaan Harian</string>
+    <string name="ios_usage_similar">Penggunaan baterai hari ini hampir sama dengan biasanya hingga pukul <xliff:g id="time" example="9:41 AM">%1$s</xliff:g>.</string>
+    <string name="ios_usage_higher">Penggunaan baterai hari ini lebih tinggi dari biasanya hingga pukul <xliff:g id="time" example="9:41 AM">%1$s</xliff:g>.</string>
+    <string name="ios_usage_lower">Penggunaan baterai hari ini lebih rendah dari biasanya hingga pukul <xliff:g id="time" example="9:41 AM">%1$s</xliff:g>.</string>
+    <string name="ios_usage_range">Penggunaan yang tercatat hari ini pukul <xliff:g id="start" example="6:00 AM">%1$s</xliff:g> hingga <xliff:g id="end" example="9:41 AM">%2$s</xliff:g>. Data belum cukup untuk perbandingan.</string>
+    <string name="ios_usage_today_empty">Belum ada yang tercatat hari ini.</string>
+    <string name="ios_usage_empty">Penggunaan baterai muncul di sini setelah ponsel digunakan beberapa jam.</string>
+    <string name="ios_usage_loading">Memuat penggunaan baterai…</string>
+    <string name="ios_usage_average_label">Rata-rata</string>
+    <string name="ios_usage_today_label">Hari Ini</string>
+    <string name="ios_usage_legend_day">Sepanjang hari</string>
+    <string name="ios_usage_legend_by">Harian hingga <xliff:g id="time" example="9:41 AM">%1$s</xliff:g></string>
+    <string name="ios_usage_day"><xliff:g id="weekday" example="Monday">%1$s</xliff:g>: <xliff:g id="percent" example="32%">%2$s</xliff:g></string>
+    <string name="ios_usage_day_empty"><xliff:g id="weekday" example="Monday">%1$s</xliff:g>: tidak ada data</string>
+    <string name="ios_usage_activity_title">Aktivitas aplikasi dan sistem · <xliff:g id="period" example="6:00 AM—9:41 AM">%1$s</xliff:g></string>
+    <string name="ios_usage_app_share">Dari pemakaian aplikasi</string>
+    <string name="ios_usage_system_share">Dari pemakaian sistem</string>
+    <string name="ios_usage_duration"><xliff:g id="category">%1$s</xliff:g> · <xliff:g id="duration">%2$s</xliff:g></string>
+    <string name="ios_view_all_battery_usage">Lihat Semua Penggunaan Baterai</string>
+    <string name="ios_last_full_charge">Terakhir terisi penuh: <xliff:g id="time" example="Dec 15, 9:41 AM">%1$s</xliff:g></string>
+    <string name="ios_battery_health">Kesehatan Baterai</string>
+    <string name="ios_charging_title">Pengisian Daya</string>
+    <string name="ios_battery_saver_options">Opsi Penghemat Baterai</string>
+    <string name="ios_battery_saver_note">Penghemat Baterai mengurangi aktivitas latar belakang, sebagian efek visual, dan penggunaan jaringan untuk sementara. Fitur ini nonaktif selama ponsel diisi daya.</string>
+    <string name="ios_charge_limit">Batas Pengisian</string>
+    <string name="ios_charge_limit_off">Ponsel diisi hingga 100%. Batas yang lebih rendah memperlambat penuaan baterai jika ponsel sering tersambung ke pengisi daya.</string>
+    <string name="ios_charge_limit_on">Pengisian berhenti di sekitar <xliff:g id="percent" example="80%">%1$s</xliff:g>. Cara ini memperlambat penuaan baterai.</string>
+    <string name="ios_charge_limit_failed">Batas pengisian tidak dapat diubah.</string>
 </resources>

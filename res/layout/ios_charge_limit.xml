@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:orientation="vertical"
+    android:paddingTop="8dp"
+    android:paddingBottom="14dp">
+
+    <com.google.android.material.slider.Slider
+        android:id="@+id/ios_charge_limit_slider"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/ios_charge_limit"
+        android:theme="@style/Theme.MaterialComponents.DayNight"
+        style="@style/SettingslibSliderStyle.Expressive" />
+
+    <com.android.settings.ios.IosScaleLabels
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no" />
+</LinearLayout>
