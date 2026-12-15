@@ -9,12 +9,8 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
-import android.graphics.Path
 import android.graphics.Rect
 import android.graphics.RectF
-import android.graphics.RenderEffect
-import android.graphics.RenderNode
-import android.graphics.Shader
 import android.graphics.drawable.GradientDrawable
 import android.os.SystemClock
 import android.util.AttributeSet
@@ -63,7 +59,6 @@ class IosLiquidSwitch : MaterialSwitch {
     private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
     private val trackColors = context.getColorStateList(R.color.ios_switch_track)
     private val thumbColors = context.getColorStateList(R.color.ios_switch_thumb)
-    private val cardColor = context.getColor(R.color.ios_card)
 
     // Spring parameters of DampedDragAnimation in the Backdrop catalog's LiquidToggle.
     private val value = IosSpring(1f, 1000f, 0.001f)
@@ -86,8 +81,7 @@ class IosLiquidSwitch : MaterialSwitch {
         }
     private val trackRect = RectF()
     private val thumbRect = RectF()
-    private val clip = Path()
-    private var glassNode: RenderNode? = null
+    private val glass = IosGlassThumb(context, trackScale = .75f, heightDp = 5f, amountDp = 10f)
 
     private var tracking = false
     private var dragging = false
@@ -137,7 +131,7 @@ class IosLiquidSwitch : MaterialSwitch {
         super.onDetachedFromWindow()
         // A recycled row must not carry this row's gesture, animation or pending state.
         settle()
-        glassNode?.discardDisplayList()
+        glass.release()
     }
 
     override fun onTouchEvent(event: MotionEvent): Boolean {
@@ -326,7 +320,12 @@ class IosLiquidSwitch : MaterialSwitch {
         )
         val thumbRadius = thumbRect.height() / 2
 
-        if (progress > MIN_GLASS && drawGlass(canvas, trackColor, progress)) {
+        if (
+            progress > MIN_GLASS &&
+                glass.draw(canvas, thumbRect, progress) {
+                    it.drawRoundRect(trackRect, trackRadius, trackRadius, trackPaint)
+                }
+        ) {
             surfacePaint.color = thumbColor
             surfacePaint.alpha = (Color.alpha(thumbColor) * (1f - progress)).toInt()
             canvas.drawRoundRect(thumbRect, thumbRadius, thumbRadius, surfacePaint)
@@ -348,64 +347,6 @@ class IosLiquidSwitch : MaterialSwitch {
         }
     }
 
-    /**
-     * Draws the thumb as glass over the card and a shrunken track, as LiquidToggle combines the
-     * page backdrop with its scaled track layer. Returns false where glass is unavailable.
-     */
-    private fun drawGlass(canvas: Canvas, trackColor: Int, progress: Float): Boolean {
-        if (!canvas.isHardwareAccelerated) return false
-        val shader = IosGlassShader.lens() ?: return false
-        val width = thumbRect.width()
-        val height = thumbRect.height()
-        val node = glassNode ?: RenderNode("IosLiquidSwitch").also { glassNode = it }
-        node.setPosition(0, 0, ceil(width).toInt(), ceil(height).toInt())
-        val recording = node.beginRecording()
-        recording.translate(-thumbRect.left, -thumbRect.top)
-        recording.drawColor(cardColor)
-        recording.scale(
-            lerp(2f / 3f, 0.75f, progress),
-            lerp(0f, 0.75f, progress),
-            thumbRect.centerX(),
-            thumbRect.centerY(),
-        )
-        trackPaint.color = trackColor
-        val trackRadius = trackRect.height() / 2
-        recording.drawRoundRect(trackRect, trackRadius, trackRadius, trackPaint)
-        node.endRecording()
-
-        var effect: RenderEffect? = null
-        val blur = 8 * density * (1f - progress)
-        if (blur >= MIN_BLUR) {
-            effect = RenderEffect.createBlurEffect(blur, blur, Shader.TileMode.CLAMP)
-        }
-        val refractionHeight = 5 * density * progress
-        val refractionAmount = 10 * density * progress
-        if (refractionHeight >= MIN_REFRACTION) {
-            val radius = height / 2
-            shader.setFloatUniform("size", width, height)
-            shader.setFloatUniform("offset", 0f, 0f)
-            shader.setFloatUniform("cornerRadii", radius, radius, radius, radius)
-            shader.setFloatUniform("refractionHeight", refractionHeight)
-            shader.setFloatUniform("refractionAmount", -refractionAmount)
-            shader.setFloatUniform("depthEffect", 0f)
-            shader.setFloatUniform("chromaticAberration", 1f)
-            val lens = RenderEffect.createRuntimeShaderEffect(shader, "content")
-            effect = if (effect != null) RenderEffect.createChainEffect(lens, effect) else lens
-        }
-        node.setRenderEffect(effect)
-
-        canvas.save()
-        canvas.translate(thumbRect.left, thumbRect.top)
-        clip.reset()
-        clip.addRoundRect(0f, 0f, width, height, height / 2, height / 2, Path.Direction.CW)
-        canvas.clipPath(clip)
-        canvas.drawRenderNode(node)
-        canvas.restore()
-        return true
-    }
-
-    private fun lerp(start: Float, stop: Float, fraction: Float) = start + (stop - start) * fraction
-
     private companion object {
         const val PRESSED_SCALE = 1.5f
         const val RELEASE_DISTANCE = 0.025f
@@ -413,8 +354,6 @@ class IosLiquidSwitch : MaterialSwitch {
         const val PENDING_MILLIS = 500L
         const val FRAME_MILLIS = 20L
         const val MIN_GLASS = 0.001f
-        const val MIN_BLUR = 0.5f
-        const val MIN_REFRACTION = 0.5f
         const val RIM_ALPHA = 128
         const val SHADOW_COLOR = 0x26000000
 

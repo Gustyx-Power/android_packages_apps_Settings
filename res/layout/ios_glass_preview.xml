@@ -14,7 +14,7 @@
         android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="12dp" android:gravity="center"
         android:textColor="@color/ios_label" android:textSize="20sp" />
-    <SeekBar android:id="@+id/ios_glass_slider"
+    <com.android.settings.ios.IosLiquidSeekBar android:id="@+id/ios_glass_slider"
         style="@style/IosPercentageSlider"
         android:layout_width="match_parent" android:layout_height="52dp"
         android:contentDescription="@string/ios_glass_title" />

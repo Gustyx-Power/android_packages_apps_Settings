@@ -134,7 +134,7 @@
 
     <!-- When the min and max changed, we need to update the corresponding value in AutoclickDelayPreference -->
     <!-- LINT.IfChange -->
-    <SeekBar
+    <com.android.settings.ios.IosLiquidSeekBar
         android:id="@+id/accessibility_autoclick_custom_slider"
         style="@android:style/Widget.Material.SeekBar"
         android:min="1"

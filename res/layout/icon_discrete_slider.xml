@@ -42,7 +42,7 @@
             android:tintMode="src_in" />
     </FrameLayout>
 
-    <SeekBar
+    <com.android.settings.ios.IosLiquidSeekBar
         android:id="@*android:id/seekbar"
         style="@android:style/Widget.Material.SeekBar.Discrete"
         android:layout_width="0dp"

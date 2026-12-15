@@ -40,7 +40,7 @@
             android:importantForAccessibility="no"
             android:src="@drawable/ios_glyph_display"
             android:tint="@color/ios_detail" />
-        <SeekBar
+        <com.android.settings.ios.IosLiquidSeekBar
             android:id="@+id/ios_brightness"
             style="@style/IosPercentageSlider"
             android:layout_width="0dp"

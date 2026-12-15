@@ -57,7 +57,7 @@
                 android:orientation="vertical"/>
         </LinearLayout>
 
-        <SeekBar
+        <com.android.settings.ios.IosLiquidSeekBar
             android:id="@*android:id/seekbar"
             android:layout_gravity="center_vertical"
             android:layout_width="match_parent"
