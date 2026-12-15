@@ -29,4 +29,9 @@
     <color name="ios_battery_level">#FF8E8E93</color>
     <color name="ios_usage_day">#FFD9D9DE</color>
     <color name="ios_usage_by_now">#FF9A9AA0</color>
+    <color name="ios_storage_apps">#FFFF9500</color>
+    <color name="ios_storage_media">#FFFF3B30</color>
+    <color name="ios_storage_system">#FF8E8E93</color>
+    <color name="ios_storage_other">#FFAF52DE</color>
+    <color name="ios_storage_free">#FFE5E5EA</color>
 </resources>

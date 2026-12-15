@@ -10,6 +10,7 @@ class IosStorageUsage private constructor(val total: Long, val used: Long, val s
     val free: Long = total - used
 
     companion object {
+        @JvmStatic
         fun from(
             total: Long,
             used: Long,

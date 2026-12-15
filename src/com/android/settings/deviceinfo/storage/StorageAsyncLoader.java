@@ -21,6 +21,8 @@ import static android.content.pm.ApplicationInfo.CATEGORY_GAME;
 import static android.content.pm.ApplicationInfo.CATEGORY_IMAGE;
 import static android.content.pm.ApplicationInfo.CATEGORY_VIDEO;
 
+import android.app.usage.UsageStats;
+import android.app.usage.UsageStatsManager;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
@@ -37,6 +39,7 @@ import android.os.storage.StorageManager;
 import android.provider.MediaStore;
 import android.provider.MediaStore.Files.FileColumns;
 import android.provider.MediaStore.MediaColumns;
+import android.util.ArrayMap;
 import android.util.ArraySet;
 import android.util.Log;
 import android.util.SparseArray;
@@ -45,8 +48,10 @@ import com.android.settingslib.applications.StorageStatsSource;
 import com.android.settingslib.utils.AsyncLoaderCompat;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 /**
  * StorageAsyncLoader is a Loader which loads categorized app information and external stats for all
@@ -61,6 +66,7 @@ public class StorageAsyncLoader
     private StorageStatsSource mStatsManager;
     private PackageManager mPackageManager;
     private ArraySet<String> mSeenPackages;
+    private static final long LAST_USED_WINDOW_MS = 30L * 24 * 60 * 60 * 1000;
 
     public StorageAsyncLoader(Context context, UserManager userManager,
             String uuid, StorageStatsSource source, PackageManager pm) {
@@ -166,6 +172,7 @@ public class StorageAsyncLoader
         Log.d(TAG, "Loading apps");
         final List<ApplicationInfo> applicationInfos =
                 mPackageManager.getInstalledApplicationsAsUser(0, userId);
+        final Map<String, Long> lastUsed = getLastUsedTimes(userId);
         final StorageResult result = new StorageResult();
         final UserHandle myUser = UserHandle.of(userId);
         for (int i = 0, size = applicationInfos.size(); i < size; i++) {
@@ -200,6 +207,12 @@ public class StorageAsyncLoader
                 mSeenPackages.add(app.packageName);
             }
 
+            final CharSequence label = mPackageManager.getApplicationLabel(app);
+            final Long usedAt = lastUsed.get(app.packageName);
+            result.apps.add(new IosStorageApp(app.packageName,
+                    label == null ? "" : label.toString(), blamedSize,
+                    usedAt == null ? 0L : usedAt, app.uid));
+
             switch (app.category) {
                 case CATEGORY_GAME:
                     result.gamesSize += blamedSize;
@@ -231,6 +244,34 @@ public class StorageAsyncLoader
         return result;
     }
 
+    /** Last time each package was used in the profile, returning an empty map on failure. */
+    private Map<String, Long> getLastUsedTimes(int userId) {
+        final Map<String, Long> times = new ArrayMap<>();
+        try {
+            final Context userContext =
+                    userId == UserHandle.myUserId()
+                            ? getContext()
+                            : getContext().createContextAsUser(UserHandle.of(userId), 0);
+            final UsageStatsManager manager =
+                    userContext.getSystemService(UsageStatsManager.class);
+            if (manager == null) {
+                return times;
+            }
+            final long now = System.currentTimeMillis();
+            final Map<String, UsageStats> stats = manager.queryAndAggregateUsageStats(
+                    now - LAST_USED_WINDOW_MS, now);
+            if (stats == null) {
+                return times;
+            }
+            for (Map.Entry<String, UsageStats> entry : stats.entrySet()) {
+                times.put(entry.getKey(), entry.getValue().getLastTimeUsed());
+            }
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Unable to read app last use", e);
+        }
+        return times;
+    }
+
     @Override
     protected void onDiscardResult(SparseArray<StorageResult> result) {
     }
@@ -240,6 +281,7 @@ public class StorageAsyncLoader
         // APP based sizes.
         public long gamesSize;
         public long allAppsExceptGamesSize;
+        public List<IosStorageApp> apps = new ArrayList<>();
 
         // File based sizes.
         public long audioSize;

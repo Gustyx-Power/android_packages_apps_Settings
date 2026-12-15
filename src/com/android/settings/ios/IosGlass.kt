@@ -8,6 +8,7 @@ package com.android.settings.ios
 import android.content.SharedPreferences
 import android.view.View
 import android.view.ViewGroup
+import androidx.annotation.ColorInt
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -31,7 +32,6 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
-import androidx.core.widget.NestedScrollView
 import com.android.settings.R
 import com.kyant.backdrop.backdrops.rememberCanvasBackdrop
 import com.kyant.backdrop.drawBackdrop
@@ -43,7 +43,7 @@ import com.kyant.shapes.Capsule
 private const val HEADER_SCALE = 2
 
 /**
- * Liquid glass behind a homepage view.
+ * Liquid glass behind a view that floats over a scrolling list.
  *
  * The glass is a ComposeView placed just below the target in the container's drawing order. It
  * redraws the scrolling list through a Backdrop canvas backdrop, so the fragments and containers
@@ -53,16 +53,23 @@ object IosGlass {
 
     enum class Style {
         SEARCH,
+
+        /** A text field over rows of text: more blur and tint keep what is typed readable. */
+        FIELD,
         HEADER,
     }
 
-    /** Adds the glass behind [target] in [container] and keeps it on the target's bounds. */
+    /**
+     * Adds the glass behind [target] in [container] and keeps it on the target's bounds. A scrolling
+     * [source] without a background of its own needs [base], or the sharp rows show through.
+     */
     fun attachBehind(
         target: View,
-        source: NestedScrollView,
+        source: View,
         container: ViewGroup,
         id: Int,
         style: Style,
+        @ColorInt base: Int = 0,
     ): ComposeView {
         var anchor = target
         while (anchor.parent !== container) anchor = anchor.parent as View
@@ -79,7 +86,7 @@ object IosGlass {
                 setViewCompositionStrategy(
                     ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed
                 )
-                setContent { GlassContent(source, revision, style) }
+                setContent { GlassContent(source, revision, style, base) }
             }
         container.addView(glass, container.indexOfChild(anchor), ViewGroup.LayoutParams(0, 0))
 
@@ -107,9 +114,10 @@ object IosGlass {
 
 @Composable
 private fun GlassContent(
-    source: NestedScrollView,
+    source: View,
     revision: MutableIntState,
     style: IosGlass.Style,
+    @ColorInt base: Int,
 ) {
     val dark = isSystemInDarkTheme()
     val intensity = remember(source) { mutableIntStateOf(IosGlassIntensity.read(source.context)) }
@@ -130,6 +138,7 @@ private fun GlassContent(
         source.getLocationInWindow(sourcePosition)
         drawIntoCanvas { canvas ->
             val native = canvas.nativeCanvas
+            native.drawColor(base)
             native.save()
             if (style == IosGlass.Style.HEADER) {
                 native.scale(1f / HEADER_SCALE, 1f / HEADER_SCALE)
@@ -151,21 +160,30 @@ private fun GlassContent(
         }
     val glass =
         when (style) {
-            IosGlass.Style.SEARCH -> {
+            IosGlass.Style.SEARCH,
+            IosGlass.Style.FIELD -> {
+                val field = style == IosGlass.Style.FIELD
                 // Values of the spike the owner reviewed.
                 val surface =
-                    Color.White.copy(
-                        alpha =
-                            if (dark)
-                                IosGlassIntensity.opacity(intensity.intValue, .08f, .04f, .18f)
-                            else IosGlassIntensity.opacity(intensity.intValue, .35f, .22f, .68f)
-                    )
+                    if (field)
+                        colorResource(R.color.ios_card)
+                            .copy(
+                                alpha =
+                                    IosGlassIntensity.opacity(intensity.intValue, .6f, .42f, .88f)
+                            )
+                    else
+                        Color.White.copy(
+                            alpha =
+                                if (dark)
+                                    IosGlassIntensity.opacity(intensity.intValue, .08f, .04f, .18f)
+                                else IosGlassIntensity.opacity(intensity.intValue, .35f, .22f, .68f)
+                        )
                 positioned.drawBackdrop(
                     backdrop = backdrop,
                     shape = { Capsule() },
                     effects = {
                         vibrancy()
-                        blur(4.dp.toPx())
+                        blur((if (field) 12 else 4).dp.toPx())
                         lens(16.dp.toPx(), 32.dp.toPx())
                     },
                     onDrawSurface = { drawRect(surface) },

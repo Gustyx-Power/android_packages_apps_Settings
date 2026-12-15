@@ -7,4 +7,5 @@
     <!-- iOS style: liquid glass behind the homepage search field and header (IosGlass). -->
     <item type="id" name="ios_search_glass" />
     <item type="id" name="ios_header_glass" />
+    <item type="id" name="ios_storage_search_glass" />
 </resources>

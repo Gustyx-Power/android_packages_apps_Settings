@@ -114,4 +114,31 @@
     <string name="ios_charge_limit_on">Charging stops at about <xliff:g id="percent" example="80%">%1$s</xliff:g>. This slows battery aging.</string>
     <string name="ios_charge_limit_failed">The charge limit could not be changed.</string>
     <string name="ios_important_alerts">Important alerts</string>
+    <!-- Storage page. Title of the capacity card when the internal volume is selected. [CHAR LIMIT=30] -->
+    <string name="ios_storage_this_device">This storage</string>
+    <!-- Used and free space in the capacity card. [CHAR LIMIT=NONE] -->
+    <string name="ios_storage_used_free">%1$s used · %2$s free</string>
+    <string name="ios_storage_total">Total %1$s</string>
+    <string name="ios_storage_loading">Calculating…</string>
+    <!-- Legend labels under the capacity bar. [CHAR LIMIT=16] -->
+    <string name="ios_storage_apps_category">Apps</string>
+    <string name="ios_storage_media_category">Media</string>
+    <string name="ios_storage_system_category">System</string>
+    <string name="ios_storage_other_category">Other</string>
+    <!-- Spoken description of the category bar. [CHAR LIMIT=NONE] -->
+    <string name="ios_storage_bar_description">Apps %1$s, Media %2$s, System %3$s, Other %4$s, %5$s free</string>
+    <string name="ios_storage_bar_loading">Calculating storage use</string>
+    <!-- Group title above the ways to free up space. [CHAR LIMIT=24] -->
+    <string name="ios_storage_recommendations">Recommendations</string>
+    <!-- Group title above the size of each file category. [CHAR LIMIT=24] -->
+    <string name="ios_storage_details">Details</string>
+    <!-- Group title above the largest apps. [CHAR LIMIT=24] -->
+    <string name="ios_storage_apps_section">Largest apps</string>
+    <string name="ios_storage_all_apps">See All Apps</string>
+    <!-- Bottom search field. [CHAR LIMIT=30] -->
+    <string name="ios_storage_search">Search apps</string>
+    <string name="ios_storage_search_clear">Clear search</string>
+    <string name="ios_storage_no_apps">No apps found</string>
+    <!-- Last use below an app name. [CHAR LIMIT=NONE] -->
+    <string name="ios_storage_last_used">Last used %1$s</string>
 </resources>

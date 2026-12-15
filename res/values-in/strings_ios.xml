@@ -84,4 +84,22 @@
     <string name="ios_charge_limit_on">Pengisian berhenti di sekitar <xliff:g id="percent" example="80%">%1$s</xliff:g>. Cara ini memperlambat penuaan baterai.</string>
     <string name="ios_charge_limit_failed">Batas pengisian tidak dapat diubah.</string>
     <string name="ios_important_alerts">Peringatan penting</string>
+    <string name="ios_storage_this_device">Penyimpanan ini</string>
+    <string name="ios_storage_used_free">%1$s digunakan · %2$s bebas</string>
+    <string name="ios_storage_total">Total %1$s</string>
+    <string name="ios_storage_loading">Menghitung…</string>
+    <string name="ios_storage_apps_category">Aplikasi</string>
+    <string name="ios_storage_media_category">Media</string>
+    <string name="ios_storage_system_category">Sistem</string>
+    <string name="ios_storage_other_category">Lainnya</string>
+    <string name="ios_storage_bar_description">Aplikasi %1$s, Media %2$s, Sistem %3$s, Lainnya %4$s, %5$s bebas</string>
+    <string name="ios_storage_bar_loading">Menghitung penggunaan penyimpanan</string>
+    <string name="ios_storage_recommendations">Rekomendasi</string>
+    <string name="ios_storage_details">Rincian</string>
+    <string name="ios_storage_apps_section">Aplikasi terbesar</string>
+    <string name="ios_storage_all_apps">Lihat semua aplikasi</string>
+    <string name="ios_storage_search">Cari aplikasi</string>
+    <string name="ios_storage_search_clear">Hapus pencarian</string>
+    <string name="ios_storage_no_apps">Aplikasi tidak ditemukan</string>
+    <string name="ios_storage_last_used">Digunakan %1$s</string>
 </resources>

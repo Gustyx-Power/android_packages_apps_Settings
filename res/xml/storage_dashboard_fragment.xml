@@ -45,6 +45,16 @@
         android:summary="@string/storage_free_up_space_summary"
         android:icon="@drawable/ic_delete"
         settings:controller="com.android.settings.deviceinfo.storage.ManageStoragePreferenceController"/>
+    <PreferenceCategory
+        android:key="ios_storage_apps_category"
+        android:title="@string/ios_storage_apps_section"
+        android:order="5"
+        settings:searchable="false">
+        <Preference
+            android:key="ios_storage_all_apps"
+            android:title="@string/ios_storage_all_apps"
+            android:order="1000"/>
+    </PreferenceCategory>
     <!-- Preference order 100~200 are 'ONLY' for storage category preferences below. -->
     <Preference
         android:key="pref_public_storage"

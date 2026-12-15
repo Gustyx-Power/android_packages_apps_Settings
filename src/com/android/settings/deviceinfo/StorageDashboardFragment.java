@@ -32,10 +32,13 @@ import android.os.storage.VolumeRecord;
 import android.provider.SearchIndexableResource;
 import android.text.TextUtils;
 import android.util.SparseArray;
+import android.view.View;
 
 import androidx.annotation.VisibleForTesting;
 import androidx.loader.app.LoaderManager;
 import androidx.loader.content.Loader;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceScreen;
 
@@ -44,6 +47,9 @@ import com.android.settings.Utils;
 import com.android.settings.dashboard.DashboardFragment;
 import com.android.settings.deviceinfo.storage.AutomaticStorageManagementSwitchPreferenceController;
 import com.android.settings.deviceinfo.storage.DiskInitFragment;
+import com.android.settings.deviceinfo.storage.IosStorageAppsPreferenceController;
+import com.android.settings.deviceinfo.storage.IosStorageSearch;
+import com.android.settings.deviceinfo.storage.IosStorageUsage;
 import com.android.settings.deviceinfo.storage.ManageStoragePreferenceController;
 import com.android.settings.deviceinfo.storage.NonCurrentUserController;
 import com.android.settings.deviceinfo.storage.StorageAsyncLoader;
@@ -55,6 +61,9 @@ import com.android.settings.deviceinfo.storage.StorageUsageProgressBarPreference
 import com.android.settings.deviceinfo.storage.StorageUtils;
 import com.android.settings.deviceinfo.storage.UserIconLoader;
 import com.android.settings.deviceinfo.storage.VolumeSizesLoader;
+import com.android.settings.ios.IosPages;
+import com.android.settings.ios.IosPreferenceGroups;
+import com.android.settings.ios.IosStorageSummaryPreference;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.applications.StorageStatsSource;
 import com.android.settingslib.core.AbstractPreferenceController;
@@ -85,6 +94,12 @@ public class StorageDashboardFragment extends DashboardFragment
         LoaderManager.LoaderCallbacks<SparseArray<StorageAsyncLoader.StorageResult>> {
     private static final String TAG = "StorageDashboardFrag";
     private static final String SUMMARY_PREF_KEY = "storage_summary";
+    private static final String FREE_UP_SPACE_PREF_KEY = "free_up_space";
+    private static final String STORAGE_MANAGER_PREF_KEY = "toggle_asm";
+    private static final String IOS_SUMMARY_PREF_KEY = "ios_storage_summary";
+    private static final String IOS_DETAILS_PREF_KEY = "ios_storage_details";
+    // Just before the storage category preferences, which use 100 to 200.
+    private static final int IOS_DETAILS_ORDER = 99;
     private static final String SELECTED_STORAGE_ENTRY_KEY = "selected_storage_entry_key";
     private static final String TARGET_PREFERENCE_GROUP_KEY = "pref_non_current_users";
     private static final int STORAGE_JOB_ID = 0;
@@ -102,6 +117,11 @@ public class StorageDashboardFragment extends DashboardFragment
     private VolumeOptionMenuController mOptionMenuController;
     private StorageSelectionPreferenceController mStorageSelectionController;
     private StorageUsageProgressBarPreferenceController mStorageUsageProgressBarController;
+    private Preference mAndroidStorageSummary;
+    private IosStorageSummaryPreference mIosStorageSummary;
+    private PreferenceCategory mIosStorageDetails;
+    private IosStorageAppsPreferenceController mIosStorageAppsController;
+    private IosStorageSearch mIosStorageSearch;
     private List<NonCurrentUserController> mNonCurrentUsers;
     private boolean mIsWorkProfile;
     private int mUserId;
@@ -240,6 +260,7 @@ public class StorageDashboardFragment extends DashboardFragment
         if (!mSelectedStorageEntry.isMounted()) {
             // Set null volume to hide category stats.
             mPreferenceController.setVolume(null);
+            updateIosStorageUi();
             return;
         }
 
@@ -271,6 +292,7 @@ public class StorageDashboardFragment extends DashboardFragment
         } else {
             mPreferenceController.setVolume(mSelectedStorageEntry.getVolumeInfo());
         }
+        updateIosStorageUi();
     }
 
     @Override
@@ -327,6 +349,14 @@ public class StorageDashboardFragment extends DashboardFragment
             }
         });
         mStorageUsageProgressBarController = use(StorageUsageProgressBarPreferenceController.class);
+        mIosStorageAppsController = use(IosStorageAppsPreferenceController.class);
+        if (mIosStorageAppsController != null) {
+            mIosStorageAppsController.setAllAppsAction(() -> {
+                final Preference apps = new Preference(requireContext());
+                apps.setKey("pref_apps");
+                mPreferenceController.handlePreferenceTreeClick(apps);
+            });
+        }
 
         ManageStoragePreferenceController manageStoragePreferenceController =
                 use(ManageStoragePreferenceController.class);
@@ -400,6 +430,7 @@ public class StorageDashboardFragment extends DashboardFragment
         mPreferenceController.onLoadFinished(mAppsResult, mUserId);
         updateNonCurrentUserControllers(mNonCurrentUsers, mAppsResult);
         setNonCurrentUsersVisible(true);
+        updateIosStorageUi();
     }
 
     @Override
@@ -418,12 +449,152 @@ public class StorageDashboardFragment extends DashboardFragment
     }
 
     @Override
+    public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+        super.onCreatePreferences(savedInstanceState, rootKey);
+        final PreferenceScreen screen = getPreferenceScreen();
+        if (screen == null) {
+            return;
+        }
+        if (!IosPages.isEnabled(requireContext())) {
+            // The app list belongs to the iOS page; keep the Android rows unchanged otherwise.
+            final Preference iosApps = screen.findPreference(IosStorageAppsPreferenceController.KEY);
+            if (iosApps != null) {
+                screen.removePreference(iosApps);
+            }
+            return;
+        }
+        final Context context = screen.getContext();
+        // The Android row stays for public volumes, which have no app or category sizes.
+        mAndroidStorageSummary = screen.findPreference(SUMMARY_PREF_KEY);
+        mIosStorageSummary = new IosStorageSummaryPreference(context);
+        mIosStorageSummary.setKey(IOS_SUMMARY_PREF_KEY);
+        mIosStorageSummary.setOrder(mAndroidStorageSummary.getOrder());
+        screen.addPreference(mIosStorageSummary);
+        IosPreferenceGroups.group(screen, IOS_SUMMARY_PREF_KEY);
+
+        // A plain row with the same key, so ManageStoragePreferenceController handles its clicks.
+        final Preference card = screen.findPreference(FREE_UP_SPACE_PREF_KEY);
+        final Preference storageManager = screen.findPreference(STORAGE_MANAGER_PREF_KEY);
+        final Preference row = new Preference(context);
+        row.setKey(card.getKey());
+        row.setTitle(card.getTitle());
+        row.setSummary(card.getSummary());
+        row.setIcon(card.getIcon());
+        row.setVisible(card.isVisible());
+        row.setOrder(storageManager.getOrder());
+        // Not consumed here. The listener only tells the row binder that the row opens something.
+        row.setOnPreferenceClickListener(preference -> false);
+        storageManager.setOrder(card.getOrder());
+        screen.removePreference(card);
+        screen.addPreference(row);
+        IosPreferenceGroups.section(screen, R.string.ios_storage_recommendations,
+                FREE_UP_SPACE_PREF_KEY, STORAGE_MANAGER_PREF_KEY);
+
+        // StorageItemPreferenceController sorts its rows on the screen itself, so this category
+        // only heads them.
+        mIosStorageDetails = new PreferenceCategory(context);
+        mIosStorageDetails.setKey(IOS_DETAILS_PREF_KEY);
+        mIosStorageDetails.setTitle(R.string.ios_storage_details);
+        mIosStorageDetails.setOrder(IOS_DETAILS_ORDER);
+        screen.addPreference(mIosStorageDetails);
+        updateIosStorageUi();
+    }
+
+    @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        if (mIosStorageAppsController != null) {
+            mIosStorageSearch = IosStorageSearch.attach(this, mIosStorageAppsController);
+        }
+    }
+
+    @Override
+    public void onDestroyView() {
+        if (mIosStorageSearch != null) {
+            mIosStorageSearch.detach();
+            mIosStorageSearch = null;
+        }
+        super.onDestroyView();
+    }
+
+    /** Shows the iOS capacity card and app list only for the mounted internal volume. */
+    private void updateIosStorageUi() {
+        if (mIosStorageSummary == null) {
+            return;
+        }
+        final boolean available = mSelectedStorageEntry != null
+                && mSelectedStorageEntry.isMounted()
+                && mSelectedStorageEntry.isPrivate();
+        mAndroidStorageSummary.setVisible(!available);
+        mIosStorageSummary.setVisible(available);
+        mIosStorageDetails.setVisible(available);
+        if (mIosStorageAppsController != null) {
+            mIosStorageAppsController.setVisible(available);
+        }
+        if (mIosStorageSearch != null) {
+            mIosStorageSearch.setVisible(available);
+        }
+        if (!available) {
+            return;
+        }
+
+        final StorageCacheHelper.StorageCache cache =
+                mStorageCacheHelper.hasCachedSizeInfo() ? mStorageCacheHelper.retrieveCachedSize()
+                        : null;
+        long total = 0;
+        long used = 0;
+        if (mStorageInfo != null) {
+            total = mStorageInfo.totalBytes;
+            used = total - mStorageInfo.freeBytes;
+        } else if (cache != null) {
+            total = cache.totalSize;
+            used = cache.totalUsedSize;
+        }
+
+        long apps = 0;
+        long games = 0;
+        long images = 0;
+        long videos = 0;
+        long audio = 0;
+        long system = 0;
+        final StorageAsyncLoader.StorageResult result =
+                mAppsResult == null ? null : mAppsResult.get(mUserId);
+        if (result != null) {
+            apps = result.allAppsExceptGamesSize;
+            games = result.gamesSize;
+            images = result.imagesSize;
+            videos = result.videosSize;
+            audio = result.audioSize;
+            system = result.systemSize;
+            if (mIosStorageAppsController != null) {
+                mIosStorageAppsController.setApps(result.apps);
+            }
+        } else if (cache != null) {
+            // Keep the previous app list while sizes reload, so returning here does not scroll.
+            apps = cache.allAppsExceptGamesSize;
+            games = cache.gamesSize;
+            images = cache.imagesSize;
+            videos = cache.videosSize;
+            audio = cache.audioSize;
+            system = cache.systemSize;
+        }
+        final IosStorageUsage usage = IosStorageUsage.from(
+                total, used, apps, games, images, videos, audio, system);
+        mIosStorageSummary.setStorage(
+                getString(R.string.ios_storage_this_device), total, used, usage);
+    }
+
+    @Override
     protected List<AbstractPreferenceController> createPreferenceControllers(Context context) {
         final List<AbstractPreferenceController> controllers = new ArrayList<>();
         final StorageManager sm = context.getSystemService(StorageManager.class);
         mPreferenceController = new StorageItemPreferenceController(context, this,
                 null /* volume */, new StorageManagerVolumeProvider(sm));
         controllers.add(mPreferenceController);
+
+        if (IosPages.isEnabled(context)) {
+            controllers.add(new IosStorageAppsPreferenceController(context, this));
+        }
 
         mNonCurrentUsers = NonCurrentUserController.getNonCurrentUserControllers(context,
                 mUserManager);

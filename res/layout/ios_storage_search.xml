@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- iOS style: floating app search field at the bottom of the storage page. -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ios_storage_search_container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:id="@+id/ios_storage_search_pill"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="6dp"
+        android:background="@drawable/ios_search_pill_bg"
+        android:clickable="true"
+        android:focusable="true"
+        android:contentDescription="@string/ios_storage_search">
+
+        <ImageView
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:src="@drawable/ic_homepage_search"
+            android:tint="@color/ios_label_secondary"
+            android:importantForAccessibility="no" />
+
+        <EditText
+            android:id="@+id/ios_storage_search_input"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:background="@null"
+            android:hint="@string/ios_storage_search"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:padding="0dp"
+            android:includeFontPadding="false"
+            android:textColor="@color/ios_label"
+            android:textColorHint="@color/ios_label_secondary"
+            android:textSize="17sp" />
+
+        <ImageButton
+            android:id="@+id/ios_storage_search_clear"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?android:attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/ios_storage_search_clear"
+            android:src="@drawable/ic_close"
+            android:tint="@color/ios_label_secondary"
+            android:visibility="gone" />
+    </LinearLayout>
+</FrameLayout>
