@@ -30,4 +30,21 @@ class IosAccountsFragment : DashboardFragment() {
                 ?.setTitle(requireContext().getAccountScreenTitle())
         }
     }
+
+    override fun onResume() {
+        super.onResume()
+        // Accounts are added and removed on other screens.
+        findPreference<Preference>(KEY_GOOGLE_ACCOUNT)?.isVisible =
+            IosGoogleAccount.manageIntent(requireContext()) != null
+    }
+
+    override fun onPreferenceTreeClick(preference: Preference): Boolean {
+        if (preference.key != KEY_GOOGLE_ACCOUNT) return super.onPreferenceTreeClick(preference)
+        IosGoogleAccount.manageIntent(requireContext())?.let(::startActivity)
+        return true
+    }
+
+    private companion object {
+        const val KEY_GOOGLE_ACCOUNT = "ios_google_account"
+    }
 }

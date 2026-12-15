@@ -31,6 +31,8 @@
     <string name="ios_device_management_title">Manajemen Perangkat</string>
     <string name="ios_autofill_passwords_title">Isi Otomatis &amp; Kata Sandi</string>
     <string name="ios_profile_summary">Akun, sandi &amp; pengguna</string>
+    <string name="ios_profile_summary_google">Akun Google, sandi &amp; pengguna</string>
+    <string name="ios_google_account">Akun Google</string>
     <string name="ios_device_profile">Profil perangkat</string>
     <string name="ios_other_title">Lainnya</string>
     <string name="ios_reset_title">Transfer atau Atur Ulang</string>

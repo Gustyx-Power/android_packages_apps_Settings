@@ -35,6 +35,9 @@
     <string name="ios_device_management_title">Device Management</string>
     <string name="ios_autofill_passwords_title">AutoFill &amp; Passwords</string>
     <string name="ios_profile_summary">Accounts, passwords &amp; users</string>
+    <!-- Below the account name on the homepage card. "Google" is a brand name. [CHAR LIMIT=40] -->
+    <string name="ios_profile_summary_google">Google Account, passwords &amp; users</string>
+    <string name="ios_google_account">Google Account</string>
     <string name="ios_device_profile">Device profile</string>
     <string name="ios_other_title">Other Settings</string>
     <string name="ios_reset_title">Transfer or Reset</string>

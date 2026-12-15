@@ -20,6 +20,12 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="ios_account_services">
         <com.android.settings.widget.HomepagePreference
+            android:key="ios_google_account"
+            android:title="@string/ios_google_account"
+            android:icon="@drawable/ios_glyph_google"
+            settings:isPreferenceVisible="false" />
+
+        <com.android.settings.widget.HomepagePreference
             android:key="manage_accounts_screen"
             android:title="@string/accounts_and_backup_manage_accounts_title"
             android:icon="@drawable/ios_glyph_account"
