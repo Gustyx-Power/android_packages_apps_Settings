@@ -104,4 +104,8 @@
     <string name="ios_storage_search_clear">Hapus pencarian</string>
     <string name="ios_storage_no_apps">Aplikasi tidak ditemukan</string>
     <string name="ios_storage_last_used">Digunakan %1$s</string>
+    <string name="ios_crop_title">Geser dan Skala</string>
+    <string name="ios_crop_choose">Pilih</string>
+    <string name="ios_crop_photo">Foto. Seret untuk menggeser, cubit atau ketuk dua kali untuk memperbesar.</string>
+    <string name="ios_crop_failed">Foto ini tidak dapat dibuka.</string>
 </resources>

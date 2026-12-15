@@ -123,4 +123,8 @@
         <item name="android:buttonBarNegativeButtonStyle">@style/Widget.SettingsLib.DialogButton</item>
         <item name="android:buttonBarNeutralButtonStyle">@style/Widget.SettingsLib.DialogButton</item>
     </style>
+
+    <style name="Theme.Ios.Crop" parent="Theme.SubSettings.Expressive">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
 </resources>

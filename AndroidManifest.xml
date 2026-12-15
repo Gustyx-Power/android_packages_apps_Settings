@@ -5198,6 +5198,22 @@
                        android:value="@string/menu_key_apps"/>
         </activity>
 
+        <!-- Answers crop requests of the avatar picker and Contacts. The activity only accepts
+             system apps that pass files of their own provider. -->
+        <activity
+            android:name=".ios.IosCropActivity"
+            android:label="@string/ios_crop_title"
+            android:theme="@style/Theme.Ios.Crop"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.camera.action.CROP" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
         <activity
             android:name=".Settings$EmergencyDashboardActivity"
             android:label="@string/emergency_settings_preference_title"

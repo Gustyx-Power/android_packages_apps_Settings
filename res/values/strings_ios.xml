@@ -144,4 +144,10 @@
     <string name="ios_storage_no_apps">No apps found</string>
     <!-- Last use below an app name. [CHAR LIMIT=NONE] -->
     <string name="ios_storage_last_used">Last used %1$s</string>
+    <!-- Title of the page that crops a profile photo. [CHAR LIMIT=30] -->
+    <string name="ios_crop_title">Move and Scale</string>
+    <!-- Button that accepts the cropped photo. [CHAR LIMIT=12] -->
+    <string name="ios_crop_choose">Choose</string>
+    <string name="ios_crop_photo">Photo. Drag to move it, pinch or double-tap to zoom.</string>
+    <string name="ios_crop_failed">This photo could not be opened.</string>
 </resources>
