@@ -134,7 +134,7 @@ public class LanguageAndRegionSettings extends RestrictedDashboardFragment {
         mAddLanguagePreference = (ButtonPreference) getPreferenceScreen().findPreference(
                 KEY_ADD_A_LANGUAGE);
         if (IosPages.isEnabled(requireContext())) {
-            mAddLanguagePreference.setLayoutResource(R.layout.ios_language_add);
+            mAddLanguagePreference.setLayoutResource(R.layout.ios_add_button);
             mAddLanguagePreference.setIcon((android.graphics.drawable.Drawable) null);
         }
         mAddLanguagePreference.setOnClickListener(v -> {

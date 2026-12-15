@@ -83,4 +83,5 @@
     <string name="ios_charge_limit_off">Ponsel diisi hingga 100%. Batas yang lebih rendah memperlambat penuaan baterai jika ponsel sering tersambung ke pengisi daya.</string>
     <string name="ios_charge_limit_on">Pengisian berhenti di sekitar <xliff:g id="percent" example="80%">%1$s</xliff:g>. Cara ini memperlambat penuaan baterai.</string>
     <string name="ios_charge_limit_failed">Batas pengisian tidak dapat diubah.</string>
+    <string name="ios_important_alerts">Peringatan penting</string>
 </resources>

@@ -25,10 +25,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.lifecycle.Lifecycle;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
 import com.android.settings.Utils;
 import com.android.settings.core.SubSettingLauncher;
+import com.android.settings.ios.IosPages;
 import com.android.settings.notification.modes.ZenModesListAddModePreferenceController.ModeType;
 import com.android.settings.notification.modes.ZenModesListAddModePreferenceController.OnAddModeListener;
 import com.android.settings.search.BaseSearchIndexProvider;
@@ -49,6 +52,7 @@ import java.util.Optional;
 public class ZenModesListFragment extends ZenModesFragmentBase {
 
     static final int REQUEST_NEW_MODE = 101;
+    private static final String KEY_ADD_MODE = "add_mode";
 
     @Nullable private ComponentName mActivityInvokedForAddNew;
     @Nullable private ImmutableList<String> mZenModeIdsBeforeAddNew;
@@ -62,8 +66,17 @@ public class ZenModesListFragment extends ZenModesFragmentBase {
             ZenModesBackend backend, OnAddModeListener onAddModeListener) {
         return ImmutableList.of(
                 new ZenModesListPreferenceController(context, backend, ZenIconLoader.getInstance()),
-                new ZenModesListAddModePreferenceController(context, "add_mode", onAddModeListener)
+                new ZenModesListAddModePreferenceController(context, KEY_ADD_MODE, onAddModeListener)
         );
+    }
+
+    @Override
+    protected void displayResourceTilesToScreen(PreferenceScreen screen) {
+        Preference add = screen.findPreference(KEY_ADD_MODE);
+        if (add != null && IosPages.isEnabled(screen.getContext())) {
+            add.setLayoutResource(R.layout.ios_add_button);
+        }
+        super.displayResourceTilesToScreen(screen);
     }
 
     @Override

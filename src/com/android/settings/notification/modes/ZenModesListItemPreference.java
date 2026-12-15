@@ -26,6 +26,8 @@ import androidx.annotation.VisibleForTesting;
 import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
+import com.android.settings.ios.IosDetailRow;
+import com.android.settings.ios.IosPages;
 import com.android.settings.notification.FutureUtil;
 import com.android.settingslib.RestrictedPreference;
 import com.android.settingslib.Utils;
@@ -41,7 +43,7 @@ import java.util.concurrent.Executor;
  * Preference representing a single mode item on the modes aggregator page. Clicking on this
  * preference leads to an individual mode's configuration page.
  */
-class ZenModesListItemPreference extends RestrictedPreference {
+class ZenModesListItemPreference extends RestrictedPreference implements IosDetailRow {
 
     private final Context mContext;
     private final ZenIconLoader mIconLoader;
@@ -128,7 +130,9 @@ class ZenModesListItemPreference extends RestrictedPreference {
                                     R.string.zen_mode_format_status_and_trigger,
                                     mContext.getString(R.string.zen_mode_active_text),
                                     triggerDescription);
-            case ENABLED -> Strings.nullToEmpty(triggerDescription);
+            case ENABLED -> Strings.isNullOrEmpty(triggerDescription) && IosPages.isEnabled(mContext)
+                    ? mContext.getString(R.string.switch_off_text)
+                    : Strings.nullToEmpty(triggerDescription);
             case DISABLED_BY_USER -> mContext.getString(R.string.zen_mode_disabled_by_user);
             case DISABLED_BY_OTHER -> mContext.getString(R.string.zen_mode_disabled_needs_setup);
         };

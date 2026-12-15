@@ -113,4 +113,5 @@
     <string name="ios_charge_limit_off">The phone charges to 100%. A lower limit slows battery aging if the phone is often plugged in.</string>
     <string name="ios_charge_limit_on">Charging stops at about <xliff:g id="percent" example="80%">%1$s</xliff:g>. This slows battery aging.</string>
     <string name="ios_charge_limit_failed">The charge limit could not be changed.</string>
+    <string name="ios_important_alerts">Important alerts</string>
 </resources>

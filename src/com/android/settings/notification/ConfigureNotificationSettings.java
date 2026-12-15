@@ -31,12 +31,14 @@ import android.os.UserHandle;
 import androidx.annotation.VisibleForTesting;
 import androidx.fragment.app.Fragment;
 import androidx.preference.Preference;
+import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
 import com.android.settings.RingtonePreference;
 import com.android.settings.core.OnActivityResultListener;
 import com.android.settings.dashboard.DashboardFragment;
+import com.android.settings.ios.IosPages;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.core.AbstractPreferenceController;
 import com.android.settingslib.search.SearchIndexable;
@@ -86,6 +88,39 @@ public class ConfigureNotificationSettings extends DashboardFragment implements
     @Override
     protected int getPreferenceScreenResId() {
         return R.xml.configure_notification_settings;
+    }
+
+    @Override
+    protected void displayResourceTilesToScreen(PreferenceScreen screen) {
+        super.displayResourceTilesToScreen(screen);
+        if (!IosPages.isEnabled(screen.getContext())) {
+            return;
+        }
+        Preference lock = screen.findPreference("configure_notifications_lock");
+        if (lock != null) {
+            lock.setOrder(-1);
+        }
+
+        // Keep the original click handlers and any administrator-disabled summaries.
+        PreferenceCategory advanced = screen.findPreference("advanced_section_header");
+        if (advanced == null) {
+            return;
+        }
+        PreferenceCategory alerts = new PreferenceCategory(screen.getContext());
+        alerts.setTitle(R.string.ios_important_alerts);
+        for (String key : List.of("flash_notifications_preference",
+                "app_and_notif_cell_broadcast_settings")) {
+            Preference row = advanced.findPreference(key);
+            if (row != null && row.isVisible()) {
+                if (alerts.getParent() == null) {
+                    alerts.setOrder(advanced.getOrder());
+                    advanced.setOrder(advanced.getOrder() + 1);
+                    screen.addPreference(alerts);
+                }
+                advanced.removePreference(row);
+                alerts.addPreference(row);
+            }
+        }
     }
 
     @Override

@@ -20,6 +20,9 @@ import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
 import com.android.settingslib.widget.TopIntroPreference
 
+/** Marks rows that open details through onClick or a preference controller. */
+interface IosDetailRow
+
 /** A row with a [value] of its own at the end, next to an optional summary below the title. */
 open class IosValuePreference
 @JvmOverloads
@@ -90,7 +93,9 @@ object IosRowBinder {
     /** A switch, a button or a second target already occupies the end of the row. */
     private fun hasControl(holder: PreferenceViewHolder): Boolean {
         val divider =
-            holder.findViewById(com.android.settingslib.widget.preference.twotarget.R.id.two_target_divider)
+            holder.findViewById(
+                com.android.settingslib.widget.preference.twotarget.R.id.two_target_divider
+            )
         if (divider?.isVisible == true) return true
         val widget = holder.findViewById(android.R.id.widget_frame) as? ViewGroup ?: return false
         return widget.isVisible && widget.childCount > 0
@@ -104,12 +109,12 @@ object IosRowBinder {
         preference.isSelectable &&
             (preference.fragment != null ||
                 preference.intent != null ||
+                preference is IosDetailRow ||
                 preference is DialogPreference ||
                 preference.onPreferenceClickListener != null)
 
     private fun hasLinks(text: CharSequence?): Boolean =
-        text is Spanned &&
-            text.getSpans(0, text.length, ClickableSpan::class.java).isNotEmpty()
+        text is Spanned && text.getSpans(0, text.length, ClickableSpan::class.java).isNotEmpty()
 
     private fun availableWidth(holder: PreferenceViewHolder, chevron: Boolean): Float {
         val metrics = holder.itemView.resources.displayMetrics

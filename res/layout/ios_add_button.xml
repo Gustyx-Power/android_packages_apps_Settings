@@ -13,6 +13,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:minHeight="48dp"
+        android:drawableTint="@color/ios_accent"
+        android:drawablePadding="8dp"
         android:textAllCaps="false"
         android:textColor="@color/ios_accent"
         android:gravity="start|center_vertical"
