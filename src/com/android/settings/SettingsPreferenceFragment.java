@@ -52,6 +52,7 @@ import com.android.settings.core.InstrumentedPreferenceFragment;
 import com.android.settings.core.instrumentation.InstrumentedDialogFragment;
 import com.android.settings.flags.Flags;
 import com.android.settings.ios.IosGroupDividerDecoration;
+import com.android.settings.ios.IosSubpageChrome;
 import com.android.settings.restriction.UserRestrictionBindingHelper;
 import com.android.settings.support.actionbar.HelpResourceProvider;
 import com.android.settings.widget.HighlightablePreferenceGroupAdapter;
@@ -172,6 +173,14 @@ public abstract class SettingsPreferenceFragment extends InstrumentedPreferenceF
         mPinnedHeaderFrameLayout = root.findViewById(R.id.pinned_header);
         mAppBarLayout = getActivity().findViewById(R.id.app_bar);
         return root;
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        if (SettingsThemeHelper.isExpressiveTheme(view.getContext())) {
+            IosSubpageChrome.attach(this); // iOS style: one title at a time
+        }
     }
 
     @NonNull

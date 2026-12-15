@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- iOS style: overrides of SettingsLib styles with the same names and qualifiers. -->
+<resources>
+
+    <!-- The library takes the indicator from the wallpaper colors (Material3.DynamicColors). -->
+    <style name="SettingsLibProgressBarStyle.Linear.Expressive" parent="Widget.Material3.LinearProgressIndicator">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">10dp</item>
+        <item name="trackThickness">10dp</item>
+        <item name="indicatorColor">@color/ios_accent</item>
+        <item name="trackColor">@color/ios_slider_track</item>
+        <item name="trackCornerRadius">5dp</item>
+        <item name="trackInnerCornerRadius">1dp</item>
+        <item name="trackStopIndicatorSize">0dp</item>
+        <item name="indicatorTrackGapSize">2dp</item>
+    </style>
+</resources>

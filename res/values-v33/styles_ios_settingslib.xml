@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- iOS style: overrides of the FooterPreference styles with the same names. A footer is a small
+     note without an icon, aligned with the text in the cards. -->
+<resources>
+
+    <style name="ExpressiveFooterPreferenceRootLayoutStyle">
+        <item name="android:paddingStart">?android:attr/listPreferredItemPaddingStart</item>
+        <item name="android:paddingEnd">?android:attr/listPreferredItemPaddingEnd</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:layoutDirection">locale</item>
+        <item name="android:textDirection">locale</item>
+    </style>
+
+    <!-- FooterPreference shows its icon again on every bind, so the frame has no size instead. -->
+    <style name="ExpressiveFooterPreferenceIconFrameStyle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:importantForAccessibility">noHideDescendants</item>
+    </style>
+
+    <style name="ExpressiveFooterPreferenceLinearLayoutStyle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">vertical</item>
+        <!-- The adapter already adds 8dp to widgets that are placed on the screen. -->
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+    </style>
+
+    <style name="ExpressiveFooterPreferenceTitleStyle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">start</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:paddingTop">@dimen/settingslib_expressive_space_extrasmall4</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/ios_detail</item>
+        <item name="android:hyphenationFrequency">normalFast</item>
+        <item name="android:lineBreakWordStyle">phrase</item>
+        <item name="android:ellipsize">marquee</item>
+    </style>
+</resources>

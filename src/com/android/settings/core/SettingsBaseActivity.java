@@ -41,6 +41,7 @@ import com.android.settings.R;
 import com.android.settings.SubSettings;
 import com.android.settings.Utils;
 import com.android.settings.core.CategoryMixin.CategoryHandler;
+import com.android.settings.ios.IosSubpageChrome;
 import com.android.settingslib.collapsingtoolbar.CollapsingToolbarDelegate;
 import com.android.settingslib.collapsingtoolbar.FloatingToolbarHandler;
 import com.android.settingslib.collapsingtoolbar.widget.ScrollableToolbarItemLayout;
@@ -138,6 +139,9 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
                     findViewById(com.android.settingslib.collapsingtoolbar.R.id.collapsing_toolbar);
             mAppBarLayout = findViewById(R.id.app_bar);
             getToolbarDelegate().initCollapsingToolbar(mCollapsingToolbarLayout, mAppBarLayout);
+            if (resId == EXPRESSIVE_LAYOUT_ID) {
+                IosSubpageChrome.pinTitle(mAppBarLayout); // iOS style: small centered title
+            }
         } else {
             super.setContentView(R.layout.settings_base_layout);
         }

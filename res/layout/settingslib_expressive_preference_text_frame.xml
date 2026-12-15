@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- iOS style: overrides the SettingsLib layout of the same name, which every expressive row
+     includes. It adds a value and a disclosure chevron after the text; IosRowBinder shows them. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:baselineAligned="false"
+    android:filterTouchesWhenObscured="false"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <RelativeLayout
+        android:filterTouchesWhenObscured="false"
+        style="?expressivePreferenceTextFrameStyle">
+
+        <TextView
+            android:id="@android:id/title"
+            style="?expressivePreferenceTextFrameTitleStyle" />
+
+        <TextView
+            android:id="@android:id/summary"
+            style="?expressivePreferenceTextFrameSummaryStyle" />
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/ios_row_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:singleLine="true"
+        android:textAlignment="viewEnd"
+        android:textColor="@color/ios_label_secondary"
+        android:textSize="17sp"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/ios_row_chevron"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ios_chevron"
+        android:visibility="gone" />
+</LinearLayout>

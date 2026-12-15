@@ -8,4 +8,18 @@
     <dimen name="ios_separator_height">1px</dimen>
     <!-- iOS style: space between grouped cards (untitled categories). -->
     <dimen name="ios_group_gap">20dp</dimen>
+    <!-- iOS style: smallest height of a row. -->
+    <dimen name="ios_row_min_height">52dp</dimen>
+    <!-- iOS style: text inside a card starts here, measured from the screen edge. -->
+    <dimen name="ios_text_inset">16dp</dimen>
+
+    <!-- iOS style: overrides of the SliderPreference dimens with the same names. -->
+    <dimen name="settingslib_expressive_slider_track_height">6dp</dimen>
+    <dimen name="settingslib_expressive_slider_track_inside_corner_size">0dp</dimen>
+    <dimen name="settingslib_expressive_slider_track_stop_indicator_size">0dp</dimen>
+    <dimen name="settingslib_expressive_slider_thumb_width">28dp</dimen>
+    <dimen name="settingslib_expressive_slider_thumb_height">28dp</dimen>
+    <dimen name="settingslib_expressive_slider_thumb_elevation">3dp</dimen>
+    <dimen name="settingslib_expressive_slider_thumb_track_gap_size">0dp</dimen>
+    <dimen name="settingslib_expressive_slider_tick_radius">2dp</dimen>
 </resources>

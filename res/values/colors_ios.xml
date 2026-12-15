@@ -23,4 +23,7 @@
     <color name="ios_accent_inverse">#FF0A84FF</color>
     <color name="ios_chevron">#FFC4C4C6</color>
     <color name="ios_search_pill_bg">#D9FFFFFF</color>
+    <color name="ios_slider_track">#FFE3E3E8</color>
+    <color name="ios_slider_tick">#FFB4B4BA</color>
+    <color name="ios_slider_thumb_disabled">#FFF2F2F7</color>
 </resources>

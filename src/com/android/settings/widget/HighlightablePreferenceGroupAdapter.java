@@ -50,6 +50,7 @@ import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.accessibility.AccessibilityUtil;
+import com.android.settings.ios.IosRowBinder;
 import com.android.settingslib.widget.Expandable;
 import com.android.settingslib.widget.SettingsPreferenceGroupAdapter;
 import com.android.settingslib.widget.SettingsThemeHelper;
@@ -140,6 +141,10 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
     @Override
     public void onBindViewHolder(@NonNull PreferenceViewHolder holder, int position) {
         super.onBindViewHolder(holder, position);
+        final Preference preference = getItem(position);
+        if (preference != null && SettingsThemeHelper.isExpressiveTheme(mContext)) {
+            IosRowBinder.bind(holder, preference); // iOS style: chevron and trailing value
+        }
         updateBackground(holder, position);
     }
 

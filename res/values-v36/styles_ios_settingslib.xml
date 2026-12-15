@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- iOS style: overrides of SettingsLib styles with the same names, so every page that uses the
+     library gets them. Compare with SettingsTheme, SliderPreference and
+     CollapsingToolbarBaseActivity when rebasing. -->
+<resources>
+
+    <!-- A small centered title. IosSubpageChrome keeps the bar from expanding. -->
+    <style name="SettingsLibCollapsingToolbarLayoutStyle.Expressive">
+        <item name="contentScrim">@color/settingslib_materialColorSurfaceContainer</item>
+        <item name="collapsedTitleGravity">center</item>
+        <item name="collapsedTitleGravityMode">entireSpace</item>
+        <item name="collapsedTitleTextColor">@color/ios_label</item>
+    </style>
+
+    <style name="SettingsLibCollapsingToolbarTitle.Collapsed" parent="@style/TextAppearance.SettingsLib.TitleLarge.Emphasized">
+        <!-- dp as in the library: the bar does not grow with the font. -->
+        <item name="android:textSize">18dp</item>
+    </style>
+
+    <!-- Grey group titles that line up with the text in the card below. -->
+    <style name="ExpressivePreferenceCategoryRelativeLayoutStyle">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:paddingStart">@dimen/ios_text_inset</item>
+        <item name="android:paddingTop">@dimen/settingslib_expressive_space_extrasmall4</item>
+        <item name="android:paddingBottom">@dimen/settingslib_expressive_space_extrasmall4</item>
+    </style>
+
+    <style name="ExpressivePreferenceCategoryTitleStyle" parent="@style/PreferenceCategoryTitleTextStyle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">start</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textAppearance">@style/TextAppearance.Ios.GroupTitle</item>
+        <item name="android:textColor">@color/ios_detail</item>
+    </style>
+
+    <style name="TextAppearance.Ios.GroupTitle" parent="@style/TextAppearance.SettingsLib.TitleMedium.Emphasized">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/ios_detail</item>
+    </style>
+
+    <style name="ExpressivePreferenceTextFrameStyle">
+        <item name="android:layout_width">@dimen/settingslib_expressive_space_none</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:minHeight">@dimen/ios_row_min_height</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingVertical">12dp</item>
+        <item name="android:paddingStart">@dimen/settingslib_expressive_space_none</item>
+        <item name="android:paddingEnd">@dimen/settingslib_expressive_space_extrasmall4</item>
+    </style>
+
+    <style name="ExpressivePreferenceTextFrameTitleStyle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">start</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:textAppearance">?android:attr/textAppearanceListItem</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:ellipsize">marquee</item>
+    </style>
+
+    <!-- A thin track with a round white thumb. SliderPreference sets the sizes from the dimens of
+         the same names (dimens_ios); sliders outside of it take them from here. -->
+    <style name="SettingslibSliderStyle.Expressive" parent="">
+        <item name="trackColorActive">@color/ios_slider_active</item>
+        <item name="trackColorInactive">@color/ios_slider_track</item>
+        <item name="thumbColor">@color/ios_slider_thumb</item>
+        <item name="tickColorActive">@color/ios_slider_tick</item>
+        <item name="tickColorInactive">@color/ios_slider_tick</item>
+        <item name="haloColor">@android:color/transparent</item>
+        <item name="trackHeight">@dimen/settingslib_expressive_slider_track_height</item>
+        <item name="trackInsideCornerSize">@dimen/settingslib_expressive_slider_track_inside_corner_size</item>
+        <item name="trackStopIndicatorSize">@dimen/settingslib_expressive_slider_track_stop_indicator_size</item>
+        <item name="thumbWidth">@dimen/settingslib_expressive_slider_thumb_width</item>
+        <item name="thumbHeight">@dimen/settingslib_expressive_slider_thumb_height</item>
+        <item name="thumbElevation">@dimen/settingslib_expressive_slider_thumb_elevation</item>
+        <item name="thumbTrackGapSize">@dimen/settingslib_expressive_slider_thumb_track_gap_size</item>
+        <item name="tickRadiusActive">@dimen/settingslib_expressive_slider_tick_radius</item>
+        <item name="tickRadiusInactive">@dimen/settingslib_expressive_slider_tick_radius</item>
+        <item name="minTouchTargetSize">48dp</item>
+    </style>
+</resources>
