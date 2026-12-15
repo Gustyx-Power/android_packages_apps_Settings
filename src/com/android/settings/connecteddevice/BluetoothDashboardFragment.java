@@ -37,10 +37,15 @@ import com.android.settings.bluetooth.AlwaysDiscoverable;
 import com.android.settings.bluetooth.BluetoothDeviceRenamePreferenceController;
 import com.android.settings.bluetooth.BluetoothSwitchPreferenceController;
 import com.android.settings.dashboard.DashboardFragment;
+import com.android.settings.ios.IosBluetoothDevicesController;
+import com.android.settings.ios.IosPages;
 import com.android.settings.password.PasswordUtils;
 import com.android.settings.search.BaseSearchIndexProvider;
+import com.android.settings.widget.GenericSwitchController;
 import com.android.settings.widget.MainSwitchBarController;
 import com.android.settings.widget.SettingsMainSwitchBar;
+import com.android.settings.widget.SwitchWidgetController;
+import com.android.settingslib.RestrictedSwitchPreference;
 import com.android.settingslib.core.lifecycle.Lifecycle;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.FooterPreference;
@@ -80,7 +85,7 @@ public class BluetoothDashboardFragment extends DashboardFragment {
 
     @Override
     protected int getPreferenceScreenResId() {
-        return R.xml.bluetooth_screen;
+        return IosPages.select(getContext(), R.xml.ios_bluetooth, R.xml.bluetooth_screen);
     }
 
     @Override
@@ -114,11 +119,19 @@ public class BluetoothDashboardFragment extends DashboardFragment {
         }
 
         SettingsActivity activity = (SettingsActivity) getActivity();
-        mSwitchBar = activity.getSwitchBar();
-        mSwitchBar.setTitle(getContext().getString(R.string.bluetooth_main_switch_title));
-        mSwitchBar.getRootView().setAccessibilityDelegate(new MainSwitchAccessibilityDelegate());
-        mController = new BluetoothSwitchPreferenceController(activity,
-                new MainSwitchBarController(mSwitchBar), mFooterPreference);
+        final SwitchWidgetController toggle;
+        if (getPreferenceScreenResId() == R.xml.ios_bluetooth) {
+            RestrictedSwitchPreference preference = findPreference("ios_bluetooth_toggle");
+            toggle = new GenericSwitchController(preference);
+            getViewLifecycleOwner().getLifecycle().addObserver(
+                    new IosBluetoothDevicesController(getPreferenceScreen()));
+        } else {
+            mSwitchBar = activity.getSwitchBar();
+            mSwitchBar.setTitle(getContext().getString(R.string.bluetooth_main_switch_title));
+            mSwitchBar.getRootView().setAccessibilityDelegate(new MainSwitchAccessibilityDelegate());
+            toggle = new MainSwitchBarController(mSwitchBar);
+        }
+        mController = new BluetoothSwitchPreferenceController(activity, toggle, mFooterPreference);
         mController.setAlwaysDiscoverable(isAlwaysDiscoverable(callingAppPackageName, action));
         Lifecycle lifecycle = getSettingsLifecycle();
         if (lifecycle != null) {
@@ -182,7 +195,7 @@ public class BluetoothDashboardFragment extends DashboardFragment {
 
     @Override
     public @Nullable String getPreferenceScreenBindingKey(@NonNull Context context) {
-        return BluetoothDashboardScreen.KEY;
+        return IosPages.isEnabled(context) ? null : BluetoothDashboardScreen.KEY;
     }
 
     private static final class MainSwitchAccessibilityDelegate extends View.AccessibilityDelegate {

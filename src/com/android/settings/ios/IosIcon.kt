@@ -30,6 +30,7 @@ object IosIcon {
             "ios_cellular_header" to Spec(R.drawable.ios_glyph_cellular, R.color.ios_icon_green),
             "top_level_ios_bluetooth" to
                 Spec(R.drawable.ios_glyph_bluetooth, R.color.ios_icon_blue),
+            "ios_bluetooth_header" to Spec(R.drawable.ios_glyph_bluetooth, R.color.ios_icon_blue),
             "top_level_ios_cellular" to Spec(R.drawable.ios_glyph_cellular, R.color.ios_icon_green),
             "top_level_ios_hotspot" to Spec(R.drawable.ios_glyph_hotspot, R.color.ios_icon_green),
             "top_level_network" to Spec(R.drawable.ios_glyph_network, R.color.ios_icon_blue),

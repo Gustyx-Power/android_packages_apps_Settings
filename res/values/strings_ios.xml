@@ -27,6 +27,8 @@
     <string name="ios_glass_opaque">More Opaque</string>
     <string name="ios_glass_reset">Restore Default</string>
     <string name="ios_glass_apply">Apply</string>
+    <string name="ios_bluetooth_description">Connect headphones, speakers, keyboards and other nearby Bluetooth accessories.</string>
+    <string name="ios_my_devices">My Devices</string>
     <string name="ios_general_description">Manage software updates, storage, language, keyboard, and other device settings.</string>
     <string name="ios_about_title">About</string>
     <string name="ios_software_update_title">Software Update</string>

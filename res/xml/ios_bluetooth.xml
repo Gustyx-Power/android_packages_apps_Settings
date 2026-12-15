@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="bluetooth_switchbar_screen"
+    android:title="@string/bluetooth_settings_title">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory>
+        <com.android.settings.ios.IosCardHeaderPreference
+            android:key="ios_bluetooth_header"
+            settings:title="@string/bluetooth_settings_title"
+            android:summary="@string/ios_bluetooth_description"
+            android:icon="@drawable/ios_glyph_bluetooth"
+            settings:searchable="false" />
+        <com.android.settingslib.RestrictedSwitchPreference
+            android:key="ios_bluetooth_toggle"
+            android:title="@string/bluetooth_settings_title"
+            android:persistent="false"
+            settings:userRestriction="no_bluetooth"
+            settings:restrictedSwitchSummary="@string/not_allowed_by_ent" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="bluetooth_screen_footer"
+        settings:searchable="false" />
+
+    <PreferenceCategory android:key="ios_bt_devices" android:title="@string/ios_my_devices" />
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory>
+        <com.android.settingslib.RestrictedPreference
+            android:key="bluetooth_screen_add_bt_devices"
+            android:title="@string/bluetooth_pairing_pref_title"
+            android:fragment="com.android.settings.bluetooth.BluetoothPairingDetail"
+            settings:userRestriction="no_config_bluetooth"
+            settings:useAdminDisabledSummary="true"
+            settings:controller="com.android.settings.connecteddevice.AddDevicePreferenceController" />
+        <Preference
+            android:key="bluetooth_screen_bt_pair_rename_devices"
+            android:title="@string/bluetooth_device_name"
+            settings:controller="com.android.settings.bluetooth.BluetoothDeviceRenamePreferenceController" />
+        <Preference
+            android:fragment="com.android.settings.connecteddevice.AdvancedConnectedDeviceDashboardFragment"
+            android:key="connection_preferences"
+            android:title="@string/connected_device_connections_title" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory>
+        <SwitchPreferenceCompat
+            android:key="bluetooth_auto_on_settings_toggle"
+            android:title="@string/bluetooth_screen_auto_on_title"
+            android:summary="@string/bluetooth_screen_auto_on_summary"
+            settings:controller="com.android.settings.bluetooth.BluetoothAutoOnPreferenceController" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>

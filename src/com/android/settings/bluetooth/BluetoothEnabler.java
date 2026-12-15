@@ -184,6 +184,8 @@ public final class BluetoothEnabler implements SwitchWidgetController.OnSwitchCh
             mSwitchController.setChecked(isChecked);
             if (mValidListener) {
                 mSwitchController.startListening();
+                // External radio changes bypass the click listener that updates the scanning note.
+                triggerParentPreferenceCallback(isChecked);
             }
         }
     }

@@ -23,6 +23,8 @@
     <string name="ios_glass_opaque">Lebih Buram</string>
     <string name="ios_glass_reset">Pulihkan Bawaan</string>
     <string name="ios_glass_apply">Terapkan</string>
+    <string name="ios_bluetooth_description">Sambungkan headphone, speaker, papan ketik, dan aksesori Bluetooth lain di sekitar Anda.</string>
+    <string name="ios_my_devices">Perangkat Saya</string>
     <string name="ios_general_description">Kelola pembaruan perangkat lunak, penyimpanan, bahasa, papan ketik, dan pengaturan perangkat lainnya.</string>
     <string name="ios_about_title">Mengenai</string>
     <string name="ios_software_update_title">Pembaruan Perangkat Lunak</string>
