@@ -6,6 +6,7 @@
 package com.android.settings.language
 
 import android.app.LocaleManager
+import android.graphics.Canvas
 import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
@@ -48,20 +49,36 @@ class IosLanguageEditor(
                 override fun getDragDirs(list: RecyclerView, holder: RecyclerView.ViewHolder) =
                     if (language(holder) == null) 0 else super.getDragDirs(list, holder)
 
-                override fun canDropOver(
-                    list: RecyclerView,
-                    current: RecyclerView.ViewHolder,
-                    other: RecyclerView.ViewHolder,
-                ) = language(other) != null
-
+                // The adapter order stays fixed until Android confirms the change. The default
+                // drop algorithm expects a live swap and requires passing the far edge of a row.
                 override fun onMove(
                     list: RecyclerView,
                     current: RecyclerView.ViewHolder,
                     other: RecyclerView.ViewHolder,
-                ): Boolean {
-                    source = language(current) ?: return false
-                    target = language(other) ?: return false
-                    return true
+                ) = false
+
+                override fun onChildDraw(
+                    canvas: Canvas,
+                    list: RecyclerView,
+                    holder: RecyclerView.ViewHolder,
+                    dx: Float,
+                    dy: Float,
+                    actionState: Int,
+                    active: Boolean,
+                ) {
+                    super.onChildDraw(canvas, list, holder, dx, dy, actionState, active)
+                    if (!active || actionState != ItemTouchHelper.ACTION_STATE_DRAG) return
+                    val row = holder.itemView
+                    val center = row.top + row.height / 2 + dy
+                    source = language(holder)
+                    target = null
+                    for (index in 0 until list.childCount) {
+                        val child = list.getChildAt(index)
+                        if (child !== row && center >= child.top && center < child.bottom) {
+                            target = language(list.getChildViewHolder(child))
+                            break
+                        }
+                    }
                 }
 
                 override fun clearView(list: RecyclerView, holder: RecyclerView.ViewHolder) {
