@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:key="ios_glass_settings" android:title="@string/ios_glass_title">
+    <com.android.settingslib.widget.UntitledPreferenceCategory>
+        <com.android.settings.ios.IosGlassPreviewPreference
+            android:key="ios_preview"
+            android:selectable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <com.android.settings.ios.IosNotePreference
+        android:key="ios_glass_note" android:title="@string/ios_glass_hint" />
+    <com.android.settingslib.widget.UntitledPreferenceCategory>
+        <Preference android:key="ios_default" android:title="@string/ios_glass_reset" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <com.android.settingslib.widget.UntitledPreferenceCategory>
+        <Preference android:key="ios_apply" android:title="@string/ios_glass_apply" />
+        <Preference android:key="ios_cancel" android:title="@string/cancel" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>

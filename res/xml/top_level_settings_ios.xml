@@ -122,6 +122,14 @@
             settings:controller="com.android.settings.accessibility.TopLevelAccessibilityPreferenceController"/>
 
         <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.ios.IosAppearanceFragment"
+            android:icon="@drawable/ios_glyph_appearance"
+            android:key="top_level_ios_appearance"
+            android:order="-45"
+            android:title="@string/ios_appearance_title"
+            settings:controller="com.android.settings.display.TopLevelDisplayPreferenceController" />
+
+        <com.android.settings.widget.HomepagePreference
             android:fragment="com.android.settings.DisplaySettings"
             android:icon="@drawable/ic_settings_display_expressive"
             android:key="top_level_display"

@@ -148,6 +148,10 @@ public class BrightnessLevelPreferenceController extends BasePreferenceControlle
 
     @Override
     public boolean handlePreferenceTreeClick(Preference preference) {
+        if (preference instanceof com.android.settings.ios.IosBrightnessPreference brightness
+                && brightness.getInline()) {
+            return false;
+        }
         if (!TextUtils.equals(preference.getKey(), getPreferenceKey())) {
             return false;
         }

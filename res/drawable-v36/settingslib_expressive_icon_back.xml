@@ -8,7 +8,7 @@
      expressive theme) with a glass circle and an iOS chevron.
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@drawable/ios_glass_circle" />
+    <item android:id="@+id/ios_back_circle" android:drawable="@drawable/ios_glass_circle" />
     <item
         android:width="22dp"
         android:height="22dp"

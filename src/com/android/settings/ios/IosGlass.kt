@@ -5,12 +5,14 @@
 
 package com.android.settings.ios
 
+import android.content.SharedPreferences
 import android.view.View
 import android.view.ViewGroup
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -110,6 +112,17 @@ private fun GlassContent(
     style: IosGlass.Style,
 ) {
     val dark = isSystemInDarkTheme()
+    val intensity = remember(source) { mutableIntStateOf(IosGlassIntensity.read(source.context)) }
+    DisposableEffect(source) {
+        val preferences = IosGlassIntensity.preferences(source.context)
+        val listener =
+            SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+                if (key == IosGlassIntensity.KEY)
+                    intensity.intValue = IosGlassIntensity.read(source.context)
+            }
+        preferences.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { preferences.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
     val glassPosition = remember { FloatArray(2) }
     val sourcePosition = remember { IntArray(2) }
     val backdrop = rememberCanvasBackdrop {
@@ -140,7 +153,13 @@ private fun GlassContent(
         when (style) {
             IosGlass.Style.SEARCH -> {
                 // Values of the spike the owner reviewed.
-                val surface = Color.White.copy(alpha = if (dark) 0.08f else 0.35f)
+                val surface =
+                    Color.White.copy(
+                        alpha =
+                            if (dark)
+                                IosGlassIntensity.opacity(intensity.intValue, .08f, .04f, .18f)
+                            else IosGlassIntensity.opacity(intensity.intValue, .35f, .22f, .68f)
+                    )
                 positioned.drawBackdrop(
                     backdrop = backdrop,
                     shape = { Capsule() },
@@ -153,7 +172,11 @@ private fun GlassContent(
                 )
             }
             IosGlass.Style.HEADER -> {
-                val surface = colorResource(R.color.ios_bg).copy(alpha = 0.7f)
+                val surface =
+                    colorResource(R.color.ios_bg)
+                        .copy(
+                            alpha = IosGlassIntensity.opacity(intensity.intValue, .7f, .46f, .94f)
+                        )
                 // Only the diffuse background needs filtering. Keep the title at full resolution.
                 positioned
                     .clipToBounds()

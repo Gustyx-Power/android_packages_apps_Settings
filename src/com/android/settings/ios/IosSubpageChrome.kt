@@ -38,7 +38,10 @@ object IosSubpageChrome {
     /** Sets up the bar title for the page that [fragment] shows. */
     @JvmStatic
     fun attach(fragment: SettingsPreferenceFragment) =
-        attach(fragment, if (hasTitleCard(fragment.preferenceScreen)) R.id.ios_page_header else null)
+        attach(
+            fragment,
+            if (hasTitleCard(fragment.preferenceScreen)) R.id.ios_page_header else null,
+        )
 
     /** Whether a card header repeats the page title. The logo on About has a title of its own. */
     private fun hasTitleCard(group: PreferenceGroup?): Boolean =
@@ -56,6 +59,7 @@ object IosSubpageChrome {
      */
     @JvmStatic
     fun attach(fragment: SettingsPreferenceFragment, headerId: Int?) {
+        IosGlassIntensity.attach(fragment)
         val bar =
             fragment.activity?.findViewById<CollapsingToolbarLayout>(
                 com.android.settingslib.collapsingtoolbar.R.id.collapsing_toolbar
@@ -107,9 +111,7 @@ object IosSubpageChrome {
 
     private fun CollapsingToolbarLayout.setTitleAlpha(alpha: Float) {
         val color = context.getColor(R.color.ios_label)
-        setCollapsedTitleTextColor(
-            ColorUtils.setAlphaComponent(color, (alpha * 255).roundToInt())
-        )
+        setCollapsedTitleTextColor(ColorUtils.setAlphaComponent(color, (alpha * 255).roundToInt()))
         // The card header is the heading while the bar title is hidden.
         importantForAccessibility =
             if (alpha == 0f) View.IMPORTANT_FOR_ACCESSIBILITY_NO

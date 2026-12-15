@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingVertical="16dp">
+    <com.android.settings.ios.IosGlassPreview
+        android:id="@+id/ios_glass_preview"
+        android:layout_width="match_parent" android:layout_height="144dp"
+        android:importantForAccessibility="no" />
+    <TextView android:id="@+id/ios_glass_percent"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" android:gravity="center"
+        android:textColor="@color/ios_label" android:textSize="20sp" />
+    <SeekBar android:id="@+id/ios_glass_slider"
+        style="@style/IosPercentageSlider"
+        android:layout_width="match_parent" android:layout_height="52dp"
+        android:contentDescription="@string/ios_glass_title" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="@string/ios_glass_clear"
+            android:textSize="15sp" android:textColor="@color/ios_detail" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:gravity="end" android:text="@string/ios_glass_opaque"
+            android:textSize="15sp" android:textColor="@color/ios_detail" />
+    </LinearLayout>
+</LinearLayout>

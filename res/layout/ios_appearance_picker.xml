@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<RadioGroup xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:paddingVertical="16dp">
+    <RadioButton
+        android:id="@+id/ios_theme_light"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:background="?android:attr/selectableItemBackground"
+        android:gravity="center"
+        android:button="@null"
+        android:drawablePadding="8dp"
+        android:text="@string/ios_theme_light"
+        android:textColor="@color/ios_label"
+        android:textSize="17sp" />
+    <RadioButton
+        android:id="@+id/ios_theme_dark"
+        android:layout_width="0dp"
+        android:layout_weight="1"
+        android:layout_height="wrap_content"
+        android:background="?android:attr/selectableItemBackground"
+        android:gravity="center"
+        android:button="@null"
+        android:drawablePadding="8dp"
+        android:text="@string/ios_theme_dark"
+        android:textColor="@color/ios_label"
+        android:textSize="17sp" />
+</RadioGroup>

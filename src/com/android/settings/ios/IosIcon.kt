@@ -39,6 +39,8 @@ object IosIcon {
             "top_level_system" to Spec(R.drawable.ios_glyph_general, R.color.ios_icon_gray),
             "top_level_accessibility" to
                 Spec(R.drawable.ios_glyph_accessibility, R.color.ios_icon_blue),
+            "top_level_ios_appearance" to
+                Spec(R.drawable.ios_glyph_appearance, R.color.ios_icon_indigo),
             "top_level_display" to Spec(R.drawable.ios_glyph_display, R.color.ios_icon_blue),
             "top_level_wallpaper" to Spec(R.drawable.ios_glyph_wallpaper, R.color.ios_icon_sky),
             "top_level_communal" to Spec(R.drawable.ios_glyph_hub, R.color.ios_icon_indigo),

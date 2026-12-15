@@ -1,0 +1,93 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Gustyx-Power
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package com.android.settings.ios
+
+import android.content.Context
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
+import android.widget.Toolbar
+import androidx.fragment.app.DialogFragment
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import com.android.settings.R
+import com.android.settings.SettingsPreferenceFragment
+import kotlin.math.roundToInt
+
+/** Local to the current user and Settings. The midpoint preserves the original glass colors. */
+object IosGlassIntensity {
+    const val DEFAULT = 50
+    const val KEY = "glass_intensity"
+
+    fun preferences(context: Context) =
+        context
+            .createDeviceProtectedStorageContext()
+            .getSharedPreferences("ios_appearance", Context.MODE_PRIVATE)
+
+    fun read(context: Context) = preferences(context).getInt(KEY, DEFAULT).coerceIn(0, 100)
+
+    fun save(context: Context, value: Int) {
+        preferences(context).edit().putInt(KEY, value.coerceIn(0, 100)).apply()
+    }
+
+    fun opacity(value: Int, original: Float, clear: Float, opaque: Float): Float {
+        val delta = (value - DEFAULT) / 50f
+        return original + delta * (if (delta < 0) original - clear else opaque - original)
+    }
+
+    /** Adjust only the translucent fill, leaving text, rim and navigation glyph intact. */
+    fun attach(fragment: SettingsPreferenceFragment) {
+        val context = fragment.requireContext()
+        if (!IosPages.isEnabled(context)) return
+        val toolbar = fragment.activity?.findViewById<Toolbar>(R.id.action_bar)
+        val callbacks =
+            object : FragmentManager.FragmentLifecycleCallbacks() {
+                override fun onFragmentStarted(fm: FragmentManager, f: Fragment) {
+                    if (
+                        f !is DialogFragment ||
+                            f.targetFragment !== fragment && f.parentFragment !== fragment
+                    )
+                        return
+                    val background =
+                        f.dialog?.window?.decorView?.background as? GradientDrawable ?: return
+                    if (background.color?.defaultColor != context.getColor(R.color.ios_alert_bg))
+                        return
+                    tint(context, background, R.color.ios_alert_bg)
+                }
+            }
+        val manager = fragment.parentFragmentManager
+        manager.registerFragmentLifecycleCallbacks(callbacks, true)
+        fragment.viewLifecycleOwner.lifecycle.addObserver(
+            object : androidx.lifecycle.DefaultLifecycleObserver {
+                override fun onResume(owner: androidx.lifecycle.LifecycleOwner) {
+                    val layers = toolbar?.navigationIcon?.mutate() as? LayerDrawable ?: return
+                    val circle =
+                        layers.findDrawableByLayerId(R.id.ios_back_circle) as? LayerDrawable
+                            ?: return
+                    val fill =
+                        circle.findDrawableByLayerId(R.id.ios_glass_fill_layer) as? GradientDrawable
+                            ?: return
+                    tint(context, fill, R.color.ios_glass_fill)
+                }
+
+                override fun onDestroy(owner: androidx.lifecycle.LifecycleOwner) {
+                    manager.unregisterFragmentLifecycleCallbacks(callbacks)
+                }
+            }
+        )
+    }
+
+    private fun tint(context: Context, drawable: GradientDrawable, color: Int) {
+        val original = context.getColor(color)
+        val alpha = opacity(read(context), (original ushr 24) / 255f, .8f, 1f)
+        drawable.mutate()
+        drawable.setColor(
+            androidx.core.graphics.ColorUtils.setAlphaComponent(
+                original,
+                (alpha * 255).roundToInt(),
+            )
+        )
+    }
+}

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="ios_appearance_screen"
+    android:title="@string/ios_appearance_title">
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory>
+        <com.android.settings.ios.IosThemePickerPreference
+            android:key="ios_theme_picker"
+            android:selectable="false" />
+        <SwitchPreferenceCompat
+            android:key="ios_automatic"
+            android:persistent="false"
+            android:title="@string/ios_theme_auto" />
+        <Preference
+            android:key="ios_dark_options"
+            android:title="@string/ios_theme_options"
+            android:fragment="com.android.settings.display.darkmode.DarkModeSettingsFragment"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settings.ios.IosNotePreference android:key="ios_schedule_note" />
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory>
+        <Preference
+            android:key="ios_glass"
+            android:fragment="com.android.settings.ios.IosGlassFragment"
+            android:title="@string/ios_glass_title" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
+    <com.android.settingslib.widget.UntitledPreferenceCategory>
+        <Preference
+            android:key="ios_size"
+            android:title="@string/ios_text_size"
+            android:fragment="com.android.settings.accessibility.TextReadingPreferenceFragment"
+            settings:searchable="false" />
+        <SwitchPreferenceCompat
+            android:key="ios_bold"
+            android:persistent="false"
+            android:title="@string/ios_text_bold" />
+        <Preference
+            android:key="ios_zoom"
+            android:title="@string/ios_display_zoom"
+            android:fragment="com.android.settings.accessibility.TextReadingPreferenceFragment"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+</PreferenceScreen>

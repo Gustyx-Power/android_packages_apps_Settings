@@ -32,6 +32,7 @@ import com.android.settings.R
 import com.android.settings.Utils
 import com.android.settings.contract.KEY_BRIGHTNESS_LEVEL
 import com.android.settings.core.SettingsBaseActivity
+import com.android.settings.ios.IosBrightnessPreference
 import com.android.settings.metrics.PreferenceActionMetricsProvider
 import com.android.settings.restriction.PreferenceRestrictionMixin
 import com.android.settingslib.RestrictedPreference
@@ -113,7 +114,12 @@ class BrightnessLevelPreference :
 
     override fun bind(preference: Preference, metadata: PreferenceMetadata) {
         super.bind(preference, metadata)
-        preference.onPreferenceClickListener = this
+        if (preference is IosBrightnessPreference && preference.inline) {
+            preference.intent = null
+            preference.onPreferenceClickListener = null
+        } else {
+            preference.onPreferenceClickListener = this
+        }
         preference.isPersistent = false
     }
 
