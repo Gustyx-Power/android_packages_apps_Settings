@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import com.android.settings.R
 import com.android.settings.flags.Flags
 import com.android.settings.ios.compose.IosAppListItem
+import com.android.settings.ios.compose.IosAppList
 import com.android.settings.ios.compose.IosAppListPage
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
 import com.android.settings.utils.HsuUtils
@@ -43,7 +44,6 @@ import com.android.settingslib.spaprivileged.framework.compose.getPlaceholder
 import com.android.settingslib.spaprivileged.model.app.AppListModel
 import com.android.settingslib.spaprivileged.model.app.AppRecord
 import com.android.settingslib.spaprivileged.model.app.installed
-import com.android.settingslib.spaprivileged.template.app.AppList
 import com.android.settingslib.spaprivileged.template.app.AppListInput
 import com.android.settingslib.spaprivileged.template.app.AppListItemModel
 import com.android.settingslib.spaprivileged.template.app.getStorageSize
@@ -71,7 +71,7 @@ object AllAppListPageProvider : SettingsPageProvider {
 
 @Composable
 fun AllAppListPage(
-    appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { AppList() },
+    appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { IosAppList() },
 ) {
     val resetAppDialogPresenter = rememberResetAppDialogPresenter()
     IosAppListPage(

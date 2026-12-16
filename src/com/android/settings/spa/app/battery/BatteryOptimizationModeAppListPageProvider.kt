@@ -29,6 +29,7 @@ import com.android.settings.core.SubSettingLauncher
 import com.android.settings.fuelgauge.AdvancedPowerUsageDetail
 import com.android.settings.fuelgauge.BatteryOptimizeUtils
 import com.android.settings.ios.compose.IosAppListItem
+import com.android.settings.ios.compose.IosAppList
 import com.android.settings.ios.compose.IosAppListPage
 import com.android.settings.spa.app.AppRecordWithSize
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
@@ -48,7 +49,6 @@ import com.android.settingslib.spaprivileged.framework.compose.getPlaceholder
 import com.android.settingslib.spaprivileged.model.app.AppListModel
 import com.android.settingslib.spaprivileged.model.app.installed
 import com.android.settingslib.spaprivileged.model.app.userHandle
-import com.android.settingslib.spaprivileged.template.app.AppList
 import com.android.settingslib.spaprivileged.template.app.AppListInput
 import com.android.settingslib.spaprivileged.template.app.AppListItemModel
 import kotlinx.coroutines.flow.Flow
@@ -75,7 +75,7 @@ object BatteryOptimizationModeAppListPageProvider : SettingsPageProvider {
 
 @Composable
 fun BatteryOptimizationModeAppList(
-    appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { AppList() },
+    appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { IosAppList() },
 ) {
     IosAppListPage(
         title = stringResource(R.string.app_battery_usage_title),

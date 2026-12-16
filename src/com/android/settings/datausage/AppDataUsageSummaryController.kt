@@ -24,10 +24,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
 import com.android.settings.datausage.lib.DataUsageFormatter
 import com.android.settings.datausage.lib.NetworkUsageDetailsData
+import com.android.settings.ios.compose.IosCategory
+import com.android.settings.ios.compose.IosPreference
 import com.android.settings.spa.preference.ComposePreferenceController
-import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
-import com.android.settingslib.spa.widget.ui.Category
 import com.android.settingslib.spaprivileged.framework.compose.getPlaceholder
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
@@ -59,19 +59,19 @@ class AppDataUsageSummaryController(context: Context, preferenceKey: String) :
 
     @Composable
     override fun Content() {
-        Category {
+        IosCategory {
             val totalUsage by totalUsageFlow.collectAsStateWithLifecycle(emptyDataUsage)
             val foregroundUsage by foregroundUsageFlow.collectAsStateWithLifecycle(emptyDataUsage)
             val backgroundUsage by backgroundUsageFlow.collectAsStateWithLifecycle(emptyDataUsage)
-            Preference(object : PreferenceModel {
+            IosPreference(object : PreferenceModel {
                 override val title = stringResource(R.string.total_size_label)
                 override val summary = { totalUsage }
             })
-            Preference(object : PreferenceModel {
+            IosPreference(object : PreferenceModel {
                 override val title = stringResource(R.string.data_usage_label_foreground)
                 override val summary = { foregroundUsage }
             })
-            Preference(object : PreferenceModel {
+            IosPreference(object : PreferenceModel {
                 override val title = stringResource(R.string.data_usage_label_background)
                 override val summary = { backgroundUsage }
             })

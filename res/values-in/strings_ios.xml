@@ -183,4 +183,7 @@
     <string name="ios_update_built">Tanggal Build</string>
     <string name="ios_update_file">Pasang dari Berkas</string>
     <string name="ios_update_file_note">Membuka aplikasi pembaruan LineageOS untuk memasang berkasnya. Pembaruan yang ditemukan aplikasi itu secara online adalah build LineageOS, bukan HenshinOS.</string>
+
+    <string name="ios_search_no_results">Tidak Ada Hasil untuk “%1$s”</string>
+    <string name="ios_search_no_results_hint">Periksa ejaannya atau coba pencarian lain.</string>
 </resources>

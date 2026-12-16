@@ -44,7 +44,6 @@ import com.android.settingslib.spa.widget.scaffold.MoreOptionsScope
 import com.android.settingslib.spaprivileged.model.app.AppListModel
 import com.android.settingslib.spaprivileged.model.app.AppRecord
 import com.android.settingslib.spaprivileged.model.app.rememberAppRepository
-import com.android.settingslib.spaprivileged.template.app.AppList
 import com.android.settingslib.spaprivileged.template.app.AppListConfig
 import com.android.settingslib.spaprivileged.template.app.AppListInput
 import com.android.settingslib.spaprivileged.template.app.AppListItemModel
@@ -67,7 +66,7 @@ fun <T : AppRecord> IosAppListPage(
     moreOptions: @Composable MoreOptionsScope.() -> Unit = {},
     header: @Composable () -> Unit = {},
     footer: @Composable () -> Unit = {},
-    appList: @Composable AppListInput<T>.() -> Unit = { AppList() },
+    appList: @Composable AppListInput<T>.() -> Unit = { IosAppList() },
 ) {
     var showSystem by rememberSaveable { mutableStateOf(showSystemAppsInitially) }
     IosSearchScaffold(

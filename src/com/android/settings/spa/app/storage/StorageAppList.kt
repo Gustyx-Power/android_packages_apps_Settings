@@ -28,6 +28,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
 import com.android.settings.ios.compose.IosAppListItem
+import com.android.settings.ios.compose.IosAppList
 import com.android.settings.ios.compose.IosAppListPage
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
@@ -37,7 +38,6 @@ import com.android.settingslib.spaprivileged.model.app.AppEntry
 import com.android.settingslib.spaprivileged.model.app.AppListModel
 import com.android.settingslib.spaprivileged.model.app.AppRecord
 import com.android.settingslib.spaprivileged.model.app.AppStorageRepositoryImpl
-import com.android.settingslib.spaprivileged.template.app.AppList
 import com.android.settingslib.spaprivileged.template.app.AppListInput
 import com.android.settingslib.spaprivileged.template.app.AppListItemModel
 import com.android.settingslib.spaprivileged.template.app.getStorageSize
@@ -81,7 +81,7 @@ sealed class StorageType(
 @Composable
 fun StorageAppListPage(
     type: StorageType,
-    appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { AppList() }
+    appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { IosAppList() }
 ) {
     val context = LocalContext.current
     IosAppListPage(

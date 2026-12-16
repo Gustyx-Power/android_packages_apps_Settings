@@ -23,12 +23,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
+import com.android.settings.ios.compose.IosAppList
 import com.android.settings.ios.compose.IosAppListPage
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.compose.navigator
 import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
-import com.android.settingslib.spaprivileged.template.app.AppList
 import com.android.settingslib.spaprivileged.template.app.AppListInput
 
 sealed class AppListNotificationsPageProvider(private val type: ListType) : SettingsPageProvider {
@@ -63,7 +63,7 @@ sealed class AppListNotificationsPageProvider(private val type: ListType) : Sett
 @Composable
 fun NotificationsAppListPage(
     type: ListType,
-    appList: @Composable AppListInput<AppNotificationsRecord>.() -> Unit = { AppList() }
+    appList: @Composable AppListInput<AppNotificationsRecord>.() -> Unit = { IosAppList() }
 ) {
     val context = LocalContext.current
     IosAppListPage(

@@ -36,6 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
 import com.android.settings.applications.appcompat.UserAspectRatioManager
 import com.android.settings.ios.compose.IosAppListItem
+import com.android.settings.ios.compose.IosAppList
 import com.android.settings.ios.compose.IosAppListPage
 import com.android.settingslib.spa.framework.common.SettingsEntryBuilder
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
@@ -56,7 +57,6 @@ import com.android.settingslib.spa.widget.ui.SpinnerOption
 import com.android.settingslib.spaprivileged.model.app.AppListModel
 import com.android.settingslib.spaprivileged.model.app.AppRecord
 import com.android.settingslib.spaprivileged.model.app.userId
-import com.android.settingslib.spaprivileged.template.app.AppList
 import com.android.settingslib.spaprivileged.template.app.AppListInput
 import com.android.settingslib.spaprivileged.template.app.AppListItemModel
 import com.google.common.annotations.VisibleForTesting
@@ -103,7 +103,7 @@ object UserAspectRatioAppsPageProvider : SettingsPageProvider {
 
 @Composable
 fun UserAspectRatioAppList(
-    appList: @Composable AppListInput<UserAspectRatioAppListItemModel>.() -> Unit = { AppList() }
+    appList: @Composable AppListInput<UserAspectRatioAppListItemModel>.() -> Unit = { IosAppList() }
 ) {
     IosAppListPage(
         title = stringResource(R.string.aspect_ratio_title),
