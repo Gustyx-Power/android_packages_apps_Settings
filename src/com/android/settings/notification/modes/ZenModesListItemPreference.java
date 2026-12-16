@@ -17,6 +17,7 @@ package com.android.settings.notification.modes;
 
 import static com.android.settings.Utils.createAccessibleSequence;
 
+import android.app.AutomaticZenRule;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
 import android.widget.TextView;
@@ -28,6 +29,7 @@ import androidx.preference.PreferenceViewHolder;
 import com.android.settings.R;
 import com.android.settings.ios.IosDetailRow;
 import com.android.settings.ios.IosPages;
+import com.android.settings.ios.IosTileRow;
 import com.android.settings.notification.FutureUtil;
 import com.android.settingslib.RestrictedPreference;
 import com.android.settingslib.Utils;
@@ -43,7 +45,8 @@ import java.util.concurrent.Executor;
  * Preference representing a single mode item on the modes aggregator page. Clicking on this
  * preference leads to an individual mode's configuration page.
  */
-class ZenModesListItemPreference extends RestrictedPreference implements IosDetailRow {
+class ZenModesListItemPreference extends RestrictedPreference
+        implements IosDetailRow, IosTileRow {
 
     private final Context mContext;
     private final ZenIconLoader mIconLoader;
@@ -83,6 +86,23 @@ class ZenModesListItemPreference extends RestrictedPreference implements IosDeta
         updateTextColor(mZenMode);
     }
 
+    /** The colors that iOS gives to its Focus modes. */
+    @Override
+    public int getTileColor() {
+        if (mZenMode.isManualDnd()) {
+            return R.color.ios_icon_indigo;
+        }
+        return switch (mZenMode.getType()) {
+            case AutomaticZenRule.TYPE_BEDTIME -> R.color.ios_icon_sky;
+            case AutomaticZenRule.TYPE_DRIVING -> R.color.ios_icon_blue;
+            case AutomaticZenRule.TYPE_SCHEDULE_TIME,
+                    AutomaticZenRule.TYPE_SCHEDULE_CALENDAR -> R.color.ios_icon_orange;
+            case AutomaticZenRule.TYPE_THEATER -> R.color.ios_icon_pink;
+            case AutomaticZenRule.TYPE_MANAGED -> R.color.ios_icon_gray;
+            default -> R.color.ios_icon_purple;
+        };
+    }
+
     @Override
     public void onClick() {
         ZenSubSettingLauncher.forModeFragment(mContext, ZenModeFragment.class, mZenMode.getId(),
@@ -109,7 +129,8 @@ class ZenModesListItemPreference extends RestrictedPreference implements IosDeta
             setSummary(statusText);
         }
 
-        setIconSize(ICON_SIZE_SMALL);
+        // The tile is larger than the bare icon.
+        setIconSize(IosPages.isEnabled(mContext) ? ICON_SIZE_DEFAULT : ICON_SIZE_SMALL);
         FutureUtil.whenDone(
                 mIconLoader.getIcon(mContext, mZenMode),
                 icon -> setIcon(

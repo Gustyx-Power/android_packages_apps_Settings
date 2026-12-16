@@ -17,6 +17,11 @@ import com.android.settings.R
 import com.android.settingslib.widget.AdaptiveIcon
 import kotlin.math.roundToInt
 
+/** A row that keeps the shape of its own icon, in white on a tile of [tileColor]. */
+interface IosTileRow {
+    @get:ColorRes val tileColor: Int
+}
+
 /** Binds the tile on the view only, keeping the preference's original icon for other consumers. */
 object IosIcon {
     private class Spec(@DrawableRes val glyph: Int, @ColorRes val color: Int)
@@ -145,6 +150,19 @@ object IosIcon {
             "ios_screen_time_focus" to Spec(R.drawable.ios_glyph_privacy, R.color.ios_icon_purple),
             "ios_screen_time_parents" to
                 Spec(R.drawable.ios_glyph_supervision, R.color.ios_icon_blue),
+            "connected_usb" to Spec(R.drawable.ios_glyph_usb, R.color.ios_icon_gray),
+            "add_bt_devices" to Spec(R.drawable.ios_glyph_plus, R.color.ios_icon_blue),
+            // Injected by the supervision app with these key hints.
+            "supervision.features.daily_limit" to
+                Spec(R.drawable.ios_glyph_hourglass, R.color.ios_icon_indigo),
+            "supervision.features.app_limits" to
+                Spec(R.drawable.ios_glyph_apps, R.color.ios_icon_orange),
+            "supervision.features.downtime" to
+                Spec(R.drawable.ios_glyph_moon, R.color.ios_icon_indigo),
+            "supervision_app_store_filters" to
+                Spec(R.drawable.ios_glyph_extension, R.color.ios_icon_blue),
+            "supervision_web_content_filters" to
+                Spec(R.drawable.ios_glyph_network, R.color.ios_icon_sky),
             "ios_team_llm" to Spec(R.drawable.ios_glyph_sparkle, R.color.ios_icon_indigo),
             "ios_team_unofficial" to Spec(R.drawable.ios_glyph_legal, R.color.ios_icon_gray),
             "ios_team_aosp" to Spec(R.drawable.ios_glyph_developer, R.color.ios_icon_green),
@@ -171,13 +189,14 @@ object IosIcon {
      */
     fun bindRow(icon: ImageView, preference: Preference) {
         val original = preference.icon ?: return
-        val spec = rows[preference.key] ?: return
+        val spec = rows[preference.key]
+        val color = spec?.color ?: (preference as? IosTileRow)?.tileColor ?: return
         val context = icon.context
         val background = context.getDrawable(R.drawable.ios_icon_tile)?.mutate() ?: return
-        background.setTint(context.getColor(spec.color))
-        val signal =
+        background.setTint(context.getColor(color))
+        val own =
             original
-                .takeIf { preference.key == INTERNET }
+                .takeIf { spec == null || preference.key == INTERNET }
                 ?.constantState
                 ?.newDrawable(icon.resources)
                 ?.mutate()
@@ -185,7 +204,7 @@ object IosIcon {
                     level = original.level
                     setTint(Color.WHITE)
                 }
-        val glyph = signal ?: context.getDrawable(spec.glyph)?.mutate() ?: return
+        val glyph = own ?: spec?.let { context.getDrawable(it.glyph)?.mutate() } ?: return
         val density = icon.resources.displayMetrics.density
         val tileSize = (TILE_DP * density).roundToInt()
         val glyphSize = (GLYPH_DP * density).roundToInt()

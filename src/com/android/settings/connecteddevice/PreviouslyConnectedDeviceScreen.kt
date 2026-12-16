@@ -73,9 +73,6 @@ open class PreviouslyConnectedDeviceScreen :
     override val screenTitle: Int
         get() = R.string.connected_device_saved_title
 
-    override val icon: Int
-        get() = R.drawable.ic_chevron_right_24dp
-
     private var bluetoothStateReceiver: BroadcastReceiver? = null
 
     override fun getMetricsCategory() = SettingsEnums.PREVIOUSLY_CONNECTED_DEVICES

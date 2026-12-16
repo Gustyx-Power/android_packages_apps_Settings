@@ -74,7 +74,6 @@
             <Preference
                 android:key="notification_bundle_manage_apps"
                 android:order="1000"
-                android:icon="@drawable/ic_chevron_right_24dp"
                 android:title="@string/notification_summarization_manage_excluded_apps"
                 settings:controller="com.android.settings.notification.BundleManageAppsPreferenceController"
                 android:fragment="com.android.settings.applications.manageapplications.ManageApplications">

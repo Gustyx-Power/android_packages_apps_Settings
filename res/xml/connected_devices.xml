@@ -72,7 +72,6 @@
 
         <Preference
             android:fragment="com.android.settings.connecteddevice.PreviouslyConnectedDeviceDashboardFragment"
-            android:icon="@drawable/ic_chevron_right_24dp"
             android:key="previously_connected_devices_see_all"
             android:order="10"
             android:title="@string/previous_connected_see_all"
@@ -88,7 +87,6 @@
         <Preference
             android:fragment=
                 "com.android.settings.connecteddevice.fastpair.FastPairDeviceDashboardFragment"
-            android:icon="@drawable/ic_chevron_right_24dp"
             android:key="fast_pair_devices_see_all"
             android:order="10"
             android:title="@string/connected_device_fast_pair_device_see_all"

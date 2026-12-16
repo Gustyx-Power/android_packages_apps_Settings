@@ -18,7 +18,9 @@ package com.android.settings.supervision
 import android.app.supervision.flags.Flags
 import android.content.Context
 import android.content.Intent
+import android.graphics.Typeface
 import android.graphics.drawable.Icon
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.net.toUri
 import androidx.preference.Preference
@@ -31,7 +33,6 @@ import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.metadata.UI_ONLY_PREFERENCE
 import com.android.settingslib.preference.PreferenceBinding
 import com.android.settingslib.widget.CardPreference
-import com.android.settingslib.widget.mainswitch.R as MainSwitchPreferenceR
 import com.android.settingslib.widget.preference.card.R as CardPreferenceR
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -151,15 +152,23 @@ class SupervisionPromoFooterPreference(
 private class FooterPreference(context: Context) : CardPreference(context) {
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
-        // Make colors consistent with main switch preference
-        holder.findViewById(CardPreferenceR.id.card_container)?.background =
-            context.getDrawable(MainSwitchPreferenceR.drawable.settingslib_expressive_switch_bar_bg)
-        val textColor =
-            context.resources.getColor(
-                MainSwitchPreferenceR.color.settingslib_main_switch_text_color,
-                context.theme,
-            )
-        (holder.findViewById(android.R.id.title) as? TextView)?.setTextColor(textColor)
-        (holder.findViewById(android.R.id.summary) as? TextView)?.setTextColor(textColor)
+        // iOS style: an ordinary card row with a chevron
+        holder.findViewById(CardPreferenceR.id.card_container)?.setBackgroundResource(
+            R.drawable.ios_card
+        )
+        (holder.findViewById(android.R.id.title) as? TextView)?.apply {
+            setTextColor(context.getColor(R.color.ios_label))
+            typeface = Typeface.create("variable-body-large", Typeface.NORMAL)
+            textSize = 17f
+        }
+        (holder.findViewById(android.R.id.summary) as? TextView)?.apply {
+            setTextColor(context.getColor(R.color.ios_detail))
+            typeface = Typeface.create("variable-body-medium", Typeface.NORMAL)
+            textSize = 14f
+        }
+        (holder.findViewById(android.R.id.icon1) as? ImageView)?.apply {
+            imageTintList = null
+            setImageResource(R.drawable.ios_chevron)
+        }
     }
 }

@@ -51,9 +51,6 @@ class WifiWakeupSwitchPreference :
     PreferenceSummaryProvider,
     PreferenceLifecycleProvider {
 
-    override val icon: Int
-        get() = R.drawable.ic_auto_wifi
-
     override fun getSummary(context: Context): CharSequence? =
         when {
             context.locationManager?.isLocationEnabled == false -> getNoLocationSummary(context)
