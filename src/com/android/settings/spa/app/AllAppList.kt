@@ -39,13 +39,12 @@ import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spa.widget.ui.SpinnerOption
 import com.android.settingslib.spaprivileged.framework.compose.getPlaceholder
-import com.android.settingslib.spaprivileged.model.app.rememberAppRepository
 import com.android.settingslib.spaprivileged.model.app.AppListModel
 import com.android.settingslib.spaprivileged.model.app.AppRecord
 import com.android.settingslib.spaprivileged.model.app.installed
+import com.android.settingslib.spaprivileged.model.app.rememberAppRepository
 import com.android.settingslib.spaprivileged.template.app.AppList
 import com.android.settingslib.spaprivileged.template.app.AppListInput
-import com.android.settingslib.spaprivileged.template.app.AppListItem
 import com.android.settingslib.spaprivileged.template.app.AppListItemModel
 import com.android.settingslib.spaprivileged.template.app.AppListPage
 import com.android.settingslib.spaprivileged.template.app.getStorageSize
@@ -164,8 +163,10 @@ class AllAppListModel(
         val enabled =
             !android.multiuser.Flags.hsuAppManagement() ||
                 HsuUtils.canControlHsuApp(context, record.app)
+        val repository = rememberAppRepository()
         IosAppRow(
-            icon = rememberAppRepository().produceIcon(record.app).value,
+            icon = repository.produceIcon(record.app).value,
+            iconDescription = repository.produceIconContentDescription(record.app).value,
             label = label,
             summary = summary,
             enabled = enabled,

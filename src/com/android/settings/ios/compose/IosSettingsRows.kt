@@ -24,7 +24,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.android.settings.R
@@ -43,6 +42,7 @@ fun IosAppRow(
     label: String,
     summary: () -> CharSequence,
     enabled: Boolean = true,
+    iconDescription: String? = null,
     onClick: (() -> Unit)? = null,
 ) {
     val text = summary().toString()
@@ -58,7 +58,7 @@ fun IosAppRow(
     ) {
         Icon(
             painter = rememberDrawablePainter(icon),
-            contentDescription = null,
+            contentDescription = iconDescription,
             tint = Color.Unspecified,
             modifier = Modifier.size(40.dp),
         )
