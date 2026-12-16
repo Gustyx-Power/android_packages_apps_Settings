@@ -42,11 +42,10 @@
     <string name="ios_other_title">Other Settings</string>
     <string name="ios_reset_title">Transfer or Reset</string>
     <string name="ios_shutdown_title">Shut Down</string>
-    <string name="ios_about_description">Device information, software versions, and storage.</string>
     <string name="ios_name_title">Name</string>
     <string name="ios_model_title">Model Number</string>
     <!-- ROM name in the About header. Not translated. -->
-    <string name="ios_about_header_title" translatable="false">LOSDOLIOS - LineageOS Delightful Operating Look iOS</string>
+    <string name="ios_about_header_title" translatable="false">HenshinOS</string>
     <string name="ios_empty_value" translatable="false">-</string>
     <string name="ios_capacity">Capacity</string>
     <string name="ios_available">Available</string>
@@ -212,7 +211,7 @@
     <!-- Below the name of the team -->
     <string name="ios_team_tagline">Many hands, one flag.</string>
     <string name="ios_team_story_title">We fly the same flag</string>
-    <string name="ios_team_story">We come from different places and bring different skills. Some write the code, some keep the lights on, some find the bug before you do. What holds us together is simple: we want this phone to feel new again, and we would rather build it together than alone.</string>
+    <string name="ios_team_story">We come from different places and bring different skills. Some write the code, some keep the lights on, some try it first and report what breaks. What holds us together is simple: we want this phone to feel new again, and we would rather build it together than alone.</string>
     <!-- Group titles -->
     <string name="ios_team_group_makers">Makers</string>
     <string name="ios_team_group_sponsors">Sponsors</string>
@@ -229,4 +228,18 @@
     <string name="ios_team_role_backdrop">The library behind the liquid glass</string>
     <!-- Last line of the page -->
     <string name="ios_team_thanks">And you, who chose to install it. Thank you for flying this flag with us.</string>
+
+    <!-- Below the logo of HenshinOS on About -->
+    <string name="ios_henshin_tagline">Transform your Android experience</string>
+    <!-- Labels below the LineageOS version, the Android version and the month of the security patch -->
+    <string name="ios_henshin_version_label" translatable="false">LineageOS</string>
+    <string name="ios_henshin_android_label" translatable="false">Android</string>
+    <string name="ios_henshin_patch_label">Security patch</string>
+    <string name="ios_henshin_based_on">Based on LineageOS</string>
+    <!-- Group about how the ROM is made -->
+    <string name="ios_team_group_open">In the Open</string>
+    <string name="ios_team_name_llm" translatable="false">Assisted by LLM</string>
+    <string name="ios_team_role_llm">Code, icons and texts of this Settings app were made with the help of an AI model. The team sets the direction and makes the decisions.</string>
+    <string name="ios_team_name_unofficial">Unofficial project</string>
+    <string name="ios_team_role_unofficial">HenshinOS is a community ROM. It is not affiliated with or endorsed by LineageOS, Google or the maker of this phone.</string>
 </resources>

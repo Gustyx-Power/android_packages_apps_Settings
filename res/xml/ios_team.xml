@@ -83,6 +83,20 @@
             android:title="@string/ios_team_name_backdrop"
             android:summary="@string/ios_team_role_backdrop" />
     </PreferenceCategory>
+    <PreferenceCategory
+        android:key="ios_team_group_open"
+        android:title="@string/ios_team_group_open">
+        <com.android.settings.ios.IosTeamMemberPreference
+            android:key="ios_team_llm"
+            android:icon="@drawable/ios_glyph_sparkle"
+            android:title="@string/ios_team_name_llm"
+            android:summary="@string/ios_team_role_llm" />
+        <com.android.settings.ios.IosTeamMemberPreference
+            android:key="ios_team_unofficial"
+            android:icon="@drawable/ios_glyph_legal"
+            android:title="@string/ios_team_name_unofficial"
+            android:summary="@string/ios_team_role_unofficial" />
+    </PreferenceCategory>
     <com.android.settings.ios.IosNotePreference
         android:key="ios_team_thanks"
         android:title="@string/ios_team_thanks"

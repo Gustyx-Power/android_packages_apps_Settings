@@ -37,7 +37,6 @@
     <string name="ios_other_title">Lainnya</string>
     <string name="ios_reset_title">Transfer atau Atur Ulang</string>
     <string name="ios_shutdown_title">Matikan</string>
-    <string name="ios_about_description">Informasi perangkat, versi perangkat lunak, dan penyimpanan.</string>
     <string name="ios_name_title">Nama</string>
     <string name="ios_model_title">Nomor Model</string>
     <string name="ios_capacity">Kapasitas</string>
@@ -139,7 +138,7 @@
     <string name="ios_team_title">Team</string>
     <string name="ios_team_tagline">Banyak tangan, satu bendera.</string>
     <string name="ios_team_story_title">Kami berkibar di bawah bendera yang sama</string>
-    <string name="ios_team_story">Kami datang dari tempat yang berbeda dengan keahlian yang berbeda. Ada yang menulis kode, ada yang menjaga semuanya tetap berjalan, ada yang menemukan masalah sebelum Anda mengalaminya. Yang menyatukan kami sederhana: kami ingin ponsel ini terasa baru lagi, dan kami memilih membangunnya bersama daripada sendiri.</string>
+    <string name="ios_team_story">Kami datang dari tempat yang berbeda dengan keahlian yang berbeda. Ada yang menulis kode, ada yang menjaga semuanya tetap berjalan, ada yang mencoba lebih dulu dan melaporkan masalahnya. Yang menyatukan kami sederhana: kami ingin ponsel ini terasa baru lagi, dan kami memilih membangunnya bersama daripada sendiri.</string>
     <string name="ios_team_group_makers">Pembuat</string>
     <string name="ios_team_group_sponsors">Sponsor</string>
     <string name="ios_team_group_testers">Pendukung &amp; Penguji</string>
@@ -152,4 +151,12 @@
     <string name="ios_team_role_aosp">Kode terbuka tempat semuanya bermula</string>
     <string name="ios_team_role_backdrop">Pustaka di balik efek Liquid Glass</string>
     <string name="ios_team_thanks">Dan Anda, yang memilih memasangnya. Terima kasih sudah mengibarkan bendera ini bersama kami.</string>
+
+    <string name="ios_henshin_tagline">Ubah pengalaman Android Anda</string>
+    <string name="ios_henshin_patch_label">Patch keamanan</string>
+    <string name="ios_henshin_based_on">Berbasis LineageOS</string>
+    <string name="ios_team_group_open">Keterbukaan</string>
+    <string name="ios_team_role_llm">Kode, ikon, dan teks di aplikasi Setelan ini dibuat dengan bantuan model AI. Arah dan keputusannya tetap dari tim.</string>
+    <string name="ios_team_name_unofficial">Proyek tidak resmi</string>
+    <string name="ios_team_role_unofficial">HenshinOS adalah ROM komunitas. Proyek ini tidak berafiliasi dengan atau didukung oleh LineageOS, Google, maupun pembuat ponsel ini.</string>
 </resources>
