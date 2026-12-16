@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Texts of the band labels, which also tint their background. Readable on a card. -->
+    <color name="ios_wifi_band_2">#FF9A4B00</color>
+    <color name="ios_wifi_band_5">#FF0059C1</color>
+    <color name="ios_wifi_band_6">#FF7B2FB5</color>
+    <color name="ios_wifi_nearest">#FF1B7F37</color>
+    <!-- List of choices over a card. -->
+    <color name="ios_wifi_menu">#FFFFFFFF</color>
+</resources>

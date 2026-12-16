@@ -87,6 +87,11 @@ import com.android.settings.core.SubSettingLauncher;
 import com.android.settings.dashboard.RestrictedDashboardFragment;
 import com.android.settings.datausage.DataUsagePreference;
 import com.android.settings.datausage.DataUsageUtils;
+import com.android.settings.ios.IosConnectedWifiEntryPreference;
+import com.android.settings.ios.IosPages;
+import com.android.settings.ios.IosWifiEntryPreference;
+import com.android.settings.ios.IosWifiInfo;
+import com.android.settings.ios.IosWifiScanner;
 import com.android.settings.location.WifiScanningFragment;
 import com.android.settings.network.ethernet.EthernetInterface;
 import com.android.settings.network.ethernet.EthernetInterfaceDetailsFragment;
@@ -138,6 +143,7 @@ import com.google.android.setupcompat.util.WizardManagerHelper;
 import com.google.android.setupdesign.GlifPreferenceLayout;
 import com.google.android.setupdesign.template.IconMixin;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
@@ -426,6 +432,8 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
     private boolean mClickedConnect;
 
     private Boolean mIosWifiOnly;
+    /** iOS style: set when the rows show the bands and the nearest network. */
+    @Nullable private IosWifiScanner mIosWifiScanner;
 
     public NetworkProviderSettings() {
         super(DISALLOW_CONFIG_WIFI);
@@ -651,6 +659,12 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
         // Hide mAddWifiNetworkPreference by default. updateWifiEntryPreferences() will add it back
         // later when appropriate.
         mWifiEntryPreferenceCategory.removePreference(mAddWifiNetworkPreference);
+        if (IosPages.isEnabled(requireActivity())) {
+            mAddWifiNetworkPreference.setLayoutResource(R.layout.ios_wifi_add_row);
+            mIosWifiScanner = new IosWifiScanner(requireContext(), () ->
+                    Arrays.asList(mWifiCategory.getPreferenceCategory(),
+                            mWifiEntryPreferenceCategory));
+        }
         if (!isCatalystEnabled()) {
             mDataUsagePreference = findPreference(PREF_KEY_DATA_USAGE);
             mDataUsagePreference.setVisible(DataUsageUtils.hasWifiRadio(getContext()));
@@ -1410,6 +1424,9 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
         mAddWifiNetworkPreference.setOrder(index++);
         mWifiEntryPreferenceCategory.addPreference(mAddWifiNetworkPreference);
         setAdditionalSettingsSummaries();
+        if (mIosWifiScanner != null) {
+            mIosWifiScanner.refresh();
+        }
     }
 
     @SuppressWarnings("NullAway")
@@ -1445,6 +1462,9 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
 
     @VisibleForTesting
     ConnectedWifiEntryPreference createConnectedWifiEntryPreference(WifiEntry wifiEntry) {
+        if (mIosWifiScanner != null) {
+            return new IosConnectedWifiEntryPreference(getPrefContext(), wifiEntry, this);
+        }
         if (mInternetUpdater.getInternetType() == InternetUpdater.INTERNET_WIFI) {
             return new ConnectedWifiEntryPreference(getPrefContext(), wifiEntry, this);
         }
@@ -1487,6 +1507,19 @@ public class NetworkProviderSettings extends RestrictedDashboardFragment
 
     @VisibleForTesting
     LongPressWifiEntryPreference createLongPressWifiEntryPreference(WifiEntry wifiEntry) {
+        if (mIosWifiScanner != null) {
+            final IosWifiEntryPreference pref =
+                    new IosWifiEntryPreference(getPrefContext(), wifiEntry, this);
+            pref.setOnInfoClick(() -> {
+                // The page of details only knows networks that are saved.
+                if (wifiEntry.isSaved()) {
+                    launchNetworkDetailsFragment(pref);
+                } else {
+                    IosWifiInfo.show(requireActivity(), pref);
+                }
+            });
+            return pref;
+        }
         return new LongPressWifiEntryPreference(getPrefContext(), wifiEntry, this);
     }
 

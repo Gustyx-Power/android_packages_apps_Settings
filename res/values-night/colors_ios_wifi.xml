@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <color name="ios_wifi_band_2">#FFFFB454</color>
+    <color name="ios_wifi_band_5">#FF6CB2FF</color>
+    <color name="ios_wifi_band_6">#FFD3A1F7</color>
+    <color name="ios_wifi_nearest">#FF62DB82</color>
+    <color name="ios_wifi_menu">#FF2C2C2E</color>
+</resources>

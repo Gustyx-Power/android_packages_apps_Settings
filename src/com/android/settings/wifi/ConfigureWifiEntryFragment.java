@@ -41,6 +41,8 @@ import androidx.fragment.app.FragmentActivity;
 
 import com.android.settings.R;
 import com.android.settings.core.InstrumentedFragment;
+import com.android.settings.ios.IosPages;
+import com.android.settings.ios.IosWifiJoin;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.wifi.details.WifiNetworkDetailsFragment;
 import com.android.wifitrackerlib.NetworkDetailsTracker;
@@ -113,7 +115,9 @@ public class ConfigureWifiEntryFragment extends InstrumentedFragment implements 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
             Bundle savedInstanceState) {
-        final View rootView = inflater.inflate(R.layout.wifi_add_network_view,
+        final View rootView = inflater.inflate(
+                IosPages.select(getActivity(), R.layout.ios_wifi_add_network_view,
+                        R.layout.wifi_add_network_view),
                 container, false /* attachToRoot */);
 
         final Button neutral = rootView.findViewById(android.R.id.button3);
@@ -127,6 +131,7 @@ public class ConfigureWifiEntryFragment extends InstrumentedFragment implements 
         mCancelBtn.setOnClickListener(view -> handleCancelAction());
 
         mUiController = new WifiConfigController2(this, rootView, mWifiEntry, getMode());
+        IosWifiJoin.show(getActivity(), rootView, mWifiEntry);
 
         /**
          * For this add WifiEntry UI, need to remove the Home button, so set related feature as

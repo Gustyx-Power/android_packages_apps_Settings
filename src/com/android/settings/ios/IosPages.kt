@@ -7,6 +7,7 @@ package com.android.settings.ios
 
 import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import com.android.settings.utils.DesktopSettingsUtils
 import com.android.settingslib.widget.SettingsThemeHelper
 import com.google.android.setupcompat.util.WizardManagerHelper
@@ -19,7 +20,13 @@ object IosPages {
     fun isEnabled(context: Context): Boolean =
         SettingsThemeHelper.isExpressiveTheme(context) &&
             !DesktopSettingsUtils.shouldShowTopLevelDeviceCategory(context) &&
-            !WizardManagerHelper.isAnySetupWizard((context as? Activity)?.intent)
+            !WizardManagerHelper.isAnySetupWizard(context.findActivity()?.intent)
+
+    /** Dialogs and views with a theme of their own wrap the activity. */
+    private fun Context.findActivity(): Activity? =
+        generateSequence(this) { (it as? ContextWrapper)?.baseContext }
+            .filterIsInstance<Activity>()
+            .firstOrNull()
 
     /** [ios] where these pages are enabled, otherwise [android]. */
     @JvmStatic

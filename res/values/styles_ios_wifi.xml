@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- A small label with a background in the color of its text, see IosWifiTags. -->
+    <style name="Ios.WifiTag" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/ios_wifi_tag</item>
+        <item name="android:drawablePadding">3dp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingHorizontal">6dp</item>
+        <item name="android:paddingVertical">1dp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <!-- Form of a Wi-Fi network: rows on cards, with the label at the start. -->
+    <style name="Theme.Network.Ios">
+        <item name="colorPrimary">@color/ios_accent</item>
+        <item name="colorAccent">@color/ios_accent</item>
+        <item name="android:colorAccent">@color/ios_accent</item>
+        <item name="colorControlActivated">@color/ios_accent</item>
+        <item name="android:colorControlActivated">@color/ios_accent</item>
+        <item name="colorOnSurface">@color/ios_label</item>
+        <item name="colorOnSurfaceVariant">@color/ios_detail</item>
+        <item name="colorError">@color/ios_red</item>
+        <item name="android:textColorPrimary">@color/ios_label</item>
+        <item name="android:textColorSecondary">@color/ios_detail</item>
+        <item name="android:textColorHint">@color/ios_label_secondary</item>
+    </style>
+
+    <style name="Ios.WifiCard" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/ios_card</item>
+        <item name="android:clipToOutline">true</item>
+        <item name="android:divider">@drawable/ios_row_divider</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+
+    <!-- Rows inside a card that appear and go together. -->
+    <style name="Ios.WifiSection" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:divider">@drawable/ios_row_divider</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+
+    <style name="Ios.WifiRow" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:baselineAligned">false</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+
+    <style name="Ios.WifiLabel" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">2</item>
+        <item name="android:layout_marginEnd">12dp</item>
+        <item name="android:paddingVertical">8dp</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textColor">@color/ios_label</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <style name="Ios.WifiNote" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingHorizontal">16dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textColor">@color/ios_detail</item>
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="Ios.WifiSpinner" parent="@style/Dialog.Spinner">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">3</item>
+        <item name="android:background">@drawable/ios_wifi_choice</item>
+        <item name="android:gravity">end|center_vertical</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:popupBackground">@drawable/ios_wifi_menu</item>
+        <item name="android:textAlignment">viewEnd</item>
+    </style>
+
+    <style name="Ios.WifiField" parent="">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">3</item>
+        <item name="android:background">@null</item>
+        <item name="android:maxLength">500</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingHorizontal">0dp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textAlignment">viewStart</item>
+        <item name="android:textColor">@color/ios_label</item>
+        <item name="android:textColorHint">@color/ios_label_secondary</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+
+    <!-- TextInputLayout without a box: it only adds the button at the end and the error. -->
+    <style name="Ios.WifiInput" parent="Widget.Design.TextInputLayout">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">3</item>
+        <item name="boxBackgroundMode">none</item>
+        <item name="endIconTint">@color/ios_detail</item>
+        <item name="errorIconDrawable">@null</item>
+        <item name="errorTextAppearance">@style/Ios.WifiInput.Message</item>
+        <item name="errorTextColor">@color/ios_red</item>
+        <item name="helperTextTextAppearance">@style/Ios.WifiInput.Message</item>
+        <item name="helperTextTextColor">@color/ios_detail</item>
+        <item name="hintEnabled">false</item>
+    </style>
+
+    <style name="Ios.WifiInput.Message" parent="">
+        <item name="android:textSize">13sp</item>
+    </style>
+
+    <style name="Ios.WifiInput.Text" parent="Ios.WifiField">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_weight">0</item>
+        <item name="android:minHeight">52dp</item>
+    </style>
+</resources>

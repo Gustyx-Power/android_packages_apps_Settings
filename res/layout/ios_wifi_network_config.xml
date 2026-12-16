@@ -1,0 +1,615 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- iOS style: the form of a Wi-Fi network on cards. The ids are those of wifi_network_config.xml,
+     because WifiConfigController2 and WifiConfigController fill, check and read both. The tag tells
+     WifiConfigAdvancedLayout which one it has. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/l_wifidialog"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:tag="ios">
+
+    <LinearLayout
+        android:id="@+id/wep_warning_layout"
+        style="@style/Ios.WifiSection"
+        android:visibility="gone">
+        <TextView
+            style="@style/Ios.WifiNote"
+            android:text="@string/wifi_settings_warning_wep_network" />
+    </LinearLayout>
+
+    <!-- Facts about a network that is only shown. -->
+    <LinearLayout
+        android:id="@+id/info"
+        style="@style/Ios.WifiSection"
+        android:showDividers="none" />
+
+    <LinearLayout
+        style="@style/Ios.WifiCard">
+
+        <LinearLayout
+            android:id="@+id/type"
+            style="@style/Ios.WifiSection"
+            android:visibility="gone">
+
+            <LinearLayout
+                style="@style/Ios.WifiSection"
+                android:showDividers="none">
+                <LinearLayout
+                    style="@style/Ios.WifiRow"
+                    android:paddingEnd="4dp">
+                    <TextView
+                        style="@style/Ios.WifiLabel"
+                        android:text="@string/ios_wifi_name"
+                        android:labelFor="@id/ssid" />
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/ssid_layout"
+                        style="@style/Ios.WifiInput"
+                        app:endIconMode="clear_text">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/ssid"
+                            style="@style/Ios.WifiInput.Text"
+                            android:hint="@string/ios_wifi_required"
+                            android:inputType="textNoSuggestions" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <ImageButton
+                        android:id="@+id/ssid_scanner_button"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="?android:attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="@string/wifi_dpp_scan_qr_code"
+                        android:scaleType="center"
+                        android:src="@drawable/ic_scan_24dp"
+                        android:tint="@color/ios_accent" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/ssid_too_long_warning"
+                    style="@style/Ios.WifiSection"
+                    android:visibility="gone">
+                    <TextView
+                        style="@style/Ios.WifiNote"
+                        android:text="@string/wifi_ssid_too_long"
+                        android:textColor="@color/ios_red" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Ios.WifiRow">
+                <TextView
+                    style="@style/Ios.WifiLabel"
+                    android:text="@string/wifi_security" />
+                <com.android.settings.ios.IosValueSpinner
+                    android:id="@+id/security"
+                    style="@style/Ios.WifiSpinner"
+                    android:prompt="@string/wifi_security" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/security_fields"
+            style="@style/Ios.WifiSection"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/eap"
+                style="@style/Ios.WifiSection"
+                android:visibility="gone">
+                <LinearLayout
+                    android:id="@+id/l_method"
+                    style="@style/Ios.WifiRow"
+                    android:visibility="gone">
+                    <TextView
+                        style="@style/Ios.WifiLabel"
+                        android:text="@string/wifi_eap_method" />
+                    <com.android.settings.ios.IosValueSpinner
+                        android:id="@+id/method"
+                        style="@style/Ios.WifiSpinner"
+                        android:prompt="@string/wifi_eap_method" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/l_sim"
+                    style="@style/Ios.WifiRow"
+                    android:visibility="gone">
+                    <TextView
+                        style="@style/Ios.WifiLabel"
+                        android:text="@string/sim_card" />
+                    <com.android.settings.ios.IosValueSpinner
+                        android:id="@+id/sim"
+                        style="@style/Ios.WifiSpinner"
+                        android:prompt="@string/sim_card" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/l_phase2"
+                    style="@style/Ios.WifiRow"
+                    android:visibility="gone">
+                    <TextView
+                        style="@style/Ios.WifiLabel"
+                        android:text="@string/please_select_phase2" />
+                    <com.android.settings.ios.IosValueSpinner
+                        android:id="@+id/phase2"
+                        style="@style/Ios.WifiSpinner"
+                        android:prompt="@string/please_select_phase2" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/l_ca_cert"
+                    style="@style/Ios.WifiRow"
+                    android:visibility="gone">
+                    <TextView
+                        style="@style/Ios.WifiLabel"
+                        android:text="@string/wifi_eap_ca_cert" />
+                    <com.android.settings.ios.IosValueSpinner
+                        android:id="@+id/ca_cert"
+                        style="@style/Ios.WifiSpinner"
+                        android:prompt="@string/wifi_eap_ca_cert" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/l_min_tls_ver"
+                    style="@style/Ios.WifiRow"
+                    android:visibility="gone">
+                    <TextView
+                        style="@style/Ios.WifiLabel"
+                        android:text="@string/wifi_eap_min_tls_ver" />
+                    <com.android.settings.ios.IosValueSpinner
+                        android:id="@+id/min_tls_ver"
+                        style="@style/Ios.WifiSpinner"
+                        android:prompt="@string/wifi_eap_min_tls_ver" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/l_ocsp"
+                    style="@style/Ios.WifiRow"
+                    android:visibility="gone">
+                    <TextView
+                        style="@style/Ios.WifiLabel"
+                        android:text="@string/wifi_eap_ocsp" />
+                    <com.android.settings.ios.IosValueSpinner
+                        android:id="@+id/ocsp"
+                        style="@style/Ios.WifiSpinner"
+                        android:prompt="@string/wifi_eap_ocsp" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/l_domain"
+                    style="@style/Ios.WifiRow">
+                    <TextView
+                        style="@style/Ios.WifiLabel"
+                        android:text="@string/wifi_eap_domain"
+                        android:labelFor="@id/domain" />
+                    <EditText
+                        android:id="@+id/domain"
+                        style="@style/Ios.WifiField"
+                        android:inputType="textNoSuggestions" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/no_domain_warning"
+                    style="@style/Ios.WifiSection"
+                    android:visibility="gone">
+                    <TextView
+                        style="@style/Ios.WifiNote"
+                        android:text="@string/wifi_no_domain_warning"
+                        android:textColor="@color/ios_red" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/l_user_cert"
+                    style="@style/Ios.WifiRow"
+                    android:visibility="gone">
+                    <TextView
+                        style="@style/Ios.WifiLabel"
+                        android:text="@string/wifi_eap_user_cert" />
+                    <com.android.settings.ios.IosValueSpinner
+                        android:id="@+id/user_cert"
+                        style="@style/Ios.WifiSpinner"
+                        android:prompt="@string/wifi_eap_user_cert" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/no_user_cert_warning"
+                    style="@style/Ios.WifiSection"
+                    android:visibility="gone">
+                    <TextView
+                        style="@style/Ios.WifiNote"
+                        android:text="@string/wifi_no_user_cert_warning"
+                        android:textColor="@color/ios_red" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/l_identity"
+                    style="@style/Ios.WifiRow"
+                    android:visibility="gone">
+                    <TextView
+                        style="@style/Ios.WifiLabel"
+                        android:text="@string/wifi_eap_identity"
+                        android:labelFor="@id/identity" />
+                    <EditText
+                        android:id="@+id/identity"
+                        style="@style/Ios.WifiField"
+                        android:inputType="textNoSuggestions" />
+                </LinearLayout>
+                <LinearLayout
+                    android:id="@+id/l_anonymous"
+                    style="@style/Ios.WifiRow"
+                    android:visibility="gone">
+                    <TextView
+                        style="@style/Ios.WifiLabel"
+                        android:text="@string/wifi_eap_anonymous"
+                        android:labelFor="@id/anonymous" />
+                    <EditText
+                        android:id="@+id/anonymous"
+                        style="@style/Ios.WifiField"
+                        android:inputType="textNoSuggestions" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/password_layout"
+                style="@style/Ios.WifiSection"
+                android:showDividers="none">
+                <LinearLayout
+                    style="@style/Ios.WifiRow"
+                    android:paddingEnd="4dp">
+                    <TextView
+                        style="@style/Ios.WifiLabel"
+                        android:text="@string/ios_wifi_password"
+                        android:labelFor="@id/password" />
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/password_input_layout"
+                        style="@style/Ios.WifiInput"
+                        app:endIconMode="password_toggle">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/password"
+                            style="@style/Ios.WifiInput.Text"
+                            android:inputType="textPassword" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <!-- Replaced by the button in the field, but the controller still asks for it. -->
+                <LinearLayout
+                    android:id="@+id/show_password_layout"
+                    style="@style/Ios.WifiSection">
+                    <CheckBox
+                        android:id="@+id/show_password"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/wifi_show_password"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/advanced_options_layout"
+        style="@style/Ios.WifiRow"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/ios_card"
+        android:clickable="true"
+        android:contentDescription="@string/wifi_advanced_toggle_description"
+        android:focusable="true"
+        android:foreground="?android:attr/selectableItemBackground">
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/wifi_show_advanced"
+            android:textColor="@color/ios_label"
+            android:textSize="17sp" />
+        <ImageView
+            android:id="@+id/advanced_options_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:rotation="90"
+            android:src="@drawable/ios_chevron" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/wifi_advanced_fields"
+        style="@style/Ios.WifiCard"
+        android:layout_marginTop="8dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/sharing_toggle_fields"
+            style="@style/Ios.WifiRow"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone">
+            <LinearLayout
+                style="@style/Ios.WifiSection"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingVertical="10dp"
+                android:showDividers="none">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/wifi_share_preference_title"
+                    android:textColor="@color/ios_label"
+                    android:textSize="17sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/wifi_share_preference_summary"
+                    android:textColor="@color/ios_detail"
+                    android:textSize="14sp" />
+            </LinearLayout>
+            <com.android.settings.ios.IosLiquidSwitch
+                android:id="@+id/share_wifi_network"
+                style="@style/SettingslibSwitchStyle.Expressive"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:clickable="false"
+                android:focusable="false"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/edit_wifi_network_configuration_fields"
+            style="@style/Ios.WifiRow"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone">
+            <LinearLayout
+                style="@style/Ios.WifiSection"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:paddingVertical="10dp"
+                android:showDividers="none">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/wifi_allow_edit_configuration_title"
+                    android:textColor="@color/ios_label"
+                    android:textSize="17sp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/wifi_allow_edit_configuration_summary"
+                    android:textColor="@color/ios_detail"
+                    android:textSize="14sp" />
+            </LinearLayout>
+            <com.android.settings.ios.IosLiquidSwitch
+                android:id="@+id/edit_wifi_network_configuration"
+                style="@style/SettingslibSwitchStyle.Expressive"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:clickable="false"
+                android:focusable="false"
+                android:importantForAccessibility="no" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/hidden_settings_field"
+            style="@style/Ios.WifiSection"
+            android:showDividers="none"
+            android:visibility="gone">
+            <LinearLayout
+                style="@style/Ios.WifiRow">
+                <TextView
+                    android:id="@+id/hidden_settings_title"
+                    style="@style/Ios.WifiLabel"
+                    android:text="@string/wifi_hidden_network" />
+                <com.android.settings.ios.IosValueSpinner
+                    android:id="@+id/hidden_settings"
+                    style="@style/Ios.WifiSpinner"
+                    android:prompt="@string/wifi_hidden_network" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/hidden_settings_warning"
+                style="@style/Ios.WifiNote"
+                android:paddingTop="0dp"
+                android:text="@string/wifi_hidden_network_warning"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/metered_settings_fields"
+            style="@style/Ios.WifiRow"
+            android:visibility="gone">
+            <TextView
+                android:id="@+id/metered_settings_title"
+                style="@style/Ios.WifiLabel"
+                android:text="@string/data_usage_metered_yes" />
+            <com.android.settings.ios.IosValueSpinner
+                android:id="@+id/metered_settings"
+                style="@style/Ios.WifiSpinner"
+                android:prompt="@string/data_usage_metered_yes" />
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/proxy_settings_fields"
+            style="@style/Ios.WifiRow"
+            android:visibility="gone">
+            <TextView
+                android:id="@+id/proxy_settings_title"
+                style="@style/Ios.WifiLabel"
+                android:text="@string/proxy_settings_title" />
+            <com.android.settings.ios.IosValueSpinner
+                android:id="@+id/proxy_settings"
+                style="@style/Ios.WifiSpinner"
+                android:prompt="@string/proxy_settings_title" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/proxy_warning_limited_support"
+            style="@style/Ios.WifiSection"
+            android:visibility="gone">
+            <TextView
+                style="@style/Ios.WifiNote"
+                android:text="@string/proxy_warning_limited_support" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/proxy_pac_field"
+            style="@style/Ios.WifiSection"
+            android:visibility="gone">
+            <LinearLayout
+                style="@style/Ios.WifiRow">
+                <TextView
+                    style="@style/Ios.WifiLabel"
+                    android:text="@string/proxy_url_title"
+                    android:labelFor="@id/proxy_pac" />
+                <EditText
+                    android:id="@+id/proxy_pac"
+                    style="@style/Ios.WifiField"
+                    android:hint="@string/proxy_url_hint"
+                    android:inputType="textNoSuggestions" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/proxy_fields"
+            style="@style/Ios.WifiSection"
+            android:visibility="gone">
+            <LinearLayout
+                style="@style/Ios.WifiRow">
+                <TextView
+                    style="@style/Ios.WifiLabel"
+                    android:text="@string/proxy_hostname_label"
+                    android:labelFor="@id/proxy_hostname" />
+                <EditText
+                    android:id="@+id/proxy_hostname"
+                    style="@style/Ios.WifiField"
+                    android:hint="@string/proxy_hostname_hint"
+                    android:inputType="textNoSuggestions" />
+            </LinearLayout>
+            <LinearLayout
+                style="@style/Ios.WifiRow">
+                <TextView
+                    style="@style/Ios.WifiLabel"
+                    android:text="@string/proxy_port_label"
+                    android:labelFor="@id/proxy_port" />
+                <EditText
+                    android:id="@+id/proxy_port"
+                    style="@style/Ios.WifiField"
+                    android:hint="@string/proxy_port_hint"
+                    android:inputType="number" />
+            </LinearLayout>
+            <LinearLayout
+                style="@style/Ios.WifiRow">
+                <TextView
+                    style="@style/Ios.WifiLabel"
+                    android:text="@string/proxy_exclusionlist_label"
+                    android:labelFor="@id/proxy_exclusionlist" />
+                <EditText
+                    android:id="@+id/proxy_exclusionlist"
+                    style="@style/Ios.WifiField"
+                    android:hint="@string/proxy_exclusionlist_hint"
+                    android:inputType="textNoSuggestions" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ip_fields"
+            style="@style/Ios.WifiRow"
+            android:visibility="gone">
+            <TextView
+                style="@style/Ios.WifiLabel"
+                android:text="@string/wifi_ip_settings" />
+            <com.android.settings.ios.IosValueSpinner
+                android:id="@+id/ip_settings"
+                style="@style/Ios.WifiSpinner"
+                android:prompt="@string/wifi_ip_settings" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/staticip"
+            style="@style/Ios.WifiSection"
+            android:visibility="gone">
+            <LinearLayout
+                style="@style/Ios.WifiRow">
+                <TextView
+                    style="@style/Ios.WifiLabel"
+                    android:text="@string/wifi_ip_address"
+                    android:labelFor="@id/ipaddress" />
+                <EditText
+                    android:id="@+id/ipaddress"
+                    style="@style/Ios.WifiField"
+                    android:hint="@string/wifi_ip_address_hint"
+                    android:inputType="textNoSuggestions" />
+            </LinearLayout>
+            <LinearLayout
+                style="@style/Ios.WifiRow">
+                <TextView
+                    style="@style/Ios.WifiLabel"
+                    android:text="@string/wifi_gateway"
+                    android:labelFor="@id/gateway" />
+                <EditText
+                    android:id="@+id/gateway"
+                    style="@style/Ios.WifiField"
+                    android:hint="@string/wifi_gateway_hint"
+                    android:inputType="textNoSuggestions" />
+            </LinearLayout>
+            <LinearLayout
+                style="@style/Ios.WifiRow">
+                <TextView
+                    style="@style/Ios.WifiLabel"
+                    android:text="@string/wifi_network_prefix_length"
+                    android:labelFor="@id/network_prefix_length" />
+                <EditText
+                    android:id="@+id/network_prefix_length"
+                    style="@style/Ios.WifiField"
+                    android:hint="@string/wifi_network_prefix_length_hint"
+                    android:inputType="number" />
+            </LinearLayout>
+            <LinearLayout
+                style="@style/Ios.WifiRow">
+                <TextView
+                    style="@style/Ios.WifiLabel"
+                    android:text="@string/wifi_dns1"
+                    android:labelFor="@id/dns1" />
+                <EditText
+                    android:id="@+id/dns1"
+                    style="@style/Ios.WifiField"
+                    android:hint="@string/wifi_dns1_hint"
+                    android:inputType="textNoSuggestions" />
+            </LinearLayout>
+            <LinearLayout
+                style="@style/Ios.WifiRow">
+                <TextView
+                    style="@style/Ios.WifiLabel"
+                    android:text="@string/wifi_dns2"
+                    android:labelFor="@id/dns2" />
+                <EditText
+                    android:id="@+id/dns2"
+                    style="@style/Ios.WifiField"
+                    android:hint="@string/wifi_dns2_hint"
+                    android:inputType="textNoSuggestions" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/privacy_settings_fields"
+            style="@style/Ios.WifiSection"
+            android:visibility="gone">
+            <LinearLayout
+                style="@style/Ios.WifiRow">
+                <TextView
+                    android:id="@+id/privacy_settings_title"
+                    style="@style/Ios.WifiLabel"
+                    android:text="@string/wifi_privacy_settings" />
+                <com.android.settings.ios.IosValueSpinner
+                    android:id="@+id/privacy_settings"
+                    style="@style/Ios.WifiSpinner"
+                    android:entries="@array/wifi_privacy_entries"
+                    android:prompt="@string/wifi_privacy_settings" />
+            </LinearLayout>
+            <LinearLayout
+                style="@style/Ios.WifiRow">
+                <TextView
+                    style="@style/Ios.WifiLabel"
+                    android:text="@string/wifi_privacy_device_name_settings" />
+                <com.android.settings.ios.IosValueSpinner
+                    android:id="@+id/dhcp_settings"
+                    style="@style/Ios.WifiSpinner"
+                    android:prompt="@string/wifi_privacy_device_name_settings" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

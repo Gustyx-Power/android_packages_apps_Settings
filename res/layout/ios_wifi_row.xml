@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- iOS style: a check, the name with its bands, lock, signal and "i". The ids of SettingsLib's
+     preference_access_point_expressive.xml are kept for WifiEntryPreference. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?android:attr/selectableItemBackground"
+    android:baselineAligned="false"
+    android:gravity="center_vertical"
+    android:minHeight="60dp"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingEnd="2dp">
+
+    <!-- Takes no room on the other rows, so that their names start at the edge of the card. -->
+    <FrameLayout
+        android:id="@+id/ios_wifi_state"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginEnd="10dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/ios_wifi_check"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="center"
+            android:src="@drawable/ios_check"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/ios_wifi_connecting"
+            style="@style/Ios.ProgressBar.Small"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingVertical="10dp">
+
+        <TextView
+            android:id="@android:id/title"
+            style="?expressivePreferenceTextFrameTitleStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@android:id/summary"
+            style="?expressivePreferenceTextFrameSummaryStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <include layout="@layout/ios_wifi_tags" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/wifi_end_icons"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal" />
+
+    <com.android.settings.ios.IosWifiSignalView
+        android:id="@+id/ios_wifi_signal"
+        android:layout_width="22dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="8dp"
+        android:importantForAccessibility="no" />
+
+    <!-- The kind of device that shares its connection. -->
+    <ImageView
+        android:id="@+id/ios_wifi_device"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="8dp"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+
+    <View
+        android:id="@+id/two_target_divider"
+        android:layout_width="0dp"
+        android:layout_height="0dp" />
+
+    <ImageButton
+        android:id="@+id/icon_button"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:visibility="gone" />
+
+    <ImageButton
+        android:id="@+id/settings_button"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:scaleType="center"
+        android:src="@drawable/ios_wifi_info" />
+</LinearLayout>

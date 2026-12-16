@@ -40,6 +40,9 @@ constructor(val view: View, private val showFocusRingIndicator: Boolean = false)
     private val collapsedBackground =
         ContextCompat.getDrawable(view.context, R.drawable.advanced_options_collapsed_background)
 
+    /** The iOS form has its fields on a card of their own below this one. */
+    private val isIos = view.findViewById<View>(R.id.l_wifidialog)?.tag == "ios"
+
     private var isExpanded = false
 
     private val accessibilityDelegate =
@@ -91,6 +94,12 @@ constructor(val view: View, private val showFocusRingIndicator: Boolean = false)
         set(value) {
             if (value == isExpanded) return
             isExpanded = value
+            if (isIos) {
+                icon.animate().rotation(if (value) -90f else 90f).setDuration(200).start()
+                fields.visibility = if (value) View.VISIBLE else View.GONE
+                if (value) hideSoftKeyboard()
+                return
+            }
             if (value) {
                 layout.background = expandedBackground
                 icon.setImageResource(R.drawable.keyboard_arrow_up_24px)

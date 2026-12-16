@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<com.android.settings.ios.IosWifiTags
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ios_wifi_tags"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="4dp">
+
+    <TextView
+        android:id="@+id/ios_wifi_tag_nearest"
+        style="@style/Ios.WifiTag"
+        android:drawableStart="@drawable/ios_wifi_nearest"
+        android:text="@string/ios_wifi_nearest"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/ios_wifi_tag_2"
+        style="@style/Ios.WifiTag"
+        android:text="@string/wifi_band_24ghz"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/ios_wifi_tag_5"
+        style="@style/Ios.WifiTag"
+        android:text="@string/wifi_band_5ghz"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/ios_wifi_tag_6"
+        style="@style/Ios.WifiTag"
+        android:text="@string/wifi_band_6ghz"
+        android:visibility="gone" />
+</com.android.settings.ios.IosWifiTags>

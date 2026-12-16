@@ -196,4 +196,13 @@
     <string name="ios_face_education_message">Pegang ponsel tegak di depan wajah. Ikuti petunjuk sampai lingkaran penuh.</string>
     <string name="ios_face_education_message_accessibility">Pegang ponsel tegak dan lihat lurus ke arahnya sampai lingkaran penuh.</string>
     <string name="ios_face_accessibility_detail">Kepala tidak perlu digerakkan</string>
+
+    <string name="ios_wifi_nearest">Terdekat</string>
+    <string name="ios_wifi_info_of">Selengkapnya tentang %1$s</string>
+    <string name="ios_wifi_strength">%1$s (%2$d\u00A0dBm)</string>
+    <string name="ios_wifi_name">Nama</string>
+    <string name="ios_wifi_password">Sandi</string>
+    <string name="ios_wifi_required">Wajib diisi</string>
+    <string name="ios_wifi_enter_password">Masukkan sandi untuk “%1$s”</string>
+    <string name="ios_wifi_join">Hubungkan ke “%1$s”</string>
 </resources>

@@ -286,4 +286,17 @@
     <string name="ios_face_education_message">Hold the phone upright in front of your face. Follow the instructions until the circle is complete.</string>
     <string name="ios_face_education_message_accessibility">Hold the phone upright and look straight at it until the circle is complete.</string>
     <string name="ios_face_accessibility_detail">You don\u2019t have to turn your head</string>
+
+    <!-- Wi-Fi list: label of the network with the strongest signal [CHAR LIMIT=12] -->
+    <string name="ios_wifi_nearest">Nearest</string>
+    <!-- The "i" of a network, for screen readers -->
+    <string name="ios_wifi_info_of">More about %1$s</string>
+    <!-- Signal of a network, for example "Good (−52 dBm)" -->
+    <string name="ios_wifi_strength">%1$s (%2$d\u00A0dBm)</string>
+    <!-- Wi-Fi form -->
+    <string name="ios_wifi_name">Name</string>
+    <string name="ios_wifi_password">Password</string>
+    <string name="ios_wifi_required">Required</string>
+    <string name="ios_wifi_enter_password">Enter the password for “%1$s”</string>
+    <string name="ios_wifi_join">Connect to “%1$s”</string>
 </resources>

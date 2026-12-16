@@ -28,6 +28,7 @@ import android.widget.TextView
 import androidx.annotation.OpenForTesting
 import androidx.appcompat.app.AlertDialog
 import com.android.settings.R
+import com.android.settings.ios.IosPages
 import com.android.settings.widget.FocusIndicatorDrawable
 import com.android.settings.wifi.utils.WifiDialogHelper
 import com.android.settingslib.RestrictedLockUtils
@@ -71,7 +72,11 @@ constructor(
         if (isSysUiCaller) {
             setWindowsOverlay()
         }
-        view = layoutInflater.inflate(R.layout.wifi_dialog, null)
+        view =
+            layoutInflater.inflate(
+                IosPages.select(context, R.layout.ios_wifi_dialog, R.layout.wifi_dialog),
+                null,
+            )
         setView(view)
         controller =
             WifiConfigController2(
