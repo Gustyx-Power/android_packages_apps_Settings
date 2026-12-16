@@ -45,8 +45,6 @@
     <string name="ios_about_description">Device information, software versions, and storage.</string>
     <string name="ios_name_title">Name</string>
     <string name="ios_model_title">Model Number</string>
-    <string name="ios_maintainer_title">Maintainer</string>
-    <string name="ios_maintainer_value" translatable="false">GustyxPower - XMSROM</string>
     <!-- ROM name in the About header. Not translated. -->
     <string name="ios_about_header_title" translatable="false">LOSDOLIOS - LineageOS Delightful Operating Look iOS</string>
     <string name="ios_empty_value" translatable="false">-</string>
@@ -197,4 +195,38 @@
     <string name="ios_screen_time_hours">%1$dh</string>
     <string name="ios_screen_time_minutes">%1$dm</string>
     <string name="ios_screen_time_seconds">%1$ds</string>
+
+    <!-- Names of people and projects. Not translated. -->
+    <string name="ios_team_value" translatable="false">Xtra Manager Softwares</string>
+    <string name="ios_team_name_gustyx" translatable="false">GustyxPower</string>
+    <string name="ios_team_name_pavel" translatable="false">Pavelc4</string>
+    <string name="ios_team_name_zorro" translatable="false">Zorro-</string>
+    <string name="ios_team_name_reza" translatable="false">Muhammad Reza</string>
+    <string name="ios_team_name_refan" translatable="false">Refan Lintang Marthando</string>
+    <string name="ios_team_name_achmadh" translatable="false">Achmadh</string>
+    <string name="ios_team_name_lineage" translatable="false">LineageOS Team</string>
+    <string name="ios_team_name_aosp" translatable="false">Android Open Source Project</string>
+    <string name="ios_team_name_backdrop" translatable="false">Backdrop by Kyant</string>
+    <!-- Row on About and title of the page about the people behind the ROM -->
+    <string name="ios_team_title">Team</string>
+    <!-- Below the name of the team -->
+    <string name="ios_team_tagline">Many hands, one flag.</string>
+    <string name="ios_team_story_title">We fly the same flag</string>
+    <string name="ios_team_story">We come from different places and bring different skills. Some write the code, some keep the lights on, some find the bug before you do. What holds us together is simple: we want this phone to feel new again, and we would rather build it together than alone.</string>
+    <!-- Group titles -->
+    <string name="ios_team_group_makers">Makers</string>
+    <string name="ios_team_group_sponsors">Sponsors</string>
+    <string name="ios_team_group_testers">Supporters &amp; Testers</string>
+    <string name="ios_team_group_base">Built On</string>
+    <!-- What each person does -->
+    <string name="ios_team_role_build">Build · turns code into something you can flash</string>
+    <!-- "Device Tree" is the name of the source that describes the phone -->
+    <string name="ios_team_role_tree">Device Tree · teaches the ROM to know this phone</string>
+    <string name="ios_team_role_sponsor">Keeps the flag flying</string>
+    <string name="ios_team_role_tester">First to try, first to report</string>
+    <string name="ios_team_role_lineage">The base of everything here. Without their work, this ROM would not exist.</string>
+    <string name="ios_team_role_aosp">The open code where it all began</string>
+    <string name="ios_team_role_backdrop">The library behind the liquid glass</string>
+    <!-- Last line of the page -->
+    <string name="ios_team_thanks">And you, who chose to install it. Thank you for flying this flag with us.</string>
 </resources>

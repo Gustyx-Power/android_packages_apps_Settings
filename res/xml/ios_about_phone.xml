@@ -29,10 +29,11 @@
             settings:controller="com.android.settings.deviceinfo.DeviceNamePreferenceController" />
 
         <com.android.settings.ios.IosAboutValuePreference
-            android:key="ios_maintainer"
-            android:title="@string/ios_maintainer_title"
-            android:summary="@string/ios_maintainer_value"
-            android:selectable="false" />
+            android:key="ios_team"
+            android:widgetLayout="@layout/ios_disclosure"
+            android:title="@string/ios_team_title"
+            android:summary="@string/ios_team_value"
+            android:fragment="com.android.settings.ios.IosTeamFragment" />
 
         <com.android.settings.ios.IosAboutValuePreference
             android:key="lineage_os_version"

@@ -40,7 +40,6 @@
     <string name="ios_about_description">Informasi perangkat, versi perangkat lunak, dan penyimpanan.</string>
     <string name="ios_name_title">Nama</string>
     <string name="ios_model_title">Nomor Model</string>
-    <string name="ios_maintainer_title">Maintainer</string>
     <string name="ios_capacity">Kapasitas</string>
     <string name="ios_available">Tersedia</string>
     <string name="ios_used">Terpakai</string>
@@ -135,5 +134,22 @@
     <string name="ios_screen_time_hours_minutes">%1$d j %2$d m</string>
     <string name="ios_screen_time_hours">%1$d j</string>
     <string name="ios_screen_time_minutes">%1$d m</string>
-    <string name="ios_screen_time_seconds">%1$d d</string>
+    <string name="ios_screen_time_seconds">%1$d dtk</string>
+
+    <string name="ios_team_title">Team</string>
+    <string name="ios_team_tagline">Banyak tangan, satu bendera.</string>
+    <string name="ios_team_story_title">Kami berkibar di bawah bendera yang sama</string>
+    <string name="ios_team_story">Kami datang dari tempat yang berbeda dengan keahlian yang berbeda. Ada yang menulis kode, ada yang menjaga semuanya tetap berjalan, ada yang menemukan masalah sebelum Anda mengalaminya. Yang menyatukan kami sederhana: kami ingin ponsel ini terasa baru lagi, dan kami memilih membangunnya bersama daripada sendiri.</string>
+    <string name="ios_team_group_makers">Pembuat</string>
+    <string name="ios_team_group_sponsors">Sponsor</string>
+    <string name="ios_team_group_testers">Pendukung &amp; Penguji</string>
+    <string name="ios_team_group_base">Dibangun di Atas</string>
+    <string name="ios_team_role_build">Build · merakit kode sampai siap dipasang</string>
+    <string name="ios_team_role_tree">Device Tree · membuat ROM mengenal ponsel ini</string>
+    <string name="ios_team_role_sponsor">Menjaga bendera tetap berkibar</string>
+    <string name="ios_team_role_tester">Pertama mencoba, pertama melapor</string>
+    <string name="ios_team_role_lineage">Basis dari semua yang ada di sini. Tanpa karya mereka, ROM ini tidak akan ada.</string>
+    <string name="ios_team_role_aosp">Kode terbuka tempat semuanya bermula</string>
+    <string name="ios_team_role_backdrop">Pustaka di balik efek Liquid Glass</string>
+    <string name="ios_team_thanks">Dan Anda, yang memilih memasangnya. Terima kasih sudah mengibarkan bendera ini bersama kami.</string>
 </resources>

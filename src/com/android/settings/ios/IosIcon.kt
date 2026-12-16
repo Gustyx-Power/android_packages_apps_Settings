@@ -144,6 +144,8 @@ object IosIcon {
             "ios_screen_time_focus" to Spec(R.drawable.ios_glyph_privacy, R.color.ios_icon_purple),
             "ios_screen_time_parents" to
                 Spec(R.drawable.ios_glyph_supervision, R.color.ios_icon_blue),
+            "ios_team_aosp" to Spec(R.drawable.ios_glyph_developer, R.color.ios_icon_green),
+            "ios_team_backdrop" to Spec(R.drawable.ios_glyph_appearance, R.color.ios_icon_sky),
             "ios_screen_time_wellbeing" to
                 Spec(R.drawable.ios_glyph_wellbeing, R.color.ios_icon_green),
         )
