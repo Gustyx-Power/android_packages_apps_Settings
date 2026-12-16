@@ -244,9 +244,11 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
         private fun footer(isPasscode: Boolean) {
             val mixin = layout.getMixin(FooterBarMixin::class.java) ?: return
             val bar = mixin.buttonContainer ?: return
-            // The keypad has keys for both buttons.
+            // The keypad has keys for both buttons. Hiding the bar is not enough: SetupCompat shows
+            // it
+            // again whenever a button changes, which moves the keypad for a frame at each digit.
             if (isPasscode) {
-                show(bar, false)
+                (bar.parent as? ViewGroup)?.removeView(bar)
                 return
             }
             plain(bar)

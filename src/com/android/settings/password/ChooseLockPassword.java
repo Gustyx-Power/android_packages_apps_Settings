@@ -678,6 +678,11 @@ public class ChooseLockPassword extends SettingsActivity {
             }
             mPasscode = mIsAlphaMode ? null : IosPasscode.attach(activity, view, mPasswordEntry,
                     /* isNew= */ true, /* knownLength= */ 0, this::handleNext);
+            if (mPasscode != null) {
+                // The title has a margin of its own.
+                ((ViewGroup.MarginLayoutParams) mPasswordRestrictionView.getLayoutParams())
+                        .topMargin = 0;
+            }
             // Can't set via XML since setInputType resets the fontFamily to null
             mPasswordEntry.setTypeface(Typeface.create(
                     getContext().getString(com.android.internal.R.string.config_headlineFontFamily),
@@ -1099,10 +1104,22 @@ public class ChooseLockPassword extends SettingsActivity {
                 mPasswordRestrictionView.setVisibility(View.VISIBLE);
                 final boolean passwordCompliant = validatePassword(password);
                 String[] messages = convertErrorCodeToMessages();
+                if (mPasscode != null) {
+                    // Keep the room of a message that goes away, so that the dots stay in place.
+                    mPasswordRestrictionView.setMinimumHeight(
+                            mPasswordRestrictionView.getHeight());
+                }
                 // Update the fulfillment of requirements.
                 mPasswordRequirementAdapter.setRequirements(messages, mIsErrorTooShort);
                 // set the visibility of pin_auto_confirm option accordingly
                 setAutoPinConfirmOption(passwordCompliant, length);
+                if (mPasscode != null && mAutoPinConfirmOption.getVisibility() == View.VISIBLE) {
+                    // There is no room for this above the keypad, but the hint just left some.
+                    mAutoConfirmSecurityMessage.setVisibility(View.GONE);
+                    mPasswordRequirementAdapter.setRequirements(new String[] {
+                            getString(R.string.auto_pin_confirm_opt_in_security_message)
+                    }, /* isPasswordShort= */ true);
+                }
                 // Enable/Disable the next button accordingly.
                 setNextEnabled(passwordCompliant);
             } else {
