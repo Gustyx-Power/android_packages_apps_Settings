@@ -29,7 +29,7 @@ import androidx.lifecycle.MutableLiveData
 import com.android.settings.AirplaneModeEnabler
 import com.android.settings.AirplaneModeEnabler.OnAirplaneModeChangedListener
 import com.android.settings.R
-import com.android.settingslib.spa.widget.preference.SwitchPreference
+import com.android.settings.ios.compose.IosSwitchRow
 import com.android.settingslib.spa.widget.preference.SwitchPreferenceModel
 import com.android.settingslib.spa.widget.ui.SettingsIcon
 
@@ -41,7 +41,7 @@ fun AirplaneModePreference() {
     val checked by controller.airplaneModeState.observeAsState(
         initial = controller.isAirplaneModeOn()
     )
-    SwitchPreference(object : SwitchPreferenceModel {
+    IosSwitchRow(object : SwitchPreferenceModel {
         override val title = context.getString(R.string.airplane_mode)
         override val checked = { checked }
         override val onCheckedChange = { newChecked: Boolean ->

@@ -29,12 +29,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
 import com.android.settings.development.Enable16kUtils
+import com.android.settings.ios.compose.IosSwitchRow
 import com.android.settingslib.RestrictedLockUtils
 import com.android.settingslib.RestrictedLockUtilsInternal
 import com.android.settingslib.spa.framework.compose.OverridableFlow
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton
 import com.android.settingslib.spa.widget.dialog.rememberAlertDialogPresenter
-import com.android.settingslib.spa.widget.preference.SwitchPreference
 import com.android.settingslib.spa.widget.preference.SwitchPreferenceModel
 import com.android.settingslib.spaprivileged.model.app.userId
 import kotlinx.coroutines.flow.flow
@@ -49,7 +49,7 @@ fun Enable16KbAppCompatPreference(
     if (!presenter.isAvailable()) return
 
     val isCheckedState = presenter.isCheckedFlow.collectAsStateWithLifecycle(initialValue = null)
-    SwitchPreference(remember {
+    IosSwitchRow(remember {
         object : SwitchPreferenceModel {
             override val title =
                 context.getString(R.string.enable_16k_app_compat_title)

@@ -30,8 +30,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
+import com.android.settings.ios.compose.IosSwitchRow
 import com.android.settingslib.spa.framework.compose.OverridableFlow
-import com.android.settingslib.spa.widget.preference.SwitchPreference
 import com.android.settingslib.spa.widget.preference.SwitchPreferenceModel
 import com.android.settingslib.spaprivileged.framework.common.appOpsManager
 import kotlinx.coroutines.Dispatchers
@@ -53,7 +53,7 @@ fun ContinueAcrossDevicesSwitchPreference(
     val isEligibleState by
         presenter.isEligibleFlow.collectAsStateWithLifecycle(initialValue = false)
     val isCheckedState = presenter.isCheckedFlow.collectAsStateWithLifecycle(initialValue = null)
-    SwitchPreference(
+    IosSwitchRow(
         remember {
             object : SwitchPreferenceModel {
                 override val title = context.getString(R.string.continue_across_devices_switch)
