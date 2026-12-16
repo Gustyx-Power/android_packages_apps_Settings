@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#33000000">
+    <item>
+        <selector>
+            <item android:state_enabled="false">
+                <shape>
+                    <solid android:color="#29FFFFFF" />
+                    <corners android:radius="100dp" />
+                </shape>
+            </item>
+            <item>
+                <shape>
+                    <solid android:color="#FFFFFFFF" />
+                    <corners android:radius="100dp" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

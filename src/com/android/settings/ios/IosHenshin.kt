@@ -24,6 +24,7 @@ import android.os.SystemProperties
 import android.util.AttributeSet
 import android.view.View
 import android.view.animation.DecelerateInterpolator
+import android.view.animation.LinearInterpolator
 import android.widget.TextView
 import androidx.core.graphics.PathParser
 import androidx.preference.Preference
@@ -49,11 +50,14 @@ class IosHenshinBannerPreference(context: Context, attrs: AttributeSet? = null) 
         super.onBindViewHolder(holder)
         holder.findViewById(R.id.ios_page_header)?.background =
             IosHenshinSky(context.resources.displayMetrics.density)
-        (holder.findViewById(R.id.ios_henshin_version) as TextView).text =
-            SystemProperties.get(LINEAGE_VERSION).ifEmpty { EMPTY }
+        (holder.findViewById(R.id.ios_henshin_version) as TextView).text = IosHenshinVersion.name
         (holder.findViewById(R.id.ios_henshin_android) as TextView).text =
             Build.VERSION.RELEASE_OR_CODENAME
         (holder.findViewById(R.id.ios_henshin_patch) as TextView).text = patchMonth()
+        (holder.findViewById(R.id.ios_henshin_base) as TextView).text =
+            context
+                .getString(R.string.ios_henshin_based_on, SystemProperties.get(LINEAGE_VERSION))
+                .trim()
     }
 
     /** "Dec 2026". The exact day is on the Android version page. */
@@ -74,7 +78,8 @@ class IosHenshinBannerPreference(context: Context, attrs: AttributeSet? = null) 
 /**
  * The metal H with its orbit. When it appears, a light runs along the ring, behind the letter and
  * through the gap in front of it, and slows down to a stop. A tap starts it again. It does not run
- * on forever, which would keep the display busy for nothing.
+ * on forever, which would keep the display busy for nothing. The update page uses the ring as a
+ * progress indicator.
  */
 class IosHenshinMark(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
 
@@ -147,8 +152,24 @@ class IosHenshinMark(context: Context, attrs: AttributeSet? = null) : View(conte
     private var angle = REST
     private var animator: ValueAnimator? = null
 
+    /** From 0 to 1, or null. The ring fills up clockwise from its left end. */
+    var progress: Float? = null
+        set(value) {
+            if (field == value) return
+            field = value
+            restart()
+        }
+
+    /** Let the light circle until this is turned off again. */
+    var circling = false
+        set(value) {
+            if (field == value) return
+            field = value
+            restart()
+        }
+
     init {
-        setOnClickListener { play() }
+        setOnClickListener { if (progress == null && !circling) play() }
         isFocusable = false
     }
 
@@ -166,16 +187,38 @@ class IosHenshinMark(context: Context, attrs: AttributeSet? = null) : View(conte
             }
     }
 
+    private fun circle() {
+        animator =
+            ValueAnimator.ofFloat(REST, REST + 360f).apply {
+                duration = CIRCLE_MS
+                interpolator = LinearInterpolator()
+                repeatCount = ValueAnimator.INFINITE
+                addUpdateListener {
+                    angle = it.animatedValue as Float
+                    invalidate()
+                }
+                start()
+            }
+    }
+
+    private fun restart() {
+        animator?.cancel()
+        animator = null
+        angle = progress?.let { RING_START + it * 360f } ?: REST
+        invalidate()
+        // Without animations the light is at rest from the start.
+        if (!isAttachedToWindow || progress != null || !ValueAnimator.areAnimatorsEnabled()) return
+        if (circling) circle() else play()
+    }
+
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
-        // Without animations the light is at rest from the start.
-        if (ValueAnimator.areAnimatorsEnabled()) play()
+        restart()
     }
 
     override fun onDetachedFromWindow() {
         animator?.cancel()
         animator = null
-        angle = REST
         super.onDetachedFromWindow()
     }
 
@@ -202,11 +245,21 @@ class IosHenshinMark(context: Context, attrs: AttributeSet? = null) : View(conte
         canvas.rotate(TILT, RING_X, RING_Y)
         orbit.alpha = if (front) 255 else 140
         orbit.strokeWidth = if (front) 2.8f else 2.2f
+        val done = progress
+        if (done != null) orbit.alpha = orbit.alpha / 3
         canvas.drawArc(ring, if (front) 180f else 0f, 180f, false, orbit)
+        if (done != null) {
+            // The ring starts at the left, so the first half of it is the one in front.
+            val sweep = if (front) min(done * 360f, 180f) else done * 360f - 180f
+            light.color = GLOW
+            light.strokeWidth = 5f
+            if (sweep > 0f) canvas.drawArc(ring, if (front) 180f else 0f, sweep, false, light)
+        }
         // The tail fades out behind the light. Each piece belongs to the half it lies in.
         for (step in TAIL_STEPS downTo 0) {
             val at = (((angle - step * TAIL_DEGREES) % 360f) + 360f) % 360f
             if (at >= 180f != front) continue
+            if (done != null && step * TAIL_DEGREES > done * 360f) continue
             val strength = 1f - step / (TAIL_STEPS + 1f)
             light.color = GLOW
             light.alpha = (46 * strength).toInt()
@@ -233,6 +286,8 @@ class IosHenshinMark(context: Context, attrs: AttributeSet? = null) : View(conte
         const val SHEEN_WIDTH = 46f
         const val SHEEN_TRAVEL = 270f
         const val REST = 292f
+        const val RING_START = 180f
+        const val CIRCLE_MS = 1900L
         const val TURNS = 3
         const val DURATION_MS = 6500L
         const val TAIL_STEPS = 22
@@ -287,8 +342,12 @@ class IosHenshinWordmark(context: Context, attrs: AttributeSet? = null) : View(c
     }
 }
 
-/** Near black with two large spheres, of which only the lit rims show. */
-private class IosHenshinSky(private val density: Float) : Drawable() {
+/**
+ * Near black with two large spheres, of which only the lit rims show. [reach] is how far the blue
+ * one comes down, in parts of the diagonal, so its rim can stay clear of the texts.
+ */
+internal class IosHenshinSky(private val density: Float, private val reach: Float = .66f) :
+    Drawable() {
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val card = Path()
 
@@ -302,7 +361,7 @@ private class IosHenshinSky(private val density: Float) : Drawable() {
         canvas.drawColor(BACKGROUND)
         // The size follows the width, so a larger font only adds room below.
         val size = hypot(box.width(), box.width() * .8f)
-        rim(canvas, box, box.left + size * .62f, box.top - size * .02f, size * .66f, BLUE, 205)
+        rim(canvas, box, box.left + size * .62f, box.top - size * .02f, size * reach, BLUE, 205)
         rim(canvas, box, box.right + size * .30f, box.bottom + size * .22f, size * .70f, STEEL, 120)
         canvas.restoreToCount(saved)
         // A hair line keeps the card visible on the black page of the dark theme.

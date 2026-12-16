@@ -231,15 +231,39 @@
 
     <!-- Below the logo of HenshinOS on About -->
     <string name="ios_henshin_tagline">Transform your Android experience</string>
-    <!-- Labels below the LineageOS version, the Android version and the month of the security patch -->
-    <string name="ios_henshin_version_label" translatable="false">LineageOS</string>
+    <!-- Labels below the HenshinOS version, the Android version and the month of the security patch -->
+    <string name="ios_henshin_version_label">Version</string>
     <string name="ios_henshin_android_label" translatable="false">Android</string>
     <string name="ios_henshin_patch_label">Security patch</string>
-    <string name="ios_henshin_based_on">Based on LineageOS</string>
+    <string name="ios_henshin_based_on">Based on LineageOS %1$s</string>
     <!-- Group about how the ROM is made -->
     <string name="ios_team_group_open">In the Open</string>
     <string name="ios_team_name_llm" translatable="false">Assisted by LLM</string>
-    <string name="ios_team_role_llm">Code, icons and texts of this Settings app were made with the help of an AI model. The team sets the direction and makes the decisions.</string>
+    <string name="ios_team_role_llm">HenshinOS is made with the help of AI models, from code to icons and texts. The team sets the direction, tests the result and makes the decisions.</string>
     <string name="ios_team_name_unofficial">Unofficial project</string>
     <string name="ios_team_role_unofficial">HenshinOS is a community ROM. It is not affiliated with or endorsed by LineageOS, Google or the maker of this phone.</string>
+
+    <!-- Software Update of HenshinOS -->
+    <string name="ios_update_version" translatable="false">HenshinOS %1$s</string>
+    <string name="ios_update_unavailable">The update service is not open yet. New versions will show up here once it is ready.</string>
+    <string name="ios_update_checking">Checking for updates…</string>
+    <string name="ios_update_latest">Your software is up to date.</string>
+    <string name="ios_update_failed">Unable to check for updates. Check your internet connection.</string>
+    <string name="ios_update_available">Update available · %1$s</string>
+    <string name="ios_update_downloading">Downloading, %1$s done</string>
+    <string name="ios_update_ready">Ready to install. Your phone will restart.</string>
+    <string name="ios_update_action_check">Check for Updates</string>
+    <string name="ios_update_action_download">Download and Install</string>
+    <string name="ios_update_action_cancel">Cancel Download</string>
+    <string name="ios_update_action_restart">Restart Now</string>
+    <string name="ios_update_action_retry">Try Again</string>
+    <string name="ios_update_preview">Design preview</string>
+    <string name="ios_update_news_title">New in %1$s</string>
+    <string name="ios_update_news">A new design for Settings, in light and dark\nScreen Time, with the hours per day and per app\nThe team behind the ROM, on the About page\nA place of our own for updates</string>
+    <string name="ios_update_installed">Installed Build</string>
+    <string name="ios_update_patch">Security Update</string>
+    <string name="ios_update_base">LineageOS Base</string>
+    <string name="ios_update_built">Build Date</string>
+    <string name="ios_update_file">Install from File</string>
+    <string name="ios_update_file_note">Opens the updater of LineageOS, which installs the file. Updates that it finds online are builds of LineageOS, not of HenshinOS.</string>
 </resources>

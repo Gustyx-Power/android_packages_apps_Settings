@@ -32,11 +32,12 @@
             android:fragment="com.android.settings.ios.IosTeamFragment" />
 
         <com.android.settings.ios.IosAboutValuePreference
-            android:key="lineage_os_version"
-            android:title="@*lineageos.platform:string/lineage_version"
-            android:selectable="false"
+            android:key="ios_henshin_version"
+            android:widgetLayout="@layout/ios_disclosure"
+            android:title="@string/ios_henshin_version_label"
+            android:fragment="com.android.settings.ios.IosUpdateFragment"
             settings:enableCopying="true"
-            settings:controller="com.android.settings.ios.IosLineageVersionController" />
+            settings:controller="com.android.settings.ios.IosHenshinVersionController" />
 
         <com.android.settings.ios.IosAboutValuePreference
             android:key="firmware_version"

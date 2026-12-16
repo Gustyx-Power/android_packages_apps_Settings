@@ -258,6 +258,7 @@ public class SettingsGateway {
             UserDictionarySettings.class.getName(),
             DisplaySettings.class.getName(),
             com.android.settings.ios.IosAppearanceFragment.class.getName(),
+            com.android.settings.ios.IosUpdateFragment.class.getName(),
             MyDeviceInfoFragment.class.getName(),
             ModuleLicensesDashboard.class.getName(),
             ManageApplications.class.getName(),

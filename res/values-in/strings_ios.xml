@@ -153,10 +153,34 @@
     <string name="ios_team_thanks">Dan Anda, yang memilih memasangnya. Terima kasih sudah mengibarkan bendera ini bersama kami.</string>
 
     <string name="ios_henshin_tagline">Ubah pengalaman Android Anda</string>
+    <string name="ios_henshin_version_label">Versi</string>
     <string name="ios_henshin_patch_label">Patch keamanan</string>
-    <string name="ios_henshin_based_on">Berbasis LineageOS</string>
+    <string name="ios_henshin_based_on">Berbasis LineageOS %1$s</string>
     <string name="ios_team_group_open">Keterbukaan</string>
-    <string name="ios_team_role_llm">Kode, ikon, dan teks di aplikasi Setelan ini dibuat dengan bantuan model AI. Arah dan keputusannya tetap dari tim.</string>
+    <string name="ios_team_role_llm">HenshinOS dibuat dengan bantuan model AI, mulai dari kode sampai ikon dan teks. Arah, pengujian, dan keputusannya tetap di tangan tim.</string>
     <string name="ios_team_name_unofficial">Proyek tidak resmi</string>
     <string name="ios_team_role_unofficial">HenshinOS adalah ROM komunitas. Proyek ini tidak berafiliasi dengan atau didukung oleh LineageOS, Google, maupun pembuat ponsel ini.</string>
+
+    <!-- Software Update of HenshinOS -->
+    <string name="ios_update_unavailable">Layanan pembaruan belum dibuka. Versi baru akan muncul di sini setelah layanannya siap.</string>
+    <string name="ios_update_checking">Memeriksa pembaruan…</string>
+    <string name="ios_update_latest">Perangkat lunak Anda sudah versi terbaru.</string>
+    <string name="ios_update_failed">Tidak dapat memeriksa pembaruan. Periksa koneksi internet Anda.</string>
+    <string name="ios_update_available">Pembaruan tersedia · %1$s</string>
+    <string name="ios_update_downloading">Mengunduh, %1$s selesai</string>
+    <string name="ios_update_ready">Siap dipasang. Ponsel akan dimulai ulang.</string>
+    <string name="ios_update_action_check">Periksa Pembaruan</string>
+    <string name="ios_update_action_download">Unduh dan Pasang</string>
+    <string name="ios_update_action_cancel">Batalkan Unduhan</string>
+    <string name="ios_update_action_restart">Mulai Ulang Sekarang</string>
+    <string name="ios_update_action_retry">Coba Lagi</string>
+    <string name="ios_update_preview">Pratinjau desain</string>
+    <string name="ios_update_news_title">Yang baru di %1$s</string>
+    <string name="ios_update_news">Desain baru untuk Setelan, terang dan gelap\nWaktu Pemakaian, lengkap dengan jam per hari dan per aplikasi\nTim di balik ROM ini, di halaman Mengenai\nTempat khusus untuk pembaruan</string>
+    <string name="ios_update_installed">Build Terpasang</string>
+    <string name="ios_update_patch">Pembaruan Keamanan</string>
+    <string name="ios_update_base">Basis LineageOS</string>
+    <string name="ios_update_built">Tanggal Build</string>
+    <string name="ios_update_file">Pasang dari Berkas</string>
+    <string name="ios_update_file_note">Membuka aplikasi pembaruan LineageOS untuk memasang berkasnya. Pembaruan yang ditemukan aplikasi itu secara online adalah build LineageOS, bukan HenshinOS.</string>
 </resources>

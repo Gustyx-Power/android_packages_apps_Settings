@@ -39,9 +39,8 @@
             android:singleLineTitle="false"
             android:icon="@drawable/ios_glyph_update"
             settings:keywords="@string/keywords_system_update_settings"
-            settings:controller="com.android.settings.system.SystemUpdatePreferenceController">
-            <intent android:action="android.settings.SYSTEM_UPDATE_SETTINGS" />
-        </com.android.settings.widget.HomepagePreference>
+            android:fragment="com.android.settings.ios.IosUpdateFragment"
+            settings:controller="com.android.settings.system.SystemUpdatePreferenceController" />
 
         <com.android.settings.widget.HomepagePreference
             android:key="additional_system_update_settings"

@@ -58,6 +58,7 @@ object IosIcon {
                 Spec(R.drawable.ios_glyph_hourglass, R.color.ios_icon_indigo),
             "top_level_apps" to Spec(R.drawable.ios_glyph_apps, R.color.ios_icon_purple),
             "top_level_storage" to Spec(R.drawable.ios_glyph_storage, R.color.ios_icon_gray),
+            "ios_update_file" to Spec(R.drawable.ios_glyph_storage, R.color.ios_icon_gray),
             "top_level_safety_center" to Spec(R.drawable.ios_glyph_safety, R.color.ios_icon_blue),
             "top_level_security" to Spec(R.drawable.ios_glyph_lock, R.color.ios_icon_blue),
             "top_level_privacy" to Spec(R.drawable.ios_glyph_privacy, R.color.ios_icon_blue),

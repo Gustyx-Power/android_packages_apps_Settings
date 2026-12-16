@@ -1786,6 +1786,20 @@
                        android:value="@string/menu_key_display"/>
         </activity>
 
+        <!-- iOS style: takes the place of the updater of LineageOS (priority 2) for this action. -->
+        <activity android:name=".Settings$IosUpdateActivity"
+                  android:label="@string/ios_software_update_title"
+                  android:exported="true">
+            <intent-filter android:priority="3">
+                <action android:name="android.settings.SYSTEM_UPDATE_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="com.android.settings.FRAGMENT_CLASS"
+                       android:value="com.android.settings.ios.IosUpdateFragment" />
+            <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY"
+                       android:value="@string/menu_key_system" />
+        </activity>
+
         <activity android:name=".Settings$MyDeviceInfoActivity"
                   android:label="@string/about_settings"
                   android:exported="true"

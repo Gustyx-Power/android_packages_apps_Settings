@@ -162,9 +162,9 @@
                 android:tint="#CCFFFFFF" />
 
             <TextView
+                android:id="@+id/ios_henshin_base"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/ios_henshin_based_on"
                 android:shadowColor="#FF06070A"
                 android:shadowRadius="8"
                 android:textColor="#CCFFFFFF"

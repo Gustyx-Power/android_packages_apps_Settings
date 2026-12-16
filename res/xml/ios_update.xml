@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="ios_update_screen"
+    android:title="@string/ios_software_update_title">
+    <com.android.settings.ios.IosUpdateHeroPreference
+        android:key="ios_update_hero"
+        android:title="@string/ios_software_update_title"
+        settings:searchable="false" />
+    <com.android.settingslib.widget.UntitledPreferenceCategory android:key="ios_update_news_group">
+        <com.android.settings.ios.IosTeamStoryPreference
+            android:key="ios_update_news"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <PreferenceCategory
+        android:key="ios_update_installed"
+        android:title="@string/ios_update_installed">
+        <com.android.settings.ios.IosAboutValuePreference
+            android:key="ios_update_android"
+            android:title="@string/firmware_version"
+            android:selectable="false"
+            settings:searchable="false" />
+        <com.android.settings.ios.IosAboutValuePreference
+            android:key="ios_update_patch"
+            android:title="@string/ios_update_patch"
+            android:selectable="false"
+            settings:searchable="false" />
+        <com.android.settings.ios.IosAboutValuePreference
+            android:key="ios_update_base"
+            android:title="@string/ios_update_base"
+            android:selectable="false"
+            settings:searchable="false" />
+        <com.android.settings.ios.IosAboutValuePreference
+            android:key="ios_update_built"
+            android:title="@string/ios_update_built"
+            android:selectable="false"
+            settings:searchable="false" />
+    </PreferenceCategory>
+    <com.android.settingslib.widget.UntitledPreferenceCategory android:key="ios_update_more">
+        <com.android.settings.widget.HomepagePreference
+            android:key="ios_update_file"
+            android:icon="@drawable/ios_glyph_storage"
+            android:title="@string/ios_update_file" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <com.android.settings.ios.IosNotePreference
+        android:key="ios_update_file_note"
+        android:title="@string/ios_update_file_note"
+        settings:searchable="false" />
+</PreferenceScreen>

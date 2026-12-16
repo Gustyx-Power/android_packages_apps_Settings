@@ -29,7 +29,6 @@ import android.view.View;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.preference.Preference;
 import androidx.preference.PreferenceScreen;
 
 import com.android.settings.R;
@@ -54,7 +53,6 @@ import com.android.settings.deviceinfo.simstatus.SimStatusPreferenceController;
 import com.android.settings.deviceinfo.simstatus.SlotSimStatus;
 import com.android.settings.flags.Flags;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settings.system.SystemUpdateRepository;
 import com.android.settings.utils.DesktopSettingsUtils;
 import com.android.settings.widget.EntityHeaderController;
 import com.android.settingslib.core.AbstractPreferenceController;
@@ -114,26 +112,6 @@ public class MyDeviceInfoFragment extends DashboardFragment
         if (isCatalystEnabled()) {
             // remove the preference created from resource to avoid duplicated key
             preferenceScreen.removePreferenceRecursively(KEY_EID_INFO);
-        }
-    }
-
-    @Override
-    public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
-        super.onCreatePreferences(savedInstanceState, rootKey);
-        final Context context = requireContext();
-        if (!useAboutCards(context) || !context.getSystemService(UserManager.class).isAdminUser()
-                || !getResources().getBoolean(R.bool.config_show_system_update_settings)) {
-            return;
-        }
-        final Intent update = new SystemUpdateRepository(context).getSystemUpdateIntent();
-        final Preference version = findPreference("lineage_os_version");
-        if (update != null && version != null) {
-            version.setWidgetLayoutResource(R.layout.ios_disclosure);
-            version.setSelectable(true);
-            version.setOnPreferenceClickListener(preference -> {
-                startActivity(update);
-                return true;
-            });
         }
     }
 
