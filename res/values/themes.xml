@@ -137,6 +137,10 @@
         <item name="android:windowTitleStyle">@*android:style/DialogWindowTitle.DeviceDefault</item>
         <item name="android:textAppearanceMedium">@style/TextAppearance.DialogMessage</item>
         <item name="buttonBarButtonStyle">@*android:style/Widget.DeviceDefault.Button.ButtonBar.AlertDialog</item>
+
+        <!-- iOS style: these activities show their content in an AlertDialog. -->
+        <item name="alertDialogTheme">@style/Theme.Ios.AlertDialog</item>
+        <item name="android:alertDialogTheme">@style/Theme.Ios.AlertDialog.Platform</item>
     </style>
 
 

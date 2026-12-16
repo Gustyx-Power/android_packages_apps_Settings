@@ -24,9 +24,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import com.android.settings.R
+import com.android.settings.ios.compose.IosAlertDialogContent
 import com.android.settingslib.spa.SpaDialogWindowTypeActivity
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton
-import com.android.settingslib.spa.widget.dialog.SettingsAlertDialogContent
 import com.android.settingslib.wifi.WifiUtils
 
 /** A dialog to show the warning message when device is under satellite mode. */
@@ -94,7 +94,7 @@ class SatelliteWarningDialogActivity : SpaDialogWindowTypeActivity() {
 
     @Composable
     override fun Content() {
-        SettingsAlertDialogContent(
+        IosAlertDialogContent(
             dismissButton = null,
             confirmButton = AlertDialogButton(
                 getButtonString()

@@ -34,10 +34,9 @@
     </ScrollView>
 
     <Button android:id="@+id/accept"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="16dip"
-        android:layout_marginBottom="16dip"
-        android:layout_width="wrap_content"
+        style="@style/Ios.AlertButton.Primary"
+        android:layout_margin="16dip"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/assistant_security_warning_agree"
         android:gravity="center" />

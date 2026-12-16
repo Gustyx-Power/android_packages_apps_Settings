@@ -27,11 +27,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
+import com.android.settings.ios.compose.IosAlertDialog
 import com.android.settings.ios.compose.IosSwitchRow
 import com.android.settings.spa.preference.ComposePreferenceController
 import com.android.settingslib.spa.framework.compose.OverridableFlow
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton
-import com.android.settingslib.spa.widget.dialog.SettingsAlertDialogWithIcon
 import com.android.settingslib.spa.widget.preference.SwitchPreferenceModel
 import com.android.wifi.flags.Flags
 import com.android.wifitrackerlib.WifiEntry
@@ -90,7 +90,7 @@ class WepNetworksPreferenceController(context: Context, preferenceKey: String) :
         )
 
         if (openDialog) {
-            SettingsAlertDialogWithIcon(
+            IosAlertDialog(
                 onDismissRequest = { openDialog = false },
                 confirmButton =
                     AlertDialogButton(stringResource(R.string.sim_action_yes)) {

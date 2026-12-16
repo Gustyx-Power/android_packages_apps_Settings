@@ -51,6 +51,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.LifecycleRegistry
 import com.android.settings.R
 import com.android.settings.SidecarFragment
+import com.android.settings.ios.compose.IosAlertDialog
+import com.android.settings.ios.compose.rememberIosAlertDialogPresenter
 import com.android.settings.network.SimOnboardingViewModel.SwitchingState
 import com.android.settings.network.telephony.SimRepository
 import com.android.settings.network.telephony.SubscriptionActionDialogActivity
@@ -63,9 +65,7 @@ import com.android.settingslib.spa.SpaBaseDialogActivity
 import com.android.settingslib.spa.framework.theme.SettingsDimension
 import com.android.settingslib.spa.framework.util.collectLatestWithLifecycle
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton
-import com.android.settingslib.spa.widget.dialog.SettingsAlertDialogWithIcon
 import com.android.settingslib.spa.widget.dialog.getDialogWidth
-import com.android.settingslib.spa.widget.dialog.rememberAlertDialogPresenter
 import com.android.settingslib.spa.widget.ui.SettingsTitle
 import com.android.settingslib.spaprivileged.framework.common.userManager
 import kotlinx.coroutines.CoroutineScope
@@ -298,7 +298,7 @@ class SimOnboardingActivity : SpaBaseDialogActivity() {
     @Composable
     private fun RestartDialogImpl() {
         val restartDialogPresenter =
-            rememberAlertDialogPresenter(
+            rememberIosAlertDialogPresenter(
                 confirmButton =
                     AlertDialogButton(stringResource(R.string.sim_action_reboot)) {
                         callbackListener(CallbackType.CALLBACK_ENABLE_DSDS)
@@ -346,7 +346,7 @@ class SimOnboardingActivity : SpaBaseDialogActivity() {
     fun ErrorDialogImpl() {
         // EuiccSlotSidecar showErrorDialog
         val errorDialogPresenterForSimSwitching =
-            rememberAlertDialogPresenter(
+            rememberIosAlertDialogPresenter(
                 confirmButton = AlertDialogButton(stringResource(android.R.string.ok)) { finish() },
                 title = stringResource(R.string.sim_action_enable_sim_fail_title),
                 text = { Text(stringResource(R.string.sim_action_enable_sim_fail_text)) },
@@ -354,7 +354,7 @@ class SimOnboardingActivity : SpaBaseDialogActivity() {
 
         // enableDSDS showErrorDialog
         val errorDialogPresenterForMultiSimSidecar =
-            rememberAlertDialogPresenter(
+            rememberIosAlertDialogPresenter(
                 confirmButton = AlertDialogButton(stringResource(android.R.string.ok)) { finish() },
                 title = stringResource(R.string.dsds_activation_failure_title),
                 text = { Text(stringResource(R.string.dsds_activation_failure_body_msg2)) },
@@ -485,7 +485,7 @@ class SimOnboardingActivity : SpaBaseDialogActivity() {
 
     @Composable
     fun StartingDialogImpl(nextAction: () -> Unit, cancelAction: () -> Unit) {
-        SettingsAlertDialogWithIcon(
+        IosAlertDialog(
             onDismissRequest = cancelAction,
             confirmButton =
                 AlertDialogButton(

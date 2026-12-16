@@ -23,9 +23,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
+import com.android.settings.ios.compose.rememberIosAlertDialogPresenter
 import com.android.settingslib.spa.widget.button.ActionButton
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton
-import com.android.settingslib.spa.widget.dialog.rememberAlertDialogPresenter
 
 class AppClearButton(
     private val packageInfoPresenter: PackageInfoPresenter,
@@ -50,7 +50,7 @@ class AppClearButton(
     }
 
     @Composable
-    private fun confirmDialogPresenter() = rememberAlertDialogPresenter(
+    private fun confirmDialogPresenter() = rememberIosAlertDialogPresenter(
         confirmButton = AlertDialogButton(
             text = stringResource(R.string.clear_instant_app_data),
             onClick = packageInfoPresenter::clearInstantApp,

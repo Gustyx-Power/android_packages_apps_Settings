@@ -24,8 +24,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
 import com.android.settings.deviceinfo.DeviceNamePreferenceController
+import com.android.settings.ios.compose.rememberIosAlertDialogPresenter
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton
-import com.android.settingslib.spa.widget.dialog.rememberAlertDialogPresenter
 import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 
@@ -36,7 +36,7 @@ object DeviceNamePreference {
         val context = LocalContext.current
         val deviceNamePresenter = remember { DeviceNamePresenter(context) }
         // TODO: Instead of a AlertDialog, it should be a dialog that accepts text input.
-        val dialogPresenter = rememberAlertDialogPresenter(
+        val dialogPresenter = rememberIosAlertDialogPresenter(
             confirmButton = AlertDialogButton(
                 stringResource(R.string.okay), onClick = DeviceNamePreference::confirmChange
             ),

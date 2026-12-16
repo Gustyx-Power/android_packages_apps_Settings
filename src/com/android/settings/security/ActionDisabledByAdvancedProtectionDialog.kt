@@ -43,9 +43,9 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import com.android.settings.R
+import com.android.settings.ios.compose.IosAlertDialogContent
 import com.android.settingslib.spa.SpaDialogWindowTypeActivity
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton
-import com.android.settingslib.spa.widget.dialog.SettingsAlertDialogContent
 import com.android.settingslib.wifi.WifiUtils.Companion.DIALOG_WINDOW_TYPE
 
 class ActionDisabledByAdvancedProtectionDialog : SpaDialogWindowTypeActivity() {
@@ -69,7 +69,7 @@ class ActionDisabledByAdvancedProtectionDialog : SpaDialogWindowTypeActivity() {
                     }
                 } else null
             // Custom dialog for Wi-Fi Autojoin
-            SettingsAlertDialogContent(
+            IosAlertDialogContent(
                 confirmButton =
                     AlertDialogButton(getString(R.string.wifi_autojoin_disabled_positive_button)) {
                         finish()
@@ -87,7 +87,7 @@ class ActionDisabledByAdvancedProtectionDialog : SpaDialogWindowTypeActivity() {
             )
         } else {
             // Default dialog for all other features
-            SettingsAlertDialogContent(
+            IosAlertDialogContent(
                 confirmButton =
                     AlertDialogButton(getString(R.string.okay)) {
                         finish()

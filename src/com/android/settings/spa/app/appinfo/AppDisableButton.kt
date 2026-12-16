@@ -25,15 +25,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
 import com.android.settings.Utils
-import com.android.settings.utils.HsuUtils
+import com.android.settings.ios.compose.rememberIosAlertDialogPresenter
 import com.android.settings.overlay.FeatureFactory.Companion.featureFactory
+import com.android.settings.utils.HsuUtils
+import com.android.settingslib.Utils as SettingsLibUtils
 import com.android.settingslib.spa.widget.button.ActionButton
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton
-import com.android.settingslib.spa.widget.dialog.rememberAlertDialogPresenter
 import com.android.settingslib.spaprivileged.framework.common.devicePolicyManager
 import com.android.settingslib.spaprivileged.framework.common.userManager
 import com.android.settingslib.spaprivileged.model.app.isDisabledUntilUsed
-import com.android.settingslib.Utils as SettingsLibUtils
 
 class AppDisableButton(
     private val packageInfoPresenter: PackageInfoPresenter,
@@ -110,7 +110,7 @@ class AppDisableButton(
     ) { packageInfoPresenter.enable() }
 
     @Composable
-    private fun confirmDialogPresenter(app: ApplicationInfo) = rememberAlertDialogPresenter(
+    private fun confirmDialogPresenter(app: ApplicationInfo) = rememberIosAlertDialogPresenter(
         confirmButton = AlertDialogButton(
             text = stringResource(R.string.app_disable_dlg_positive),
             onClick = packageInfoPresenter::disable,

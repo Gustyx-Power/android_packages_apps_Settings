@@ -28,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
+import com.android.settings.ios.compose.rememberIosAlertDialogPresenter
 import com.android.settings.utils.HsuUtils
 import com.android.settingslib.RestrictedLockUtils
 import com.android.settingslib.RestrictedLockUtils.EnforcedAdmin
@@ -35,7 +36,6 @@ import com.android.settingslib.RestrictedLockUtilsInternal
 import com.android.settingslib.spa.widget.button.ActionButton
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton
 import com.android.settingslib.spa.widget.dialog.AlertDialogPresenter
-import com.android.settingslib.spa.widget.dialog.rememberAlertDialogPresenter
 import com.android.settingslib.spaprivileged.model.app.userId
 
 class AppForceStopButton(
@@ -81,7 +81,7 @@ class AppForceStopButton(
     }
 
     @Composable
-    private fun confirmDialogPresenter(app: ApplicationInfo) = rememberAlertDialogPresenter(
+    private fun confirmDialogPresenter(app: ApplicationInfo) = rememberIosAlertDialogPresenter(
         confirmButton = AlertDialogButton(
             text = stringResource(R.string.okay),
             onClick = packageInfoPresenter::forceStop,

@@ -31,10 +31,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
+import com.android.settings.ios.compose.rememberIosAlertDialogPresenter
 import com.android.settings.network.SimOnboardingService
 import com.android.settingslib.spa.framework.theme.SettingsDimension
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton
-import com.android.settingslib.spa.widget.dialog.rememberAlertDialogPresenter
 import com.android.settingslib.spa.widget.editor.SettingsOutlinedTextField
 
 import com.android.settingslib.spa.widget.preference.Preference
@@ -89,7 +89,7 @@ private fun LabelSimPreference(
         mutableStateOf(currentSimName)
     }
     val phoneNumber = phoneNumber(subInfo)
-    val alertDialogPresenter = rememberAlertDialogPresenter(
+    val alertDialogPresenter = rememberIosAlertDialogPresenter(
         confirmButton = AlertDialogButton(
             stringResource(R.string.mobile_network_sim_name_rename),
             dialogInputContent.isNotBlank()

@@ -25,9 +25,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
+import com.android.settings.ios.compose.rememberIosAlertDialogPresenter
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton
 import com.android.settingslib.spa.widget.dialog.AlertDialogPresenter
-import com.android.settingslib.spa.widget.dialog.rememberAlertDialogPresenter
 
 /** Utilities for HSU (Headless System User) apps. */
 object HsuUtils {
@@ -70,7 +70,7 @@ object HsuUtils {
      */
     @Composable
     fun rememberHsuAppWarningDialogPresenter(onConfirm: () -> Unit): AlertDialogPresenter {
-        return rememberAlertDialogPresenter(
+        return rememberIosAlertDialogPresenter(
             confirmButton =
                 AlertDialogButton(text = stringResource(R.string.okay), onClick = onConfirm),
             dismissButton = AlertDialogButton(stringResource(R.string.cancel)),

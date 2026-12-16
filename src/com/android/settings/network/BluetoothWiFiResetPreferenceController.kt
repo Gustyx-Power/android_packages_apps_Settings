@@ -30,10 +30,10 @@ import androidx.compose.ui.res.stringResource
 import com.android.settings.R
 import com.android.settings.ResetNetworkRequest
 import com.android.settings.Utils
+import com.android.settings.ios.compose.rememberIosAlertDialogPresenter
 import com.android.settings.overlay.FeatureFactory.Companion.featureFactory
 import com.android.settings.spa.preference.ComposePreferenceController
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton
-import com.android.settingslib.spa.widget.dialog.rememberAlertDialogPresenter
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spaprivileged.model.enterprise.Restrictions
 import com.android.settingslib.spaprivileged.template.preference.RestrictedPreference
@@ -56,7 +56,7 @@ class BluetoothWiFiResetPreferenceController(context: Context, preferenceKey: St
     @Composable
     override fun Content() {
         val coroutineScope = rememberCoroutineScope()
-        val dialogPresenter = rememberAlertDialogPresenter(
+        val dialogPresenter = rememberIosAlertDialogPresenter(
             confirmButton = AlertDialogButton(
                 text = stringResource(R.string.reset_bluetooth_wifi_button_text),
             ) { reset(coroutineScope) },
