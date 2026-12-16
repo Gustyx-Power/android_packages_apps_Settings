@@ -32,6 +32,12 @@
             android:fragment="com.android.settings.ios.IosTeamFragment" />
 
         <com.android.settings.ios.IosAboutValuePreference
+            android:key="ios_maintainer"
+            android:title="@string/ios_maintainer_title"
+            android:selectable="false"
+            settings:controller="com.android.settings.ios.IosMaintainerController" />
+
+        <com.android.settings.ios.IosAboutValuePreference
             android:key="ios_henshin_version"
             android:widgetLayout="@layout/ios_disclosure"
             android:title="@string/ios_henshin_version_label"

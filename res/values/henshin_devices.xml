@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Official builds of HenshinOS, as "codename|maintainers|SHA-256 of the platform certificate".
+         Only the team adds entries here. Somebody else is approved with the certificate of their
+         own key, so the private key of the team stays with the team:
+             openssl x509 -in platform.x509.pem -outform DER | sha256sum
+         Every other build is a community build. It can name its maintainer with the property
+         ro.henshin.maintainer. -->
+    <string-array name="ios_henshin_official_builds" translatable="false">
+        <item>marble|GustyxPower &amp; Pavelc4|2ca306428e9c00096b3307207cf02dd089d98d464c5020a12cd796696c866d89</item>
+    </string-array>
+</resources>

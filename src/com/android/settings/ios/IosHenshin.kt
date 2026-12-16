@@ -50,6 +50,21 @@ class IosHenshinBannerPreference(context: Context, attrs: AttributeSet? = null) 
         super.onBindViewHolder(holder)
         holder.findViewById(R.id.ios_page_header)?.background =
             IosHenshinSky(context.resources.displayMetrics.density)
+        (holder.findViewById(R.id.ios_henshin_release) as TextView).apply {
+            val official = IosHenshinBuild.read(context).isOfficial
+            setText(if (official) R.string.ios_henshin_official else R.string.ios_henshin_community)
+            contentDescription =
+                context.getString(
+                    if (official) R.string.ios_henshin_official_description
+                    else R.string.ios_henshin_community_description
+                )
+            setCompoundDrawablesRelativeWithIntrinsicBounds(
+                if (official) R.drawable.ios_henshin_verified else R.drawable.ios_henshin_community,
+                0,
+                0,
+                0,
+            )
+        }
         (holder.findViewById(R.id.ios_henshin_version) as TextView).text = IosHenshinVersion.name
         (holder.findViewById(R.id.ios_henshin_android) as TextView).text =
             Build.VERSION.RELEASE_OR_CODENAME

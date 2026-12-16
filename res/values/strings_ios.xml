@@ -240,7 +240,7 @@
     <string name="ios_team_group_open">In the Open</string>
     <string name="ios_team_name_llm" translatable="false">Assisted by LLM</string>
     <string name="ios_team_role_llm">HenshinOS is made with the help of AI models, from code to icons and texts. The team sets the direction, tests the result and makes the decisions.</string>
-    <string name="ios_team_name_unofficial">Unofficial project</string>
+    <string name="ios_team_name_unofficial">Independent project</string>
     <string name="ios_team_role_unofficial">HenshinOS is a community ROM. It is not affiliated with or endorsed by LineageOS, Google or the maker of this phone.</string>
 
     <!-- Software Update of HenshinOS -->
@@ -270,4 +270,11 @@
     <!-- Empty result of a search in a list -->
     <string name="ios_search_no_results">No Results for “%1$s”</string>
     <string name="ios_search_no_results_hint">Check the spelling or try a new search.</string>
+
+    <string name="ios_maintainer_title" translatable="false">Maintainer</string>
+    <!-- Kind of build, on the logo card of About -->
+    <string name="ios_henshin_official" translatable="false">Official</string>
+    <string name="ios_henshin_community" translatable="false">Community</string>
+    <string name="ios_henshin_official_description">Official build, approved by the HenshinOS team</string>
+    <string name="ios_henshin_community_description">Community build, not reviewed by the HenshinOS team</string>
 </resources>

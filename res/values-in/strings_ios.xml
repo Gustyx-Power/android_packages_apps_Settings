@@ -158,7 +158,7 @@
     <string name="ios_henshin_based_on">Berbasis LineageOS %1$s</string>
     <string name="ios_team_group_open">Keterbukaan</string>
     <string name="ios_team_role_llm">HenshinOS dibuat dengan bantuan model AI, mulai dari kode sampai ikon dan teks. Arah, pengujian, dan keputusannya tetap di tangan tim.</string>
-    <string name="ios_team_name_unofficial">Proyek tidak resmi</string>
+    <string name="ios_team_name_unofficial">Proyek independen</string>
     <string name="ios_team_role_unofficial">HenshinOS adalah ROM komunitas. Proyek ini tidak berafiliasi dengan atau didukung oleh LineageOS, Google, maupun pembuat ponsel ini.</string>
 
     <!-- Software Update of HenshinOS -->
@@ -186,4 +186,7 @@
 
     <string name="ios_search_no_results">Tidak Ada Hasil untuk “%1$s”</string>
     <string name="ios_search_no_results_hint">Periksa ejaannya atau coba pencarian lain.</string>
+
+    <string name="ios_henshin_official_description">Build resmi yang disetujui tim HenshinOS</string>
+    <string name="ios_henshin_community_description">Build komunitas yang tidak ditinjau tim HenshinOS</string>
 </resources>
