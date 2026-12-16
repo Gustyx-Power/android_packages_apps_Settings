@@ -210,6 +210,17 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        bindViews();
+    }
+
+    /**
+     * Finds the views of the activity. When the activity is recreated, this fragment is created
+     * before they are there, so every user of them has to call this first.
+     */
+    private void bindViews() {
+        if (mProgressView != null || getActivity().findViewById(R.id.progress_view) == null) {
+            return;
+        }
         mHalOwnsCamera = getResources().getBoolean(R.bool.config_face_enroll_hal_owns_camera);
         mTextureView = getActivity().findViewById(R.id.texture_view);
         mSurfaceView = getActivity().findViewById(R.id.surface_view);
@@ -250,6 +261,7 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
     @Override
     public void onResume() {
         super.onResume();
+        bindViews();
 
         if (mHalOwnsCamera) {
             // The face HAL opens the camera itself and renders into this SurfaceView.
@@ -286,16 +298,19 @@ public class FaceEnrollPreviewFragment extends InstrumentedPreferenceFragment
 
     @Override
     public void onEnrollmentError(int errMsgId, CharSequence errString) {
+        bindViews();
         mProgressView.setErrorState();
     }
 
     @Override
     public void onEnrollmentHelp(int helpMsgId, CharSequence helpString) {
+        bindViews();
         mProgressView.setHelpState();
     }
 
     @Override
     public void onEnrollmentProgressChange(int steps, int remaining) {
+        bindViews();
         mProgressView.setProgress(steps, remaining);
         if (remaining == 0) mProgressView.setCompleteState();
     }

@@ -14,21 +14,22 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License
   -->
-<LinearLayout
+<!-- iOS style: a row with a centered action, on the card that the page draws. -->
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:minHeight="?android:attr/listPreferredItemHeight"
-    android:paddingEnd="?android:attr/listPreferredItemPaddingEnd"
-    android:paddingStart="?android:attr/listPreferredItemPaddingStart">
+    android:layout_height="wrap_content">
 
     <Button
         android:id="@+id/security_settings_face_settings_enroll_button"
-        style="@style/SudGlifButton.Primary"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="0dp"
-        android:layout_gravity="start"
-        android:text="@string/security_settings_face_settings_enroll"/>
+        android:background="?android:attr/selectableItemBackground"
+        android:minHeight="52dp"
+        android:stateListAnimator="@null"
+        android:text="@string/security_settings_face_settings_enroll"
+        android:textAllCaps="false"
+        android:textColor="@color/ios_accent"
+        android:textSize="17sp" />
 
-</LinearLayout>
+</FrameLayout>

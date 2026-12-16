@@ -56,6 +56,8 @@ import com.android.settings.biometrics.BiometricEnrollBase;
 import com.android.settings.biometrics.BiometricUtils;
 import com.android.settings.biometrics.BiometricsOnboardingProto;
 import com.android.settings.biometrics.metrics.BiometricsLogger;
+import com.android.settings.ios.IosFaceView;
+import com.android.settings.ios.IosPages;
 import com.android.settings.password.ChooseLockSettingsHelper;
 import com.android.settings.password.SetupSkipDialog;
 import com.android.systemui.unfold.compat.ScreenSizeFoldProvider;
@@ -87,6 +89,8 @@ public class FaceEnrollEducation extends BiometricEnrollBase {
     private IllustrationVideoView mIllustrationDefault;
     private LottieAnimationView mIllustrationLottie;
     private View mIllustrationAccessibility;
+    /** The drawing of the iOS page, which has none of the illustrations above. */
+    @Nullable private IosFaceView mIosFace;
     private Intent mResultIntent;
     private boolean mAccessibilityEnabled;
     protected Intent mExtraInfoIntent;
@@ -97,6 +101,13 @@ public class FaceEnrollEducation extends BiometricEnrollBase {
             new CompoundButton.OnCheckedChangeListener() {
                 @Override
                 public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                    if (mIosFace != null) {
+                        setDescriptionText(isChecked
+                                ? R.string.ios_face_education_message_accessibility
+                                : R.string.ios_face_education_message);
+                        mIosFace.setTurning(!isChecked);
+                        return;
+                    }
                     final int descriptionRes = isChecked
                             ? R.string.security_settings_face_enroll_education_message_accessibility
                             : R.string.security_settings_face_enroll_education_message;
@@ -150,7 +161,9 @@ public class FaceEnrollEducation extends BiometricEnrollBase {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        setContentView(R.layout.face_enroll_education);
+        setContentView(IosPages.select(this, R.layout.ios_face_enroll_education,
+                R.layout.face_enroll_education));
+        mIosFace = findViewById(R.id.ios_face);
 
         setTitle(R.string.security_settings_face_enroll_education_title);
         setDescriptionText(R.string.security_settings_face_enroll_education_message);
@@ -167,7 +180,8 @@ public class FaceEnrollEducation extends BiometricEnrollBase {
                     R.drawable.face_enroll_icon_large_expressive);
         }
 
-        mIsUsingLottie = getResources().getBoolean(R.bool.config_face_education_use_lottie);
+        mIsUsingLottie = mIosFace == null
+                && getResources().getBoolean(R.bool.config_face_education_use_lottie);
         if (mIsUsingLottie) {
             mIllustrationDefault.stop();
             mIllustrationDefault.setVisibility(View.INVISIBLE);
@@ -248,7 +262,7 @@ public class FaceEnrollEducation extends BiometricEnrollBase {
             );
             mSwitchDiversity.getSwitch().toggle();
         });
-        if (mIsUsingExpressiveStyle) {
+        if (mIsUsingExpressiveStyle && mIosFace == null) {
             final MaterialSwitch switchButton = (MaterialSwitch) mSwitchDiversity.getSwitch();
             switchButton.setThumbIconDrawable(switchButton.getContext().getDrawable(
                     com.android.settingslib.widget.theme.R.drawable
@@ -426,6 +440,9 @@ public class FaceEnrollEducation extends BiometricEnrollBase {
 
     @VisibleForTesting
     public void adjustIllustrationLottiePosition() {
+        if (mIosFace != null) {
+            return;
+        }
         final GlifLayout glifLayout = findViewById(R.id.setup_wizard_layout);
         final TextView descView =  glifLayout.getDescriptionTextView();
         Rect rectDescView = new Rect();

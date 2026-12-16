@@ -42,6 +42,13 @@ import com.google.android.setupdesign.R as SudR
  */
 class IosSetupChrome : Application.ActivityLifecycleCallbacks {
 
+    /** Comes before the fragments start, so that a dialog that returns has the look as well. */
+    override fun onActivityStarted(activity: Activity) {
+        if (!IosPages.isEnabled(activity)) return
+        activity.window.decorView.findGlifLayout() ?: return
+        activity.theme.applyStyle(R.style.ThemeOverlay_Ios_SetupDialogs, /* force= */ true)
+    }
+
     override fun onActivityResumed(activity: Activity) {
         if (!IosPages.isEnabled(activity)) return
         val layout = activity.window.decorView.findGlifLayout() ?: return
@@ -112,7 +119,8 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
             }
             val isPasscode =
                 layout.findViewById<View>(R.id.ios_passcode_keypad)?.visibility == View.VISIBLE
-            header(isPasscode)
+            // The camera needs the room as well, and is close to the lens then.
+            header(isPasscode || layout.findViewById<View>(R.id.progress_view) != null)
             back()
             footer(isPasscode)
             for (id in LINKS) (layout.findViewById<View>(id) as? Button)?.let(::link)
@@ -124,10 +132,10 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
             }
         }
 
-        private fun header(isPasscode: Boolean) {
+        private fun header(isCompact: Boolean) {
             layout.headerTextView?.let {
                 text(it, label, TITLE_SP, isBold = true)
-                margin(it, top = if (isPasscode) 8 else 14)
+                margin(it, top = if (isCompact) 8 else 14)
             }
             for (id in DESCRIPTIONS) {
                 (layout.findViewById<View>(id) as? TextView)?.let {
@@ -138,9 +146,9 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
             val container = layout.findViewById<View>(SudR.id.sud_layout_icon_container) ?: return
             show(layout.findViewById(SudR.id.sud_layout_animation_icon), false)
             // The dots and the keypad need the room, and say enough.
-            show(icon, !isPasscode)
-            container.visibility = if (isPasscode) View.INVISIBLE else View.VISIBLE
-            val height = if (isPasscode) px(BACK_DP) else ViewGroup.LayoutParams.WRAP_CONTENT
+            show(icon, !isCompact)
+            container.visibility = if (isCompact) View.INVISIBLE else View.VISIBLE
+            val height = if (isCompact) px(BACK_DP) else ViewGroup.LayoutParams.WRAP_CONTENT
             if (container.layoutParams.height != height) {
                 container.layoutParams = container.layoutParams.apply { this.height = height }
             }
@@ -165,7 +173,7 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
             val (glyph, color) =
                 when {
                     "Fingerprint" in name -> R.drawable.ios_glyph_touchid to R.color.ios_icon_pink
-                    "Face" in name -> R.drawable.ic_face_24dp to R.color.ios_icon_green
+                    "Face" in name -> R.drawable.ios_glyph_face to R.color.ios_icon_green
                     "Redaction" in name -> R.drawable.ios_glyph_bell to R.color.ios_icon_red
                     "Reset" in name -> R.drawable.ios_glyph_reset to R.color.ios_icon_gray
                     else -> R.drawable.ios_glyph_lock to R.color.ios_icon_blue
@@ -294,8 +302,6 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
 
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
 
-    override fun onActivityStarted(activity: Activity) = Unit
-
     override fun onActivityPaused(activity: Activity) = Unit
 
     override fun onActivityStopped(activity: Activity) = Unit
@@ -312,7 +318,13 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
                 SudR.id.sud_layout_container,
             )
         val DESCRIPTIONS = intArrayOf(SudR.id.sud_layout_subtitle, SudR.id.sud_layout_description)
-        val LINKS = intArrayOf(R.id.cancelButton, R.id.forgotButton)
+        val LINKS =
+            intArrayOf(
+                R.id.cancelButton,
+                R.id.forgotButton,
+                R.id.accessibility_button,
+                R.id.accessibility_button_expressive,
+            )
         val BOLD: Typeface = Typeface.create("variable-title-large-emphasized", Typeface.BOLD)
         val MEDIUM: Typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
         val REGULAR: Typeface = Typeface.create("variable-body-large", Typeface.NORMAL)

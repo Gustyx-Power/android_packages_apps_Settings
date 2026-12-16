@@ -176,6 +176,10 @@ object IosIcon {
             "lock_pattern_size_4" to Spec(OWN_GLYPH, R.color.ios_icon_indigo),
             "lock_pattern_size_5" to Spec(OWN_GLYPH, R.color.ios_icon_indigo),
             "lock_pattern_size_6" to Spec(OWN_GLYPH, R.color.ios_icon_indigo),
+            "security_settings_face_remove" to
+                Spec(R.drawable.ios_glyph_face, R.color.ios_icon_green),
+            "security_settings_face_enroll" to
+                Spec(R.drawable.ios_glyph_plus, R.color.ios_icon_blue),
             "ios_team_llm" to Spec(R.drawable.ios_glyph_sparkle, R.color.ios_icon_indigo),
             "ios_team_unofficial" to Spec(R.drawable.ios_glyph_legal, R.color.ios_icon_gray),
             "ios_team_aosp" to Spec(R.drawable.ios_glyph_developer, R.color.ios_icon_green),

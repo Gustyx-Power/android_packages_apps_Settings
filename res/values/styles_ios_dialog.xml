@@ -105,6 +105,8 @@
 
     <style name="Ios.AlertButton" parent="@android:style/Widget.DeviceDefault.Button.Borderless">
         <item name="android:background">@drawable/ios_alert_button</item>
+        <!-- On the pages of SetupDesign this is a MaterialButton, which tints the background. -->
+        <item name="backgroundTint">@null</item>
         <item name="android:textColor">@color/ios_alert_button_text</item>
         <item name="android:textSize">17sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
@@ -122,5 +124,11 @@
     <style name="Ios.AlertButton.Primary">
         <item name="android:background">@drawable/ios_alert_button_primary</item>
         <item name="android:textColor">@color/ios_alert_button_primary_text</item>
+    </style>
+
+    <!-- For the pages of SetupDesign, whose themes are shared with the setup wizard. -->
+    <style name="ThemeOverlay.Ios.SetupDialogs" parent="">
+        <item name="alertDialogTheme">@style/Theme.Ios.AlertDialog</item>
+        <item name="android:alertDialogTheme">@style/Theme.Ios.AlertDialog.Platform</item>
     </style>
 </resources>

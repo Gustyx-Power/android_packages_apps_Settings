@@ -39,6 +39,7 @@ import com.android.settings.biometrics.BiometricErrorDialog;
 import com.android.settings.biometrics.BiometricUtils;
 import com.android.settings.biometrics.BiometricsEnrollEnrolling;
 import com.android.settings.biometrics.BiometricsSplitScreenDialog;
+import com.android.settings.ios.IosPages;
 import com.android.settings.slices.CustomSliceRegistry;
 
 import com.google.android.setupcompat.template.FooterBarMixin;
@@ -101,7 +102,8 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
             BiometricsSplitScreenDialog.newInstance(TYPE_FACE, true /*destroyActivity*/)
                     .show(getSupportFragmentManager(), BiometricsSplitScreenDialog.class.getName());
         }
-        setContentView(R.layout.face_enroll_enrolling);
+        setContentView(IosPages.select(this, R.layout.ios_face_enroll_enrolling,
+                R.layout.face_enroll_enrolling));
         setHeaderText(R.string.security_settings_face_enroll_repeat_title);
         mErrorText = findViewById(R.id.error_text);
         mLinearOutSlowInInterpolator = AnimationUtils.loadInterpolator(

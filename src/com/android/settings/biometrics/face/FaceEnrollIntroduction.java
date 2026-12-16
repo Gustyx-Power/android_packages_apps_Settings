@@ -58,6 +58,7 @@ import com.android.settings.biometrics.BiometricEnrollIntroduction;
 import com.android.settings.biometrics.BiometricUtils;
 import com.android.settings.biometrics.MultiBiometricEnrollHelper;
 import com.android.settings.flags.Flags;
+import com.android.settings.ios.IosPages;
 import com.android.settings.password.ChooseLockSettingsHelper;
 import com.android.settings.password.SetupSkipDialog;
 import com.android.settings.utils.SensorPrivacyManagerHelper;
@@ -145,6 +146,11 @@ public class FaceEnrollIntroduction extends BiometricEnrollIntroduction {
         // if we don't wait for it.
         if (isFinishing()) {
             return;
+        }
+
+        if (IosPages.isEnabled(this)) {
+            findViewById(R.id.illustrationImage).setVisibility(View.GONE);
+            findViewById(R.id.ios_face).setVisibility(View.VISIBLE);
         }
 
         // Apply extracted theme color to icons.

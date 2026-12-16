@@ -52,6 +52,17 @@
                 android:src="@drawable/face_enroll_intro_illustration"
                 android:layout_marginBottom="@dimen/face_enroll_intro_illustration_margin_bottom"/>
 
+            <com.android.settings.ios.IosFaceView
+                android:id="@+id/ios_face"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="28dp"
+                android:layout_marginBottom="8dp"
+                android:importantForAccessibility="no"
+                android:tag="look"
+                android:visibility="gone" />
+
         </FrameLayout>
 
         <!-- Contains the extra information text at the bottom -->

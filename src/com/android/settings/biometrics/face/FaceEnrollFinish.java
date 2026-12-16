@@ -22,6 +22,7 @@ import android.view.View;
 
 import com.android.settings.R;
 import com.android.settings.biometrics.BiometricEnrollBase;
+import com.android.settings.ios.IosPages;
 
 import com.google.android.setupcompat.template.FooterBarMixin;
 import com.google.android.setupcompat.template.FooterButton;
@@ -34,7 +35,8 @@ public class FaceEnrollFinish extends BiometricEnrollBase {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.face_enroll_finish);
+        setContentView(IosPages.select(this, R.layout.ios_face_enroll_finish,
+                R.layout.face_enroll_finish));
         setHeaderText(R.string.security_settings_face_enroll_finish_title);
 
         mFooterBarMixin = getLayout().getMixin(FooterBarMixin.class);

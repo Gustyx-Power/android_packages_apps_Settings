@@ -25,6 +25,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import com.android.settings.R;
+import com.android.settings.ios.IosPages;
 
 import com.google.android.material.materialswitch.MaterialSwitch;
 
@@ -46,7 +47,9 @@ public class FaceEnrollAccessibilityToggle extends LinearLayout {
     public FaceEnrollAccessibilityToggle(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
 
-        LayoutInflater.from(context).inflate(R.layout.face_enroll_accessibility_toggle,
+        LayoutInflater.from(context).inflate(
+                IosPages.select(context, R.layout.ios_face_accessibility_toggle,
+                        R.layout.face_enroll_accessibility_toggle),
                 this, true /* attachToRoot */);
 
         final TypedArray a =
