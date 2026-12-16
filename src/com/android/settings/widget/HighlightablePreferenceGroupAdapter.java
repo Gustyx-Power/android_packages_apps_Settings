@@ -49,6 +49,7 @@ import androidx.recyclerview.widget.RecyclerView.ViewHolder;
 
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
+import com.android.settings.ios.IosGroupCorners;
 import com.android.settings.accessibility.AccessibilityUtil;
 import com.android.settings.ios.IosRowBinder;
 import com.android.settingslib.widget.Expandable;
@@ -70,6 +71,7 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
     @VisibleForTesting @DrawableRes final int mHighlightBackgroundRes;
     @VisibleForTesting boolean mHighlightVisible;
 
+    private final IosGroupCorners mGroupCorners = new IosGroupCorners(this);
     private final Context mContext;
     private final PreferenceGroup mRootGroup;
     private final @DrawableRes int mNormalBackgroundRes;
@@ -136,6 +138,19 @@ public class HighlightablePreferenceGroupAdapter extends SettingsPreferenceGroup
         final TypedValue outValue = new TypedValue();
         mNormalBackgroundRes = R.drawable.preference_background;
         mHighlightBackgroundRes = R.drawable.preference_background_highlighted;
+    }
+
+    @Override
+    public void onAttachedToRecyclerView(@NonNull RecyclerView recyclerView) {
+        super.onAttachedToRecyclerView(recyclerView);
+        // Not in the constructor: pages still turn on stable IDs, which an observer forbids.
+        mGroupCorners.attach();
+    }
+
+    @Override
+    public void onDetachedFromRecyclerView(@NonNull RecyclerView recyclerView) {
+        mGroupCorners.detach();
+        super.onDetachedFromRecyclerView(recyclerView);
     }
 
     @Override

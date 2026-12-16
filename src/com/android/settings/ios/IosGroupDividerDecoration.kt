@@ -15,6 +15,7 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceGroupAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.android.settings.R
+import com.android.settings.spa.preference.ComposePreference
 import com.android.settingslib.widget.Expandable
 import com.android.settingslib.widget.GroupSectionDividerMixin
 import com.android.settingslib.widget.SpacePreference
@@ -22,11 +23,11 @@ import com.android.settingslib.widget.SpacePreference
 /**
  * Draws an iOS-style hairline between rows of the same preference group.
  *
- * The line starts at the row title, so it never runs under the icon, and ends at the
- * card's inner edge. Nothing is drawn after the last row of a group, or for items without
- * a card background (footers, illustrations, category headers). It also collapses empty
- * untitled categories, whose 20dp top margin would otherwise double the gap, and separates two
- * cards that follow each other without a category, such as a row added to the screen itself.
+ * The line starts at the row title, so it never runs under the icon, and ends at the card's inner
+ * edge. Nothing is drawn after the last row of a group, or for items without a card background
+ * (footers, illustrations, category headers). It also collapses empty untitled categories, whose
+ * 20dp top margin would otherwise double the gap, and separates two cards that follow each other
+ * without a category, such as a row added to the screen itself.
  */
 class IosGroupDividerDecoration(context: Context) : RecyclerView.ItemDecoration() {
 
@@ -34,8 +35,11 @@ class IosGroupDividerDecoration(context: Context) : RecyclerView.ItemDecoration(
     private val lineHeight =
         context.resources.getDimensionPixelSize(R.dimen.ios_separator_height).coerceAtLeast(1)
     private val endInset: Int =
-        context.obtainStyledAttributes(intArrayOf(android.R.attr.listPreferredItemPaddingEnd))
-            .use { it.getDimensionPixelSize(0, 0) }
+        context.obtainStyledAttributes(intArrayOf(android.R.attr.listPreferredItemPaddingEnd)).use {
+            it.getDimensionPixelSize(0, 0)
+        }
+    private val startInset =
+        endInset + context.resources.getDimensionPixelSize(R.dimen.ios_text_inset)
     private val groupGap = context.resources.getDimensionPixelSize(R.dimen.ios_group_gap)
     private val titleBounds = Rect()
 
@@ -83,9 +87,13 @@ class IosGroupDividerDecoration(context: Context) : RecyclerView.ItemDecoration(
             }
             val item = adapter.getItem(position)
             val nextItem = adapter.getItem(position + 1)
-            if (item == null || nextItem == null ||
-                item is PreferenceCategory || nextItem is PreferenceCategory ||
-                nextItem.parent !== item.parent || child.background == null
+            if (
+                item == null ||
+                    nextItem == null ||
+                    item is PreferenceCategory ||
+                    nextItem is PreferenceCategory ||
+                    nextItem.parent !== item.parent ||
+                    child.background == null
             ) {
                 continue
             }
@@ -95,10 +103,16 @@ class IosGroupDividerDecoration(context: Context) : RecyclerView.ItemDecoration(
             if (next != null && (next.background == null || next.top != child.bottom)) {
                 continue
             }
-            val title = child.findViewById<View>(android.R.id.title) ?: continue
-            if (!title.isShown) continue
-            titleBounds.set(0, 0, title.width, title.height)
-            parent.offsetDescendantRectToMyCoords(title, titleBounds)
+            val title = child.findViewById<View>(android.R.id.title)
+            if (title != null) {
+                if (!title.isShown) continue
+                titleBounds.set(0, 0, title.width, title.height)
+                parent.offsetDescendantRectToMyCoords(title, titleBounds)
+            } else {
+                // A Compose row has no title view. Its text starts at the padding of the card.
+                if (item !is ComposePreference || child.height == 0) continue
+                titleBounds.left = child.left + startInset
+            }
             val bottom = child.bottom + child.translationY
             canvas.drawRect(
                 titleBounds.left.toFloat(),

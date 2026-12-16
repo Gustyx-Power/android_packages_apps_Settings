@@ -45,6 +45,13 @@
         <item name="android:textColor">@color/ios_detail</item>
     </style>
 
+    <!-- Regular, like the rows of the homepage, About and Compose pages. -->
+    <style name="TextAppearance.SettingsLib.PreferenceTitle" parent="@style/TextAppearance.SettingsLib.TitleMedium">
+        <item name="android:fontFamily">variable-body-large</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/settingslib_text_color_primary</item>
+    </style>
+
     <style name="ExpressivePreferenceTextFrameStyle">
         <item name="android:layout_width">@dimen/settingslib_expressive_space_none</item>
         <item name="android:layout_height">wrap_content</item>

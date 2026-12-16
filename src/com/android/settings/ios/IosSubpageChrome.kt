@@ -5,10 +5,22 @@
 
 package com.android.settings.ios
 
+import android.content.res.ColorStateList
 import android.graphics.Rect
+import android.graphics.drawable.InsetDrawable
+import android.graphics.drawable.RippleDrawable
+import android.graphics.drawable.ShapeDrawable
+import android.graphics.drawable.shapes.OvalShape
 import android.view.View
+import android.view.ViewGroup
+import android.widget.ActionMenuView
+import android.widget.ImageView
+import android.widget.TextView
+import android.widget.Toolbar
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.graphics.ColorUtils
+import androidx.core.view.children
+import androidx.core.view.setPadding
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.preference.PreferenceCategory
@@ -27,6 +39,13 @@ object IosSubpageChrome {
     /** Distance over which the bar title fades in after the header title has left the list. */
     private const val FADE_DP = 16
 
+    // A glass circle of 44dp inside a touch target of 48dp, as far from the edge as the back
+    // button.
+    private const val BUTTON_DP = 48
+    private const val BUTTON_INSET_DP = 2
+    private const val BUTTON_PADDING_DP = 12
+    private const val EDGE_DP = 16
+
     /** Keeps the bar collapsed. Dragging the list down at the top no longer expands the title. */
     @JvmStatic
     fun pinTitle(appBar: AppBarLayout?) {
@@ -34,6 +53,51 @@ object IosSubpageChrome {
         params.behavior = PinnedBehavior()
         appBar.setExpanded(/* expanded= */ false, /* animate= */ false)
     }
+
+    /**
+     * Puts the icon buttons of the options menu on glass, like the back button. Pages add their
+     * items in many ways and at any time, so this looks at what the toolbar shows after a layout.
+     */
+    @JvmStatic
+    fun glassActions(toolbar: Toolbar) {
+        val density = toolbar.resources.displayMetrics.density
+        fun px(dp: Int) = (dp * density).roundToInt()
+        toolbar.overflowIcon =
+            toolbar.context.getDrawable(R.drawable.ios_bar_more)?.mutate()?.apply {
+                setTint(toolbar.context.getColor(R.color.ios_label))
+            }
+        fun update() {
+            val menu = toolbar.children.firstOrNull { it is ActionMenuView } as? ViewGroup ?: return
+            val buttons = menu.children.filter(::isIconButton).toList()
+            for (button in buttons) {
+                if (button.background is InsetDrawable) continue
+                val glass = toolbar.context.getDrawable(R.drawable.ios_glass_circle)
+                button.background = InsetDrawable(glass, px(BUTTON_INSET_DP))
+                button.foreground =
+                    RippleDrawable(
+                        ColorStateList.valueOf(toolbar.context.getColor(R.color.ios_separator)),
+                        null,
+                        InsetDrawable(ShapeDrawable(OvalShape()), px(BUTTON_INSET_DP)),
+                    )
+                button.minimumWidth = px(BUTTON_DP)
+                button.minimumHeight = px(BUTTON_DP)
+                button.setPadding(px(BUTTON_PADDING_DP))
+            }
+            // Action views of our own bring their distance to the edge with them.
+            val end =
+                if (menu.children.lastOrNull() in buttons) px(EDGE_DP - BUTTON_INSET_DP) else 0
+            if (menu.paddingEnd != end) menu.setPaddingRelative(0, 0, end, 0)
+        }
+        // Not during the layout itself, which would ignore the new sizes.
+        toolbar.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> toolbar.post(::update) }
+    }
+
+    /** The overflow button, or a menu item that shows an icon without a text. */
+    private fun isIconButton(view: View): Boolean =
+        view is ImageView ||
+            (view is TextView &&
+                view.text.isNullOrEmpty() &&
+                view.compoundDrawables.any { it != null })
 
     /** Sets up the bar title for the page that [fragment] shows. */
     @JvmStatic

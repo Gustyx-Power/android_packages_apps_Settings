@@ -16,22 +16,21 @@
   -->
 
 <!-- iOS style: overrides the SettingsLib layout of the same name with the liquid glass
-     switch. Otherwise identical. -->
+     switch, as a card row that lines up with the rows below it. -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_height="wrap_content"
     android:layout_width="match_parent"
-    android:minHeight="?android:attr/listPreferredItemHeight"
-    android:paddingVertical="@dimen/settingslib_expressive_space_small1"
+    android:paddingVertical="10dp"
     android:orientation="vertical">
 
     <LinearLayout
         android:id="@+id/frame"
-        android:minHeight="@dimen/settingslib_expressive_space_large3"
+        android:minHeight="52dp"
         android:layout_height="wrap_content"
         android:layout_width="match_parent"
-        android:paddingStart="@dimen/settingslib_expressive_space_medium1"
-        android:paddingEnd="@dimen/settingslib_expressive_space_small3"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
         android:background="@drawable/settingslib_expressive_switch_bar_bg">
 
         <RelativeLayout
@@ -39,7 +38,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center_vertical"
             android:layout_marginEnd="@dimen/settingslib_expressive_space_extrasmall4"
-            android:layout_marginVertical="@dimen/settingslib_expressive_space_small1"
+            android:layout_marginVertical="12dp"
             android:layout_weight="1">
 
             <TextView
@@ -49,7 +48,9 @@
                 android:layout_gravity="start"
                 android:ellipsize="end"
                 android:textAlignment="viewStart"
-                android:textAppearance="@style/TextAppearance.SettingsLib.TitleMedium.Emphasized"
+                android:fontFamily="variable-body-large"
+                android:textAppearance="@style/TextAppearance.SettingsLib.TitleMedium"
+                android:textSize="17sp"
                 android:textColor="@color/settingslib_expressive_color_main_switch_text" />
 
             <TextView

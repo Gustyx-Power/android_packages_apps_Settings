@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- iOS style: overrides the SettingsLib layout of the same name with a hair line. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/two_target_divider"
+    android:filterTouchesWhenObscured="false"
+    style="?expressiveTwoTargetDividerStyle">
+
+    <ImageView
+        style="?expressiveTwoTargetDividerImageViewStyle"
+        android:importantForAccessibility="no" />
+
+    <View
+        android:layout_width="1px"
+        android:layout_height="28dp"
+        android:background="@color/ios_separator" />
+</LinearLayout>

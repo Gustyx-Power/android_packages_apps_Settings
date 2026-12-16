@@ -157,6 +157,9 @@ public class SettingsBaseActivity extends FragmentActivity implements CategoryHa
             return;
         }
         setActionBar(toolbar);
+        if (SettingsThemeHelper.isExpressiveTheme(getApplicationContext())) {
+            IosSubpageChrome.glassActions(toolbar); // iOS style: round glass buttons
+        }
 
         getToolbarDelegate().initToolbarButtonsContainer(findViewById(
                 com.android.settingslib.collapsingtoolbar.R.id.toolbar_buttons_container));
