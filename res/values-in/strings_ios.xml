@@ -108,4 +108,32 @@
     <string name="ios_crop_choose">Pilih</string>
     <string name="ios_crop_photo">Foto. Seret untuk menggeser, cubit atau ketuk dua kali untuk memperbesar.</string>
     <string name="ios_crop_failed">Foto ini tidak dapat dibuka.</string>
+
+    <string name="ios_screen_time_title">Waktu Pemakaian</string>
+    <string name="ios_screen_time_intro">Lihat berapa lama Anda memakai ponsel dan atur batas bila diperlukan. Orang tua juga bisa mengatur ponsel anak.</string>
+    <string name="ios_screen_time_average">Rata-rata Harian</string>
+    <string name="ios_screen_time_average_short">rerata</string>
+    <string name="ios_screen_time_loading">Menghitung…</string>
+    <string name="ios_screen_time_empty">Belum ada catatan</string>
+    <string name="ios_screen_time_day">%1$s, %2$s</string>
+    <string name="ios_screen_time_no_record">tanpa catatan</string>
+    <string name="ios_screen_time_apps">Aktivitas Aplikasi</string>
+    <string name="ios_screen_time_week">7 Hari Terakhir</string>
+    <string name="ios_screen_time_most_used">Paling Sering Digunakan</string>
+    <string name="ios_screen_time_limits">Batas &amp; Pembatasan</string>
+    <string name="ios_screen_time_timers">Batas Aplikasi</string>
+    <string name="ios_screen_time_timers_summary">Atur waktu harian untuk tiap aplikasi</string>
+    <string name="ios_screen_time_bedtime">Waktu Istirahat</string>
+    <string name="ios_screen_time_bedtime_summary">Heningkan ponsel di malam hari</string>
+    <string name="ios_screen_time_focus">Mode Fokus</string>
+    <string name="ios_screen_time_focus_summary">Jeda aplikasi yang mengganggu</string>
+    <string name="ios_screen_time_parents">Kontrol Orang Tua</string>
+    <string name="ios_screen_time_parents_summary">Batasi aplikasi dan konten untuk anak</string>
+    <string name="ios_screen_time_wellbeing">Digital Wellbeing</string>
+    <string name="ios_screen_time_wellbeing_summary">Pembukaan kunci, notifikasi, dan lainnya</string>
+    <string name="ios_screen_time_note">Layar utama tidak dihitung. Hari sebelum catatan pertama tidak masuk rata-rata.</string>
+    <string name="ios_screen_time_hours_minutes">%1$d j %2$d m</string>
+    <string name="ios_screen_time_hours">%1$d j</string>
+    <string name="ios_screen_time_minutes">%1$d m</string>
+    <string name="ios_screen_time_seconds">%1$d d</string>
 </resources>

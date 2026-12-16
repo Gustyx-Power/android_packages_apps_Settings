@@ -50,6 +50,8 @@ import com.android.settings.activityembedding.ActivityEmbeddingUtils;
 import com.android.settings.core.RoundCornerPreferenceAdapter;
 import com.android.settings.core.SubSettingLauncher;
 import com.android.settings.dashboard.DashboardFragment;
+import com.android.settings.ios.IosIcon;
+import com.android.settings.ios.IosPages;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settings.support.SupportPreferenceController;
@@ -329,6 +331,16 @@ public class TopLevelSettings extends DashboardFragment implements SplitLayoutLi
         if (mHighlightMixin != null) {
             mHighlightMixin.setHighlightMenuKey(menuKey, scrollNeeded);
         }
+    }
+
+    @Override
+    protected boolean displayTile(Tile tile) {
+        // iOS style: the Screen Time page has a row for Digital Wellbeing.
+        if (tile.hasKey() && IosIcon.WELLBEING_TILE.equals(tile.getKey(getContext()))
+                && IosPages.isEnabled(getContext())) {
+            return false;
+        }
+        return super.displayTile(tile);
     }
 
     @Override

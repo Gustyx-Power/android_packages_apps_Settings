@@ -190,6 +190,14 @@
             settings:useAdminDisabledSummary="true"
             settings:highlightableMenuKey="@string/menu_key_priority_modes"
             settings:controller="com.android.settings.notification.modes.ZenModesLinkPreferenceController"/>
+
+        <com.android.settings.widget.HomepagePreference
+            android:fragment="com.android.settings.ios.IosScreenTimeFragment"
+            android:icon="@drawable/ios_glyph_hourglass"
+            android:key="top_level_ios_screen_time"
+            android:order="-20"
+            android:title="@string/ios_screen_time_title"
+            settings:highlightableMenuKey="@string/menu_key_apps"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <com.android.settingslib.widget.UntitledPreferenceCategory

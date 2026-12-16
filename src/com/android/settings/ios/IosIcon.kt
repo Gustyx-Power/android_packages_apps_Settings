@@ -52,6 +52,10 @@ object IosIcon {
             "top_level_notifications" to Spec(R.drawable.ios_glyph_bell, R.color.ios_icon_red),
             "top_level_sound" to Spec(R.drawable.ios_glyph_sound, R.color.ios_icon_pink),
             "top_level_priority_modes" to Spec(R.drawable.ios_glyph_moon, R.color.ios_icon_indigo),
+            "top_level_ios_screen_time" to
+                Spec(R.drawable.ios_glyph_hourglass, R.color.ios_icon_indigo),
+            "ios_screen_time_header" to
+                Spec(R.drawable.ios_glyph_hourglass, R.color.ios_icon_indigo),
             "top_level_apps" to Spec(R.drawable.ios_glyph_apps, R.color.ios_icon_purple),
             "top_level_storage" to Spec(R.drawable.ios_glyph_storage, R.color.ios_icon_gray),
             "top_level_safety_center" to Spec(R.drawable.ios_glyph_safety, R.color.ios_icon_blue),
@@ -134,7 +138,18 @@ object IosIcon {
                 Spec(R.drawable.ios_glyph_moon, R.color.ios_icon_indigo),
             "disable_window_blurs" to Spec(R.drawable.ios_glyph_display, R.color.ios_icon_blue),
             "animator_duration_scale" to Spec(R.drawable.ios_glyph_motion, R.color.ios_icon_green),
+            "ios_screen_time_timers" to
+                Spec(R.drawable.ios_glyph_hourglass, R.color.ios_icon_orange),
+            "ios_screen_time_bedtime" to Spec(R.drawable.ios_glyph_moon, R.color.ios_icon_indigo),
+            "ios_screen_time_focus" to Spec(R.drawable.ios_glyph_privacy, R.color.ios_icon_purple),
+            "ios_screen_time_parents" to
+                Spec(R.drawable.ios_glyph_supervision, R.color.ios_icon_blue),
+            "ios_screen_time_wellbeing" to
+                Spec(R.drawable.ios_glyph_wellbeing, R.color.ios_icon_green),
         )
+
+    /** The homepage tile of Digital Wellbeing, which [IosScreenTimeFragment] replaces. */
+    const val WELLBEING_TILE = "top_level_wellbeing"
 
     /** Shows the signal strength, so its own icon is drawn on the tile. */
     private const val INTERNET = "internet_settings"

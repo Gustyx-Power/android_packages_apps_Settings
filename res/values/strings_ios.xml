@@ -150,4 +150,51 @@
     <string name="ios_crop_choose">Choose</string>
     <string name="ios_crop_photo">Photo. Drag to move it, pinch or double-tap to zoom.</string>
     <string name="ios_crop_failed">This photo could not be opened.</string>
+
+    <!-- Title of the page about the time spent in apps -->
+    <string name="ios_screen_time_title">Screen Time</string>
+    <!-- Below the title of Screen Time -->
+    <string name="ios_screen_time_intro">See how long you use your phone and set limits when you need them. Parents can also manage a child\'s phone.</string>
+    <!-- Label above the average time per day -->
+    <string name="ios_screen_time_average">Daily Average</string>
+    <!-- Marks the line of the average in a chart. [CHAR LIMIT=8] -->
+    <string name="ios_screen_time_average_short">avg</string>
+    <!-- While the usage is being read -->
+    <string name="ios_screen_time_loading">Calculating…</string>
+    <!-- No usage has been recorded yet -->
+    <string name="ios_screen_time_empty">No record yet</string>
+    <!-- Spoken for one bar of the chart: weekday, time -->
+    <string name="ios_screen_time_day">%1$s, %2$s</string>
+    <!-- Spoken for a day without a record -->
+    <string name="ios_screen_time_no_record">no record</string>
+    <!-- Title of the page with the time per app -->
+    <string name="ios_screen_time_apps">App Activity</string>
+    <!-- Label of the sum of the week -->
+    <string name="ios_screen_time_week">Last 7 Days</string>
+    <!-- Above the list of apps, most used first -->
+    <string name="ios_screen_time_most_used">Most Used</string>
+    <!-- Above the rows that limit the use -->
+    <string name="ios_screen_time_limits">Limits &amp; Restrictions</string>
+    <!-- Opens the timers of the apps -->
+    <string name="ios_screen_time_timers">App Limits</string>
+    <string name="ios_screen_time_timers_summary">Set a daily time for each app</string>
+    <!-- Opens the bedtime schedule -->
+    <string name="ios_screen_time_bedtime">Downtime</string>
+    <string name="ios_screen_time_bedtime_summary">Silence the phone at night</string>
+    <!-- Opens the mode that pauses distracting apps -->
+    <string name="ios_screen_time_focus">Focus Mode</string>
+    <string name="ios_screen_time_focus_summary">Pause distracting apps</string>
+    <!-- Opens parental controls -->
+    <string name="ios_screen_time_parents">Parental Controls</string>
+    <string name="ios_screen_time_parents_summary">Limit apps and content for a child</string>
+    <!-- Opens the app Digital Wellbeing. Do not translate the name -->
+    <string name="ios_screen_time_wellbeing">Digital Wellbeing</string>
+    <string name="ios_screen_time_wellbeing_summary">Unlocks, notifications and more</string>
+    <!-- Note below the rows -->
+    <string name="ios_screen_time_note">The home screen is not counted. Days before the first record are not part of the average.</string>
+    <!-- Short durations: hours and minutes, hours, minutes, seconds. [CHAR LIMIT=8] -->
+    <string name="ios_screen_time_hours_minutes">%1$dh %2$dm</string>
+    <string name="ios_screen_time_hours">%1$dh</string>
+    <string name="ios_screen_time_minutes">%1$dm</string>
+    <string name="ios_screen_time_seconds">%1$ds</string>
 </resources>

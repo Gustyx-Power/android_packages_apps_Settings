@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="ios_screen_time_apps_screen"
+    android:title="@string/ios_screen_time_apps">
+    <com.android.settingslib.widget.UntitledPreferenceCategory android:key="ios_screen_time_chart_card">
+        <com.android.settings.ios.IosScreenTimePreference
+            android:key="ios_screen_time_days"
+            android:selectable="false"
+            android:title="@string/ios_screen_time_apps"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <PreferenceCategory
+        android:key="ios_screen_time_apps"
+        android:title="@string/ios_screen_time_most_used"
+        settings:isPreferenceVisible="false" />
+</PreferenceScreen>

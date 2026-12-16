@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
+    android:key="ios_screen_time_screen"
+    android:title="@string/ios_screen_time_title">
+    <com.android.settingslib.widget.UntitledPreferenceCategory android:key="ios_screen_time_main">
+        <com.android.settings.ios.IosCardHeaderPreference
+            android:key="ios_screen_time_header"
+            android:icon="@drawable/ios_glyph_hourglass"
+            android:title="@string/ios_screen_time_title"
+            android:summary="@string/ios_screen_time_intro"
+            settings:searchable="false" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <com.android.settingslib.widget.UntitledPreferenceCategory android:key="ios_screen_time_usage">
+        <com.android.settings.ios.IosScreenTimePreference
+            android:key="ios_screen_time_week"
+            android:fragment="com.android.settings.ios.IosScreenTimeAppsFragment"
+            android:title="@string/ios_screen_time_apps" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <PreferenceCategory
+        android:key="ios_screen_time_limits"
+        android:title="@string/ios_screen_time_limits">
+        <Preference
+            android:key="ios_screen_time_timers"
+            android:icon="@drawable/ios_glyph_hourglass"
+            android:title="@string/ios_screen_time_timers"
+            android:summary="@string/ios_screen_time_timers_summary"
+            settings:isPreferenceVisible="false" />
+        <Preference
+            android:key="ios_screen_time_bedtime"
+            android:icon="@drawable/ios_glyph_moon"
+            android:title="@string/ios_screen_time_bedtime"
+            android:summary="@string/ios_screen_time_bedtime_summary"
+            settings:isPreferenceVisible="false" />
+        <Preference
+            android:key="ios_screen_time_focus"
+            android:icon="@drawable/ios_glyph_privacy"
+            android:title="@string/ios_screen_time_focus"
+            android:summary="@string/ios_screen_time_focus_summary"
+            settings:isPreferenceVisible="false" />
+        <Preference
+            android:key="ios_screen_time_parents"
+            android:icon="@drawable/ios_glyph_supervision"
+            android:title="@string/ios_screen_time_parents"
+            android:summary="@string/ios_screen_time_parents_summary"
+            settings:isPreferenceVisible="false" />
+        <Preference
+            android:key="ios_screen_time_wellbeing"
+            android:icon="@drawable/ios_glyph_wellbeing"
+            android:title="@string/ios_screen_time_wellbeing"
+            android:summary="@string/ios_screen_time_wellbeing_summary"
+            settings:isPreferenceVisible="false" />
+    </PreferenceCategory>
+    <com.android.settings.ios.IosNotePreference
+        android:key="ios_screen_time_note"
+        android:title="@string/ios_screen_time_note"
+        settings:searchable="false" />
+</PreferenceScreen>
