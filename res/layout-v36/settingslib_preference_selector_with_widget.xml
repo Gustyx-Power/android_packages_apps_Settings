@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- iOS style: overrides the SettingsLib layout of the same name. The choice is marked by a check
+     at the end of the row instead of a circle in front of it. -->
+<com.android.settingslib.widget.DrawableStateLinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:theme="?expressiveSelectorWithWidgetPreferenceTheme"
+    style="?expressiveSelectorWithWidgetPreferenceRootLayoutStyle">
+
+    <include layout="@layout/settingslib_expressive_preference_icon_frame" />
+
+    <LinearLayout style="?expressiveSelectorWithWidgetPreferenceTextContainerStyle">
+
+        <TextView
+            android:id="@android:id/title"
+            style="?expressiveSelectorWithWidgetPreferenceTitleStyle" />
+
+        <LinearLayout
+            android:id="@+id/summary_container"
+            style="?expressiveSelectorWithWidgetPreferenceSummaryContainerStyle">
+
+            <TextView
+                android:id="@android:id/summary"
+                style="?expressiveSelectorWithWidgetPreferenceSummaryStyle" />
+
+            <TextView
+                android:id="@+id/appendix"
+                style="?expressiveSelectorWithWidgetPreferenceAppendixStyle" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@android:id/widget_frame"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_marginStart="12dp"
+        android:gravity="center"
+        android:orientation="vertical" />
+
+    <LinearLayout
+        android:id="@+id/selector_extra_widget_container"
+        style="?expressiveSelectorWithWidgetPreferenceExtraWidgetContainerStyle">
+
+        <include layout="@layout/settingslib_expressive_two_target_divider" />
+
+        <ImageView
+            android:id="@+id/selector_extra_widget"
+            style="?expressiveSelectorWithWidgetPreferenceExtraWidgetImageStyle" />
+    </LinearLayout>
+</com.android.settingslib.widget.DrawableStateLinearLayout>
