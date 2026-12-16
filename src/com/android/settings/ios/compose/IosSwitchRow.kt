@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
@@ -39,9 +40,11 @@ import com.android.settingslib.spa.widget.preference.SwitchPreferenceModel
  *
  * The whole row is one toggle that reports its state, and changes are logged as before. Rows that
  * search can highlight keep the SettingsLib widget, because the highlight is internal to it.
+ *
+ * @param drawCard false for a row inside a View page, where the list already draws the card.
  */
 @Composable
-fun IosSwitchRow(model: SwitchPreferenceModel) {
+fun IosSwitchRow(model: SwitchPreferenceModel, drawCard: Boolean = true) {
     // Null until the value has loaded: the row shows "off" but cannot be toggled yet.
     val checked = model.checked()
     val changeable = model.changeable()
@@ -61,7 +64,7 @@ fun IosSwitchRow(model: SwitchPreferenceModel) {
     Row(
         modifier =
             Modifier.fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surface)
+                .background(if (drawCard) MaterialTheme.colorScheme.surface else Color.Transparent)
                 .then(toggle)
                 .padding(horizontal = 16.dp, vertical = 10.dp)
                 .heightIn(min = 52.dp)

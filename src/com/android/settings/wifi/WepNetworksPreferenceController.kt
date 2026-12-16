@@ -27,11 +27,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
+import com.android.settings.ios.compose.IosSwitchRow
 import com.android.settings.spa.preference.ComposePreferenceController
 import com.android.settingslib.spa.framework.compose.OverridableFlow
 import com.android.settingslib.spa.widget.dialog.AlertDialogButton
 import com.android.settingslib.spa.widget.dialog.SettingsAlertDialogWithIcon
-import com.android.settingslib.spa.widget.preference.SwitchPreference
 import com.android.settingslib.spa.widget.preference.SwitchPreferenceModel
 import com.android.wifi.flags.Flags
 import com.android.wifitrackerlib.WifiEntry
@@ -60,7 +60,7 @@ class WepNetworksPreferenceController(context: Context, preferenceKey: String) :
 
         var openDialog by rememberSaveable { mutableStateOf(false) }
 
-        SwitchPreference(
+        IosSwitchRow(
             object : SwitchPreferenceModel {
                 override val title = stringResource(R.string.wifi_allow_wep_networks)
                 override val summary = { getSummary(isWepSupported) }
@@ -85,7 +85,8 @@ class WepNetworksPreferenceController(context: Context, preferenceKey: String) :
                         wepAllowedFlow.override(newChecked)
                     }
                 }
-            }
+            },
+            drawCard = false,
         )
 
         if (openDialog) {
