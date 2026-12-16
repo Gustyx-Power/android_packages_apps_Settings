@@ -12,6 +12,7 @@ import android.text.style.ClickableSpan
 import android.util.AttributeSet
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.view.isVisible
 import androidx.preference.DialogPreference
@@ -59,6 +60,9 @@ object IosRowBinder {
             title?.setTextColor(title.context.getColor(R.color.ios_detail))
             title?.textSize = INTRO_TEXT_SP
             return
+        }
+        (holder.findViewById(android.R.id.icon) as? ImageView)?.let {
+            IosIcon.bindRow(it, preference)
         }
         val valueView = holder.findViewById(R.id.ios_row_value) as? TextView ?: return
         val chevron = holder.findViewById(R.id.ios_row_chevron) ?: return
