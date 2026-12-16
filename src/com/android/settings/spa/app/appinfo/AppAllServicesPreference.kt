@@ -31,7 +31,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
-import com.android.settingslib.spa.widget.preference.Preference
+import com.android.settings.ios.compose.IosPreference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spaprivileged.model.app.resolveActionForApp
 import com.android.settingslib.spaprivileged.model.app.userHandle
@@ -56,7 +56,7 @@ fun AppAllServicesPreference(app: ApplicationInfo) {
     val summary by presenter.summaryFlow.collectAsStateWithLifecycle(
         initialValue = stringResource(R.string.summary_placeholder),
     )
-    Preference(object : PreferenceModel {
+    IosPreference(object : PreferenceModel {
         override val title = stringResource(R.string.app_info_all_services_label)
         override val summary = { summary }
         override val onClick = presenter::startActivity

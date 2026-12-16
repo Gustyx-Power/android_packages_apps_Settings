@@ -30,7 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.liveData
 import com.android.settings.R
-import com.android.settingslib.spa.widget.preference.Preference
+import com.android.settings.ios.compose.IosPreference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spaprivileged.framework.common.userManager
 import com.android.settingslib.spaprivileged.model.app.userHandle
@@ -61,7 +61,7 @@ fun DefaultAppShortcutPreference(shortcut: DefaultAppShortcut, app: ApplicationI
     val summary by presenter.summaryFlow.collectAsStateWithLifecycle(
         initialValue = stringResource(R.string.summary_placeholder),
     )
-    Preference(object : PreferenceModel {
+    IosPreference(object : PreferenceModel {
         override val title = stringResource(shortcut.titleResId)
         override val summary = { summary }
         override val onClick = presenter::startActivity

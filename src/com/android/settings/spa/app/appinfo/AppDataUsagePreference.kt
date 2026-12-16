@@ -35,7 +35,7 @@ import com.android.settings.datausage.lib.IAppDataUsageSummaryRepository
 import com.android.settings.datausage.lib.INetworkTemplates
 import com.android.settings.datausage.lib.NetworkTemplates
 import com.android.settings.datausage.lib.NetworkTemplates.getTitleResId
-import com.android.settingslib.spa.widget.preference.Preference
+import com.android.settings.ios.compose.IosPreference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spaprivileged.model.app.hasFlag
 import kotlinx.coroutines.CoroutineScope
@@ -67,7 +67,7 @@ fun AppDataUsagePreference(
     val summary by presenter.summaryFlow.collectAsStateWithLifecycle(
         initialValue = stringResource(R.string.computing_size),
     )
-    Preference(object : PreferenceModel {
+    IosPreference(object : PreferenceModel {
         override val title = stringResource(
             presenter.titleResIdFlow.collectAsStateWithLifecycle(
                 initialValue = R.string.summary_placeholder,

@@ -35,8 +35,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
 import com.android.settings.Utils
+import com.android.settings.ios.compose.IosPreference
 import com.android.settingslib.spa.framework.theme.SettingsDimension
-import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spaprivileged.framework.common.asUser
 import com.android.settingslib.spaprivileged.model.app.userHandle
@@ -56,7 +56,7 @@ fun InstantAppDomainsPreference(app: ApplicationInfo) {
     val summary by presenter.summaryFlow.collectAsStateWithLifecycle(
         initialValue = stringResource(R.string.summary_placeholder),
     )
-    Preference(object : PreferenceModel {
+    IosPreference(object : PreferenceModel {
         override val title = stringResource(R.string.app_launch_supported_domain_urls_title)
         override val summary = { summary }
         override val onClick = { openDialog = true }

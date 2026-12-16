@@ -30,8 +30,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
 import com.android.settings.Utils
 import com.android.settings.applications.AppStoreUtil
+import com.android.settings.ios.compose.IosPreference
 import com.android.settingslib.applications.AppUtils
-import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spaprivileged.framework.common.asUser
 import com.android.settingslib.spaprivileged.model.app.userHandle
@@ -57,7 +57,7 @@ fun AppInstallerInfoPreference(app: ApplicationInfo) {
     )
 
     val enabled by presenter.enabledFlow.collectAsStateWithLifecycle(initialValue = false)
-    Preference(object : PreferenceModel {
+    IosPreference(object : PreferenceModel {
         override val title = stringResource(R.string.app_install_details_title)
         override val summary = { summary }
         override val enabled = { enabled }

@@ -33,8 +33,8 @@ import com.android.settings.Settings
 import com.android.settings.applications.AppInfoBase
 import com.android.settings.applications.AppLocaleUtil
 import com.android.settings.applications.appinfo.AppLocaleDetails
+import com.android.settings.ios.compose.IosPreference
 import com.android.settings.localepicker.AppLocalePickerActivity
-import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spaprivileged.model.app.userHandle
 import com.android.settingslib.spaprivileged.model.app.userId
@@ -52,7 +52,7 @@ fun AppLocalePreference(app: ApplicationInfo) {
     val summary by presenter.summaryFlow.collectAsStateWithLifecycle(
         initialValue = stringResource(R.string.summary_placeholder),
     )
-    Preference(object : PreferenceModel {
+    IosPreference(object : PreferenceModel {
         override val title = stringResource(R.string.app_locale_preference_title)
         override val summary = { summary }
         override val onClick = presenter::startActivity

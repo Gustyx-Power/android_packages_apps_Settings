@@ -38,6 +38,7 @@ import com.android.settings.applications.AppInfoBase
 import com.android.settings.applications.appinfo.AppInfoDashboardFragment
 import com.android.settings.flags.Flags
 import com.android.settings.ios.compose.IosCategory
+import com.android.settings.ios.compose.IosPermissionEntry
 import com.android.settings.ios.compose.IosRegularScaffold
 import com.android.settings.personalcontext.PersonalContextAppPreference
 import com.android.settings.spa.SpaActivity.Companion.startSpaActivity
@@ -207,15 +208,15 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
                 ComputerControlAutomationAppListProvider.InfoPageEntryItem(app)
             }
             UserAspectRatioAppPreference(app)
-            DisplayOverOtherAppsAppListProvider.InfoPageEntryItem(app)
-            ModifySystemSettingsAppListProvider.InfoPageEntryItem(app)
-            PictureInPictureListProvider.InfoPageEntryItem(app)
-            InstallUnknownAppsListProvider.InfoPageEntryItem(app)
+            IosPermissionEntry(DisplayOverOtherAppsAppListProvider, app)
+            IosPermissionEntry(ModifySystemSettingsAppListProvider, app)
+            IosPermissionEntry(PictureInPictureListProvider, app)
+            IosPermissionEntry(InstallUnknownAppsListProvider, app)
             InteractAcrossProfilesDetailsPreference(app)
-            AlarmsAndRemindersAppListProvider.InfoPageEntryItem(app)
-            WriteSystemPreferencesAppListProvider.InfoPageEntryItem(app)
+            IosPermissionEntry(AlarmsAndRemindersAppListProvider, app)
+            IosPermissionEntry(WriteSystemPreferencesAppListProvider, app)
             Enable16KbAppCompatPreference(app, packageInfoPresenter)
-            UsageDataAppListProvider.InfoPageEntryItem(app)
+            IosPermissionEntry(UsageDataAppListProvider, app)
         }
 
         IosCategory(title = stringResource(R.string.app_install_details_group_title)) {

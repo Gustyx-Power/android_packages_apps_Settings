@@ -23,6 +23,7 @@ import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.compose.navigator
 import com.android.settingslib.spa.framework.compose.rememberContext
 import com.android.settingslib.spa.framework.util.filterItem
+import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spa.widget.preference.SwitchPreferenceModel
 import com.android.settingslib.spa.widget.ui.AnnotatedText
 import com.android.settingslib.spa.widget.ui.Footer
@@ -162,6 +163,33 @@ private class PermissionListModel<T : AppRecord>(
     }
 }
 
+/** The row on App info that opens one special access page, if the app can have that access. */
+@Composable
+fun IosPermissionEntry(provider: TogglePermissionAppListProvider, app: ApplicationInfo) {
+    PermissionEntry(provider, rememberContext(provider::createModel), app)
+}
+
+@Composable
+private fun <T : AppRecord> PermissionEntry(
+    provider: TogglePermissionAppListProvider,
+    model: TogglePermissionAppListModel<T>,
+    app: ApplicationInfo,
+) {
+    val record = remember(app) { model.transformItem(app) }
+    if (!remember(record) { model.isChangeableWithSystemUidCheck(record) }) return
+    val context = LocalContext.current
+    val route = provider.getAppInfoRoutePrefix()
+    val listModel = remember(model) { PermissionListModel(context, model, route) }
+    val entrySummary = listModel.getSummary(0, record)
+    IosPreference(
+        object : PreferenceModel {
+            override val title = stringResource(model.pageTitleResId)
+            override val summary = entrySummary
+            override val onClick = navigator("$route/${app.toRoute()}")
+        }
+    )
+}
+
 /** What the second line of a restricted app says, in the order SettingsLib checks it. */
 private sealed interface PermissionBlock {
     data object None : PermissionBlock
@@ -265,9 +293,27 @@ private fun <T : AppRecord> PermissionSwitch(
             override val onCheckedChange: (Boolean) -> Unit = { model.setAllowed(record, it) }
         }
     val restrictions = model.getRestrictions(userId, app.packageName, isAllowed())
+    val context = LocalContext.current
+    // Changes of the switch change the restrictions too, so remember what a result belongs to.
+    val checkedBlock by
+        produceState<Pair<Restrictions, PermissionBlock>?>(initialValue = null, restrictions) {
+            value =
+                withContext(Dispatchers.IO) {
+                    restrictions to PermissionBlock.of(context, restrictions)
+                }
+        }
+    val block = checkedBlock?.second ?: return
     IosCategory {
-        if (restrictions.isEmpty()) {
-            IosSwitchRow(switch, drawCard = false)
+        if (block == PermissionBlock.None) {
+            IosSwitchRow(
+                object : SwitchPreferenceModel by switch {
+                    override val onCheckedChange: (Boolean) -> Unit = {
+                        // Ignore a tap that arrives before the new restrictions are known.
+                        if (checkedBlock?.first == restrictions) switch.onCheckedChange?.invoke(it)
+                    }
+                },
+                drawCard = false,
+            )
         } else {
             // Explains who blocks the switch when it is tapped.
             RestrictedSwitchPreference(

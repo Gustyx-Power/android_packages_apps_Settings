@@ -29,8 +29,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
+import com.android.settings.ios.compose.IosPreference
 import com.android.settings.overlay.FeatureFactory.Companion.featureFactory
-import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spaprivileged.framework.compose.placeholder
 import com.android.settingslib.spaprivileged.model.app.hasFlag
@@ -48,7 +48,7 @@ fun AppTimeSpentPreference(app: ApplicationInfo) {
     if (!isAvailable) return
 
     val summary by presenter.summaryFlow.collectAsStateWithLifecycle(initialValue = placeholder())
-    Preference(
+    IosPreference(
         object : PreferenceModel {
             override val title = stringResource(R.string.time_spent_in_app_pref_title)
             override val summary = { summary }

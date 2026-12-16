@@ -27,7 +27,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
 import com.android.settings.appfunctions.AppFunctionAccessUtil
 import com.android.settings.appfunctions.AppFunctionManagerWrapperImpl
-import com.android.settingslib.spa.widget.preference.Preference
+import com.android.settings.ios.compose.IosPreference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spaprivileged.model.app.userHandle
 import kotlinx.coroutines.Dispatchers
@@ -51,7 +51,7 @@ fun ManageAgentAppFunctionAccessPreference(app: ApplicationInfo) {
     if (!isAvailable.value) return
 
     val summary = stringResource(R.string.manage_agent_app_function_access_settings_summary)
-    Preference(
+    IosPreference(
         object : PreferenceModel {
             override val title =
                 stringResource(R.string.manage_agent_app_function_access_settings_title)

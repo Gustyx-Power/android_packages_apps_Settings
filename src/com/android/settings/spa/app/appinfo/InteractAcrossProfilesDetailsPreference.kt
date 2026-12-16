@@ -27,7 +27,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.android.settings.R
 import com.android.settings.applications.appinfo.AppInfoDashboardFragment
 import com.android.settings.applications.specialaccess.interactacrossprofiles.InteractAcrossProfilesDetails
-import com.android.settingslib.spa.widget.preference.Preference
+import com.android.settings.ios.compose.IosPreference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spaprivileged.framework.common.crossProfileApps
 import kotlinx.coroutines.Dispatchers
@@ -43,7 +43,7 @@ fun InteractAcrossProfilesDetailsPreference(app: ApplicationInfo) {
     val summary by presenter.summaryFlow.collectAsStateWithLifecycle(
         initialValue = stringResource(R.string.summary_placeholder),
     )
-    Preference(object : PreferenceModel {
+    IosPreference(object : PreferenceModel {
         override val title = stringResource(R.string.interact_across_profiles_title)
         override val summary = { summary }
         override val onClick = presenter::startActivity

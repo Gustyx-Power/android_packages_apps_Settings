@@ -22,10 +22,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
+import com.android.settings.ios.compose.IosPreference
 import com.android.settings.utils.HsuUtils
 import com.android.settings.applications.AppStorageSettings
 import com.android.settings.applications.appinfo.AppInfoDashboardFragment
-import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spaprivileged.model.app.hasFlag
 import com.android.settingslib.spaprivileged.template.app.getStorageSize
@@ -40,7 +40,7 @@ fun AppStoragePreference(app: ApplicationInfo) {
         startStorageSettingsActivity(context, app)
     }
 
-    Preference(
+    IosPreference(
         model = object : PreferenceModel {
             override val title = stringResource(R.string.storage_settings_for_app)
             override val summary = getSummary(context, app)
