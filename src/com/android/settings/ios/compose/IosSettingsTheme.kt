@@ -14,8 +14,6 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.android.settings.R
 import com.android.settingslib.spa.framework.theme.SettingsTheme
@@ -74,7 +72,11 @@ private fun iosColorScheme(dark: Boolean): ColorScheme {
         onSurfaceVariant = secondary,
         surfaceContainer = bg,
         surfaceContainerLow = card,
+        surfaceContainerLowest = card,
         surfaceContainerHigh = tile,
+        surfaceContainerHighest = tile,
+        surfaceDim = bg,
+        surfaceTint = accent,
         surfaceBright = card,
         outline = separator,
         outlineVariant = separator,
@@ -87,13 +89,12 @@ private fun iosColorScheme(dark: Boolean): ColorScheme {
     )
 }
 
-/** iOS body sizes: 17 sp for rows, 15 sp for the second line. */
+/** iOS sizes: 17 sp for rows, 15 sp for the second line. The system font stays. */
 private fun iosTypography(base: Typography): Typography =
     base.copy(
-        bodyLarge = TextStyle(fontSize = 17.sp, lineHeight = 22.sp),
-        bodyMedium = TextStyle(fontSize = 15.sp, lineHeight = 20.sp),
-        titleLarge =
-            TextStyle(fontSize = 20.sp, lineHeight = 25.sp, fontWeight = FontWeight.Medium),
-        titleMedium = TextStyle(fontSize = 17.sp, lineHeight = 22.sp),
-        labelLarge = TextStyle(fontSize = 17.sp, lineHeight = 22.sp),
+        bodyLarge = base.bodyLarge.copy(fontSize = 17.sp, lineHeight = 22.sp),
+        bodyMedium = base.bodyMedium.copy(fontSize = 15.sp, lineHeight = 20.sp),
+        titleLarge = base.titleLarge.copy(fontSize = 20.sp, lineHeight = 25.sp),
+        titleMedium = base.titleMedium.copy(fontSize = 17.sp, lineHeight = 22.sp),
+        labelLarge = base.labelLarge.copy(fontSize = 17.sp, lineHeight = 22.sp),
     )

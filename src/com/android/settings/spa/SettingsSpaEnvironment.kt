@@ -18,9 +18,9 @@ package com.android.settings.spa
 
 import android.content.Context
 import android.util.FeatureFlagUtils
+import com.android.settings.ios.compose.iosThemedPages
 import com.android.settings.network.apn.ApnEditPageProvider
 import com.android.settings.print.PrintSettingsPageProvider
-import com.android.settings.ios.compose.iosThemedPages
 import com.android.settings.spa.about.AboutPhonePageProvider
 import com.android.settings.spa.accessibility.ForceDarkAppExceptionsPageProvider
 import com.android.settings.spa.app.AllAppListPageProvider
