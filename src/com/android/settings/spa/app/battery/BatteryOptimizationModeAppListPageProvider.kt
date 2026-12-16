@@ -28,6 +28,8 @@ import com.android.settings.Utils
 import com.android.settings.core.SubSettingLauncher
 import com.android.settings.fuelgauge.AdvancedPowerUsageDetail
 import com.android.settings.fuelgauge.BatteryOptimizeUtils
+import com.android.settings.ios.compose.IosAppListItem
+import com.android.settings.ios.compose.IosAppListPage
 import com.android.settings.spa.app.AppRecordWithSize
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
 import com.android.settings.spa.app.rememberResetAppDialogPresenter
@@ -48,9 +50,7 @@ import com.android.settingslib.spaprivileged.model.app.installed
 import com.android.settingslib.spaprivileged.model.app.userHandle
 import com.android.settingslib.spaprivileged.template.app.AppList
 import com.android.settingslib.spaprivileged.template.app.AppListInput
-import com.android.settingslib.spaprivileged.template.app.AppListItem
 import com.android.settingslib.spaprivileged.template.app.AppListItemModel
-import com.android.settingslib.spaprivileged.template.app.AppListPage
 import kotlinx.coroutines.flow.Flow
 
 object BatteryOptimizationModeAppListPageProvider : SettingsPageProvider {
@@ -77,7 +77,7 @@ object BatteryOptimizationModeAppListPageProvider : SettingsPageProvider {
 fun BatteryOptimizationModeAppList(
     appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { AppList() },
 ) {
-    AppListPage(
+    IosAppListPage(
         title = stringResource(R.string.app_battery_usage_title),
         listModel = rememberContext(::BatteryOptimizationModeAppListModel),
         appList = appList,
@@ -138,7 +138,7 @@ class BatteryOptimizationModeAppListModel(
 
     @Composable
     override fun AppListItemModel<AppRecordWithSize>.AppItem() {
-        AppListItem(onClick = {
+        IosAppListItem(onClick = {
             val args = bundleOf(
                 AdvancedPowerUsageDetail.EXTRA_PACKAGE_NAME to record.app.packageName,
                 AdvancedPowerUsageDetail.EXTRA_POWER_USAGE_PERCENT to Utils.formatPercentage(0),

@@ -28,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
 import com.android.settings.Utils
+import com.android.settings.ios.compose.IosRegularScaffold
 import com.android.settingslib.RestrictedLockUtilsInternal
 import com.android.settingslib.spa.framework.common.SettingsEntryBuilder
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
@@ -36,7 +37,6 @@ import com.android.settingslib.spa.framework.common.createSettingsPage
 import com.android.settingslib.spa.framework.compose.navigator
 import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
-import com.android.settingslib.spa.widget.scaffold.RegularScaffold
 import com.android.settingslib.spa.widget.ui.SettingsIcon
 
 object NetworkAndInternetPageProvider : SettingsPageProvider {
@@ -47,7 +47,7 @@ object NetworkAndInternetPageProvider : SettingsPageProvider {
 
     @Composable
     override fun Page(arguments: Bundle?) {
-        RegularScaffold(title = getTitle(arguments)) {
+        IosRegularScaffold(title = getTitle(arguments)) {
             AirplaneModePreference()
         }
     }

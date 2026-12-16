@@ -39,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import com.android.settings.R
+import com.android.settings.ios.compose.IosRegularScaffold
 import com.android.settings.overlay.FeatureFactory.Companion.featureFactory
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.widget.preference.ListPreferenceModel
@@ -46,7 +47,6 @@ import com.android.settingslib.spa.widget.preference.ListPreferenceOption
 import com.android.settingslib.spa.widget.preference.RadioPreferences
 import com.android.settingslib.spa.widget.preference.SwitchPreference
 import com.android.settingslib.spa.widget.preference.SwitchPreferenceModel
-import com.android.settingslib.spa.widget.scaffold.RegularScaffold
 import com.android.settingslib.spa.widget.ui.Category
 import com.android.wifitrackerlib.WifiEntry
 import java.time.Clock
@@ -85,7 +85,7 @@ object WifiPrivacyPageProvider : SettingsPageProvider {
 @Composable
 fun WifiPrivacyPage(wifiEntry: WifiEntry) {
     val isSelectable: Boolean = wifiEntry.canSetPrivacy()
-    RegularScaffold(
+    IosRegularScaffold(
         title = stringResource(id = R.string.wifi_privacy_settings)
     ) {
         Column {

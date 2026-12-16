@@ -27,8 +27,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import com.android.settings.R
+import com.android.settings.ios.compose.IosRegularScaffold
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
-import com.android.settingslib.spa.widget.scaffold.RegularScaffold
 import com.android.settingslib.spaprivileged.model.app.toRoute
 import com.android.settingslib.spaprivileged.template.app.AppInfoProvider
 
@@ -70,7 +70,7 @@ object CloneAppInfoSettingsProvider : SettingsPageProvider {
 @Composable
 private fun CloneAppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
     val packageInfo = packageInfoPresenter.flow.collectAsStateWithLifecycle().value ?: return
-    RegularScaffold(
+    IosRegularScaffold(
             title = stringResource(R.string.application_info_label),
     ) {
         val appInfoProvider = remember { AppInfoProvider(packageInfo) }

@@ -19,6 +19,7 @@ package com.android.settings.spa
 import android.content.Context
 import android.util.FeatureFlagUtils
 import com.android.settings.ios.compose.iosThemedPages
+import com.android.settings.ios.compose.iosTogglePermissionPages
 import com.android.settings.network.apn.ApnEditPageProvider
 import com.android.settings.print.PrintSettingsPageProvider
 import com.android.settings.spa.about.AboutPhonePageProvider
@@ -71,7 +72,6 @@ import com.android.settingslib.spa.framework.common.SpaEnvironment
 import com.android.settingslib.spa.framework.common.SpaLogger
 import com.android.settingslib.spa.framework.common.createSettingsPage
 import com.android.settingslib.spaprivileged.template.app.TogglePermissionAppListProvider
-import com.android.settingslib.spaprivileged.template.app.TogglePermissionAppListTemplate
 import com.android.settingslib.widget.theme.flags.Flags
 
 open class SettingsSpaEnvironment(context: Context) : SpaEnvironment(context) {
@@ -97,12 +97,11 @@ open class SettingsSpaEnvironment(context: Context) : SpaEnvironment(context) {
     }
 
     override val pageProviderRepository = lazy {
-        val togglePermissionAppListTemplate =
-            TogglePermissionAppListTemplate(allProviders = getTogglePermissionAppListProviders())
         SettingsPageProviderRepository(
             allPageProviders =
                 iosThemedPages(
-                    settingsPageProviders() + togglePermissionAppListTemplate.createPageProviders()
+                    settingsPageProviders() +
+                        iosTogglePermissionPages(getTogglePermissionAppListProviders())
                 ),
             rootPages = listOf(HomePageProvider.createSettingsPage()),
         )

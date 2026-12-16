@@ -20,6 +20,7 @@ import android.os.Bundle
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
+import com.android.settings.ios.compose.IosRegularScaffold
 import com.android.settingslib.spa.framework.common.SettingsEntry
 import com.android.settingslib.spa.framework.common.SettingsEntryBuilder
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
@@ -27,7 +28,6 @@ import com.android.settingslib.spa.framework.common.createSettingsPage
 import com.android.settingslib.spa.framework.compose.navigator
 import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
-import com.android.settingslib.spa.widget.scaffold.RegularScaffold
 
 object SpecialAppAccessPageProvider : SettingsPageProvider {
     override val name = "SpecialAppAccess"
@@ -37,7 +37,7 @@ object SpecialAppAccessPageProvider : SettingsPageProvider {
 
     @Composable
     override fun Page(arguments: Bundle?) {
-        RegularScaffold(title = stringResource(R.string.special_access)) {
+        IosRegularScaffold(title = stringResource(R.string.special_access)) {
             for (entry in buildEntry(arguments)) {
                 entry.UiLayout()
             }

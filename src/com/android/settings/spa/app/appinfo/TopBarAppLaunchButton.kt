@@ -19,23 +19,17 @@ package com.android.settings.spa.app.appinfo
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.ApplicationInfo
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Launch
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
+import com.android.settings.ios.compose.IosBarButton
 import com.android.settingslib.spaprivileged.model.app.userHandle
 
 @Composable
 fun TopBarAppLaunchButton(packageInfoPresenter: PackageInfoPresenter, app: ApplicationInfo) {
     val intent = packageInfoPresenter.launchIntent(app = app) ?: return
-    IconButton({ launchButtonAction(intent, app, packageInfoPresenter) }) {
-        Icon(
-            imageVector = Icons.AutoMirrored.Outlined.Launch,
-            contentDescription = stringResource(R.string.launch_instant_app),
-        )
+    IosBarButton(R.drawable.ios_bar_open, stringResource(R.string.launch_instant_app)) {
+        launchButtonAction(intent, app, packageInfoPresenter)
     }
 }
 

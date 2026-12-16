@@ -27,6 +27,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
+import com.android.settings.ios.compose.IosAppListItem
+import com.android.settings.ios.compose.IosAppListPage
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.util.filterItem
@@ -37,9 +39,7 @@ import com.android.settingslib.spaprivileged.model.app.AppRecord
 import com.android.settingslib.spaprivileged.model.app.AppStorageRepositoryImpl
 import com.android.settingslib.spaprivileged.template.app.AppList
 import com.android.settingslib.spaprivileged.template.app.AppListInput
-import com.android.settingslib.spaprivileged.template.app.AppListItem
 import com.android.settingslib.spaprivileged.template.app.AppListItemModel
-import com.android.settingslib.spaprivileged.template.app.AppListPage
 import com.android.settingslib.spaprivileged.template.app.getStorageSize
 import kotlinx.coroutines.flow.Flow
 
@@ -84,7 +84,7 @@ fun StorageAppListPage(
     appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { AppList() }
 ) {
     val context = LocalContext.current
-    AppListPage(
+    IosAppListPage(
         title = stringResource(type.titleResource),
         listModel = when (type) {
             StorageType.Apps -> remember(context) { StorageAppListModel(context, type) }
@@ -130,7 +130,7 @@ class StorageAppListModel(
 
     @Composable
     override fun AppListItemModel<AppRecordWithSize>.AppItem() {
-        AppListItem(onClick = AppInfoSettingsProvider.navigator(app = record.app))
+        IosAppListItem(onClick = AppInfoSettingsProvider.navigator(app = record.app))
     }
 
     override fun getComparator(option: Int) = compareByDescending<AppEntry<AppRecordWithSize>> {

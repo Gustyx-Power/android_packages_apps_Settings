@@ -24,13 +24,13 @@ import androidx.compose.runtime.Composable
 import androidx.core.os.bundleOf
 import com.android.settings.core.SubSettingLauncher
 import com.android.settings.development.compat.PlatformCompatDashboard
+import com.android.settings.ios.compose.IosAppListItem
 import com.android.settingslib.spa.framework.util.filterItem
 import com.android.settingslib.spa.framework.util.mapItem
 import com.android.settingslib.spaprivileged.model.app.AppListModel
 import com.android.settingslib.spaprivileged.model.app.AppRecord
 import com.android.settingslib.spaprivileged.model.app.hasFlag
 import com.android.settingslib.spaprivileged.model.app.userHandle
-import com.android.settingslib.spaprivileged.template.app.AppListItem
 import com.android.settingslib.spaprivileged.template.app.AppListItemModel
 import kotlinx.coroutines.flow.Flow
 
@@ -58,7 +58,7 @@ class PlatformCompatAppListModel(
 
     @Composable
     override fun AppListItemModel<PlatformCompatAppRecord>.AppItem() {
-        AppListItem { navigateToAppCompat(app = record.app) }
+        IosAppListItem { navigateToAppCompat(app = record.app) }
     }
 
     private fun navigateToAppCompat(app: ApplicationInfo) {

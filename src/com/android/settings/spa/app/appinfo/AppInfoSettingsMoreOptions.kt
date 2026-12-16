@@ -35,7 +35,7 @@ import androidx.compose.ui.res.stringResource
 import com.android.settings.R
 import com.android.settings.Utils
 import com.android.settings.applications.appinfo.AppInfoDashboardFragment
-import com.android.settingslib.spa.widget.scaffold.MoreOptionsAction
+import com.android.settings.ios.compose.IosMoreOptionsAction
 import com.android.settingslib.spaprivileged.framework.common.appOpsManager
 import com.android.settingslib.spaprivileged.framework.common.devicePolicyManager
 import com.android.settingslib.spaprivileged.framework.common.userManager
@@ -61,7 +61,7 @@ fun AppInfoSettingsMoreOptions(
         !state.shownUninstallForAllUsers &&
         !(state.shouldShowAccessRestrictedSettings && !restrictedSettingsAllowed)
     ) return
-    MoreOptionsAction {
+    IosMoreOptionsAction {
         val restrictions =
             Restrictions(userId = app.userId, keys = listOf(UserManager.DISALLOW_APPS_CONTROL))
         if (state.shownUninstallUpdates) {

@@ -46,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.android.settings.R
 import com.android.settings.flags.Flags
+import com.android.settings.ios.compose.IosRegularScaffold
 import com.android.settings.network.SubscriptionInfoListViewModel
 import com.android.settings.network.telephony.DataSubscriptionRepository
 import com.android.settings.network.telephony.MobileDataRepository
@@ -61,7 +62,6 @@ import com.android.settingslib.spa.search.SearchablePage
 import com.android.settingslib.spa.search.SearchablePage.SearchItem
 import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
-import com.android.settingslib.spa.widget.scaffold.RegularScaffold
 import com.android.settingslib.spa.widget.ui.Category
 import com.android.settingslib.spaprivileged.framework.common.broadcastReceiverFlow
 import kotlinx.coroutines.CoroutineScope
@@ -127,7 +127,7 @@ open class NetworkCellularGroupProvider : SettingsPageProvider, SearchablePage {
                 initialValue = emptyList()
             )
 
-        RegularScaffold(title = stringResource(R.string.provider_network_settings_title)) {
+        IosRegularScaffold(title = stringResource(R.string.provider_network_settings_title)) {
             SimsSection(selectableSubscriptionInfoList)
             val mobileDataSelectedIdValue = mobileDataSelectedId.value
             // Avoid draw mobile data UI before data ready to reduce flaky

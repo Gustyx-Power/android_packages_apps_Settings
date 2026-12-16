@@ -37,6 +37,8 @@ import com.android.settings.R
 import com.android.settings.applications.AppInfoBase
 import com.android.settings.applications.appinfo.AppInfoDashboardFragment
 import com.android.settings.flags.Flags
+import com.android.settings.ios.compose.IosCategory
+import com.android.settings.ios.compose.IosRegularScaffold
 import com.android.settings.personalcontext.PersonalContextAppPreference
 import com.android.settings.spa.SpaActivity.Companion.startSpaActivity
 import com.android.settings.spa.app.appcompat.UserAspectRatioAppPreference
@@ -52,8 +54,6 @@ import com.android.settings.spa.app.specialaccess.WriteSystemPreferencesAppListP
 import com.android.settings.utils.HsuUtils
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.compose.navigator
-import com.android.settingslib.spa.widget.scaffold.RegularScaffold
-import com.android.settingslib.spa.widget.ui.Category
 import com.android.settingslib.spaprivileged.model.app.toRoute
 import com.android.settingslib.spaprivileged.template.app.AppInfoProvider
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -128,7 +128,7 @@ object AppInfoSettingsProvider : SettingsPageProvider {
 private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
     val packageInfoState = packageInfoPresenter.flow.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    RegularScaffold(
+    IosRegularScaffold(
         title = stringResource(R.string.application_info_label),
         actions = {
             packageInfoState.value?.applicationInfo?.let { app ->
@@ -137,15 +137,15 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
             }
         },
     ) {
-        val packageInfo = packageInfoState.value ?: return@RegularScaffold
-        val app = packageInfo.applicationInfo ?: return@RegularScaffold
+        val packageInfo = packageInfoState.value ?: return@IosRegularScaffold
+        val app = packageInfo.applicationInfo ?: return@IosRegularScaffold
 
         // In Headless System User Mode, non-admin users are restricted from controlling HSU apps
         // to prevent system-wide impact. Block access to the App Info page for these users.
         if (android.multiuser.Flags.hsuAppManagement() && !HsuUtils.canControlHsuApp(context, app)) {
             val activity = context as? Activity
             activity?.finish()
-            return@RegularScaffold
+            return@IosRegularScaffold
         }
 
         val appInfoProvider = remember(packageInfo) { AppInfoProvider(packageInfo) }
@@ -156,7 +156,7 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
 
         AppButtons(packageInfoPresenter, isHibernationSwitchEnabledStateFlow)
 
-        Category {
+        IosCategory {
             AppSettingsPreference(app)
             AppAllServicesPreference(app)
             AppNotificationPreference(app)
@@ -174,17 +174,17 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
         }
 
         if (com.android.window.flags.Flags.virtualGamepadOverride()) {
-            Category(title = stringResource(R.string.app_info_experience_category)) {
+            IosCategory(title = stringResource(R.string.app_info_experience_category)) {
                 VirtualGamepadPreference(app)
             }
         }
 
-        Category(title = stringResource(R.string.unused_apps_category)) {
+        IosCategory(title = stringResource(R.string.unused_apps_category)) {
             HibernationSwitchPreference(app, isHibernationSwitchEnabledStateFlow)
         }
 
         if (android.companion.Flags.taskContinuity()) {
-            Category(title = stringResource(R.string.task_continuity_category)) {
+            IosCategory(title = stringResource(R.string.task_continuity_category)) {
                 ContinueAcrossDevicesSwitchPreference(
                     app,
                     isContinueAcrossDevicesSwitchEnabledStateFlow,
@@ -192,7 +192,7 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
             }
         }
             
-        Category(title = stringResource(R.string.ai_assist_category)) {
+        IosCategory(title = stringResource(R.string.ai_assist_category)) {
             PersonalContextAppPreference(app)
             if (
                 android.companion.virtualdevice.flags.Flags.computerControlAccess() &&
@@ -202,7 +202,7 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
             }
         }
 
-        Category(title = stringResource(R.string.advanced_apps)) {
+        IosCategory(title = stringResource(R.string.advanced_apps)) {
             if (android.companion.virtualdevice.flags.Flags.computerControlAccess()) {
                 ComputerControlAutomationAppListProvider.InfoPageEntryItem(app)
             }
@@ -218,7 +218,7 @@ private fun AppInfoSettings(packageInfoPresenter: PackageInfoPresenter) {
             UsageDataAppListProvider.InfoPageEntryItem(app)
         }
 
-        Category(title = stringResource(R.string.app_install_details_group_title)) {
+        IosCategory(title = stringResource(R.string.app_install_details_group_title)) {
             AppInstallerInfoPreference(app)
         }
 

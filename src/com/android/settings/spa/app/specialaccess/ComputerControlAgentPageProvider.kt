@@ -70,6 +70,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import com.android.settings.R
+import com.android.settings.ios.compose.IosRegularScaffold
 import com.android.settings.spa.app.specialaccess.ComputerControlAppInfoPageProvider.COMPUTER_CONTROL_APP_INFO_PAGE
 import com.android.settingslib.spa.framework.common.SettingsEntry
 import com.android.settingslib.spa.framework.common.SettingsEntryBuilder
@@ -87,7 +88,6 @@ import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
 import com.android.settingslib.spa.widget.preference.Radio2
 import com.android.settingslib.spa.widget.preference.ZeroStatePreference
-import com.android.settingslib.spa.widget.scaffold.RegularScaffold
 import com.android.settingslib.spa.widget.scaffold.SettingsScaffold
 import com.android.settingslib.spa.widget.ui.Category
 import com.android.settingslib.spa.widget.ui.Footer
@@ -415,7 +415,7 @@ object ComputerControlAppInfoPageProvider : SettingsPageProvider {
                 }
             }
 
-        RegularScaffold(title = stringResource(model.pageTitleResId)) {
+        IosRegularScaffold(title = stringResource(model.pageTitleResId)) {
             header()
             packageInfo.applicationInfo?.let {
                 if (perAppConsentEnabled) {

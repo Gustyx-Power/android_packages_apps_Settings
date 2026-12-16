@@ -25,7 +25,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
 import com.android.settings.flags.Flags
-import com.android.settings.ios.compose.IosAppRow
+import com.android.settings.ios.compose.IosAppListItem
+import com.android.settings.ios.compose.IosAppListPage
 import com.android.settings.spa.app.appinfo.AppInfoSettingsProvider
 import com.android.settings.utils.HsuUtils
 import com.android.settingslib.spa.framework.common.SettingsEntryBuilder
@@ -42,11 +43,9 @@ import com.android.settingslib.spaprivileged.framework.compose.getPlaceholder
 import com.android.settingslib.spaprivileged.model.app.AppListModel
 import com.android.settingslib.spaprivileged.model.app.AppRecord
 import com.android.settingslib.spaprivileged.model.app.installed
-import com.android.settingslib.spaprivileged.model.app.rememberAppRepository
 import com.android.settingslib.spaprivileged.template.app.AppList
 import com.android.settingslib.spaprivileged.template.app.AppListInput
 import com.android.settingslib.spaprivileged.template.app.AppListItemModel
-import com.android.settingslib.spaprivileged.template.app.AppListPage
 import com.android.settingslib.spaprivileged.template.app.getStorageSize
 import kotlinx.coroutines.flow.Flow
 
@@ -75,7 +74,7 @@ fun AllAppListPage(
     appList: @Composable AppListInput<AppRecordWithSize>.() -> Unit = { AppList() },
 ) {
     val resetAppDialogPresenter = rememberResetAppDialogPresenter()
-    AppListPage(
+    IosAppListPage(
         title = stringResource(R.string.all_apps),
         listModel = rememberContext(::AllAppListModel),
         showInstantApps = true,
@@ -163,14 +162,9 @@ class AllAppListModel(
         val enabled =
             !android.multiuser.Flags.hsuAppManagement() ||
                 HsuUtils.canControlHsuApp(context, record.app)
-        val repository = rememberAppRepository()
-        IosAppRow(
-            icon = repository.produceIcon(record.app).value,
-            iconDescription = repository.produceIconContentDescription(record.app).value,
-            label = label,
-            summary = summary,
-            enabled = enabled,
+        IosAppListItem(
             onClick = if (enabled) AppInfoSettingsProvider.navigator(app = record.app) else null,
+            enabled = enabled,
         )
     }
 }

@@ -63,31 +63,43 @@ fun IosAppRow(
             modifier = Modifier.size(40.dp),
         )
         Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            if (text.isNotBlank()) {
-                Text(
-                    text = text,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
+        IosRowTexts(label, text, Modifier.weight(1f))
         if (onClick != null) {
             Spacer(Modifier.width(8.dp))
-            Icon(
-                painter = painterResource(R.drawable.ios_chevron),
-                contentDescription = null,
-                tint = Color.Unspecified,
+            IosChevron()
+        }
+    }
+}
+
+/** Name of an app and the second line below it. */
+@Composable
+internal fun IosRowTexts(label: String, summary: String, modifier: Modifier) {
+    Column(modifier) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        if (summary.isNotBlank()) {
+            Text(
+                text = summary,
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
+}
+
+@Composable
+internal fun IosChevron(modifier: Modifier = Modifier) {
+    Icon(
+        painter = painterResource(R.drawable.ios_chevron),
+        contentDescription = null,
+        modifier = modifier,
+        tint = Color.Unspecified,
+    )
 }

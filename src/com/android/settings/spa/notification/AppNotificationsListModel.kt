@@ -25,6 +25,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import com.android.settings.R
 import com.android.settings.applications.AppInfoBase
+import com.android.settings.ios.compose.IosAppListSwitchItem
+import com.android.settings.ios.compose.IosAppListTwoTargetSwitchItem
 import com.android.settings.notification.app.AppNotificationSettings
 import com.android.settings.spa.livedata.observeAsCallback
 import com.android.settings.spa.notification.SpinnerItem.Companion.toSpinnerItem
@@ -36,8 +38,6 @@ import com.android.settingslib.spaprivileged.model.app.AppListModel
 import com.android.settingslib.spaprivileged.model.app.AppRecord
 import com.android.settingslib.spaprivileged.model.app.userId
 import com.android.settingslib.spaprivileged.template.app.AppListItemModel
-import com.android.settingslib.spaprivileged.template.app.AppListSwitchItem
-import com.android.settingslib.spaprivileged.template.app.AppListTwoTargetSwitchItem
 import com.android.settingslib.utils.StringUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -144,14 +144,14 @@ class AppNotificationsListModel(
     override fun AppListItemModel<AppNotificationsRecord>.AppItem() {
         when (listType) {
             ListType.ExcludeSummarization -> {
-                AppListSwitchItem(
+                IosAppListSwitchItem(
                     checked = record.controller.isAllowed.observeAsCallback(),
                     changeable = { true },
                     onCheckedChange = record.controller::setAllowed,
                 )
             }
             ListType.ExcludeClassification -> {
-                AppListSwitchItem(
+                IosAppListSwitchItem(
                     checked = record.controller.isAllowed.observeAsCallback(),
                     changeable = { true },
                     onCheckedChange = record.controller::setAllowed,
@@ -163,7 +163,7 @@ class AppNotificationsListModel(
                         value = repository.isChangeable(record.app)
                     }
                 }
-                AppListTwoTargetSwitchItem(
+                IosAppListTwoTargetSwitchItem(
                     onClick = { navigateToAppNotificationSettings(app = record.app) },
                     checked = record.controller.isEnabled.observeAsCallback(),
                     changeable = { changeable },

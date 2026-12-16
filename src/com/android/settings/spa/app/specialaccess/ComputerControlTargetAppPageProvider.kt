@@ -55,6 +55,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
 import androidx.navigation.navArgument
 import com.android.settings.R
+import com.android.settings.ios.compose.IosAppListItem
 import com.android.settingslib.spa.framework.common.SettingsEntryBuilder
 import com.android.settingslib.spa.framework.common.SettingsPage
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
@@ -76,7 +77,6 @@ import com.android.settingslib.spaprivileged.model.app.userId
 import com.android.settingslib.spaprivileged.template.app.AppList
 import com.android.settingslib.spaprivileged.template.app.AppListConfig
 import com.android.settingslib.spaprivileged.template.app.AppListInput
-import com.android.settingslib.spaprivileged.template.app.AppListItem
 import com.android.settingslib.spaprivileged.template.app.AppListItemModel
 import com.android.settingslib.spaprivileged.template.app.AppListState
 import kotlinx.coroutines.flow.Flow
@@ -349,7 +349,7 @@ class ComputerControlTargetAppListModel(
 
     @Composable
     override fun AppListItemModel<ComputerControlAgentRecord>.AppItem() {
-        AppListItem(onClick = ComputerControlAutomationAppListProvider.navigator(app = record.app))
+        IosAppListItem(onClick = ComputerControlAutomationAppListProvider.navigator(app = record.app))
     }
 }
 

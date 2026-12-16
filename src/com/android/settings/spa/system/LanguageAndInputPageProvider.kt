@@ -22,11 +22,11 @@ import androidx.compose.material.icons.outlined.Language
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.android.settings.R
+import com.android.settings.ios.compose.IosRegularScaffold
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.compose.navigator
 import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
-import com.android.settingslib.spa.widget.scaffold.RegularScaffold
 import com.android.settingslib.spa.widget.ui.SettingsIcon
 
 object LanguageAndInputPageProvider : SettingsPageProvider {
@@ -56,7 +56,7 @@ object LanguageAndInputPageProvider : SettingsPageProvider {
 
 @Composable
 private fun LanguageAndInput() {
-    RegularScaffold(title = stringResource(R.string.language_settings)) {
+    IosRegularScaffold(title = stringResource(R.string.language_settings)) {
         AppLanguagesPageProvider.EntryItem()
     }
 }

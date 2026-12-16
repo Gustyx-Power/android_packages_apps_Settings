@@ -96,7 +96,7 @@ fun IosSwitchRow(model: SwitchPreferenceModel, drawCard: Boolean = true) {
 
 /** The resting shape of `IosLiquidSwitch`. The row around it handles touch and semantics. */
 @Composable
-private fun IosSwitch(checked: Boolean) {
+internal fun IosSwitch(checked: Boolean) {
     val track by
         animateColorAsState(
             colorResource(if (checked) R.color.ios_switch_on else R.color.ios_switch_off),
