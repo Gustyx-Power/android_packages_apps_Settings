@@ -38,6 +38,7 @@ import com.android.settings.R;
 import com.android.settings.SetupWizardUtils;
 import com.android.settings.Utils;
 import com.android.settings.biometrics.metrics.BiometricsLogger;
+import com.android.settings.ios.IosPages;
 import com.android.settings.password.ChooseLockGeneric;
 import com.android.settings.password.ChooseLockSettingsHelper;
 import com.android.settings.password.ConfirmDeviceCredentialActivity;
@@ -599,9 +600,12 @@ public abstract class BiometricEnrollIntroduction extends BiometricEnrollBase
     @NonNull
     protected PorterDuffColorFilter getIconColorFilter() {
         if (mIconColorFilter == null) {
-            mIconColorFilter = new PorterDuffColorFilter(
-                    DynamicColorPalette.getColor(this, DynamicColorPalette.ColorType.ACCENT),
-                    PorterDuff.Mode.SRC_IN);
+            mIconColorFilter = IosPages.isEnabled(this)
+                    ? new PorterDuffColorFilter(getColor(R.color.ios_accent),
+                            PorterDuff.Mode.SRC_IN)
+                    : new PorterDuffColorFilter(
+                            DynamicColorPalette.getColor(this, DynamicColorPalette.ColorType.ACCENT),
+                            PorterDuff.Mode.SRC_IN);
         }
         return mIconColorFilter;
     }

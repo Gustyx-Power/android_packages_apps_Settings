@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- iOS style: the fingerprint fills up while the sensor learns it. Same ids as
+     sfps_enroll_enrolling.xml, without the Lottie hints, whose advice is in the title. -->
+<com.google.android.setupdesign.GlifLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/setup_wizard_layout"
+    style="?attr/fingerprint_layout_theme"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:id="@+id/progress_lottie"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:paddingHorizontal="24dp">
+
+        <com.android.settings.ios.IosFingerprintView
+            android:id="@+id/fingerprint_progress_bar"
+            android:layout_width="210dp"
+            android:layout_height="210dp"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="24dp"
+            android:progress="0" />
+
+        <TextView
+            android:id="@+id/error_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/fingerprint_progress_bar"
+            android:layout_marginTop="24dp"
+            android:accessibilityLiveRegion="polite"
+            android:gravity="center"
+            android:minLines="2"
+            android:textColor="@color/ios_red"
+            android:textSize="15sp"
+            android:visibility="invisible" />
+    </RelativeLayout>
+</com.google.android.setupdesign.GlifLayout>

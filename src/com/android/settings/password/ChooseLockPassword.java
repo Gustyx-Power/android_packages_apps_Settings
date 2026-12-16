@@ -100,6 +100,8 @@ import com.android.settings.SetupWizardUtils;
 import com.android.settings.Utils;
 import com.android.settings.core.InstrumentedFragment;
 import com.android.settings.flags.Flags;
+import com.android.settings.ios.IosPages;
+import com.android.settings.ios.IosPasscode;
 import com.android.settings.notification.RedactionInterstitial;
 import com.android.settings.widget.ImeAwareTextInputEditText;
 import com.android.settingslib.utils.StringUtil;
@@ -298,6 +300,8 @@ public class ChooseLockPassword extends SettingsActivity {
         static final int RESULT_FINISHED = RESULT_FIRST_USER;
         private boolean mIsErrorTooShort = true;
         private boolean mIsExpressiveStyle = false;
+        /** The dots and the keypad of the iOS style page, or null. */
+        @Nullable private IosPasscode mPasscode;
 
         /** Used to store the profile type for which pin/password is being set */
         protected enum ProfileType {
@@ -571,6 +575,9 @@ public class ChooseLockPassword extends SettingsActivity {
         @Override
         public View onCreateView(LayoutInflater inflater, ViewGroup container,
                 Bundle savedInstanceState) {
+            if (IosPages.isEnabled(getActivity())) {
+                return inflater.inflate(R.layout.ios_choose_lock_password, container, false);
+            }
             return mIsExpressiveStyle
                     ? inflater.inflate(R.layout.choose_lock_password_expressive, container, false)
                     : inflater.inflate(R.layout.choose_lock_password, container, false);
@@ -669,6 +676,8 @@ public class ChooseLockPassword extends SettingsActivity {
                 mPasswordEntry.setContentDescription(
                         getString(R.string.unlock_accessibility_pin_area));
             }
+            mPasscode = mIsAlphaMode ? null : IosPasscode.attach(activity, view, mPasswordEntry,
+                    /* isNew= */ true, /* knownLength= */ 0, this::handleNext);
             // Can't set via XML since setInputType resets the fontFamily to null
             mPasswordEntry.setTypeface(Typeface.create(
                     getContext().getString(com.android.internal.R.string.config_headlineFontFamily),
@@ -800,6 +809,9 @@ public class ChooseLockPassword extends SettingsActivity {
                 mSaveAndFinishWorker.setListener(this);
             } else {
                 mPasswordEntry.requestFocus();
+                if (mPasscode != null) {
+                    return; // The page has a keypad of its own.
+                }
                 if (mPasswordEntry instanceof ImeAwareEditText) {
                     ((ImeAwareEditText) mPasswordEntry).scheduleShowSoftInput();
                 } else if (mPasswordEntry instanceof ImeAwareTextInputEditText) {
@@ -917,6 +929,9 @@ public class ChooseLockPassword extends SettingsActivity {
                 if (validatePassword(mChosenPassword)) {
                     mFirstPassword = mChosenPassword;
                     mPasswordEntry.setText("");
+                    if (mPasscode != null) {
+                        mPasscode.setSlots(mFirstPassword.size());
+                    }
                     updateStage(Stage.NeedToConfirm);
                 } else {
                     mChosenPassword.zeroize();
@@ -930,6 +945,9 @@ public class ChooseLockPassword extends SettingsActivity {
                         Selection.setSelection((Spannable) tmp, 0, tmp.length());
                     }
                     updateStage(Stage.ConfirmWrong);
+                    if (mPasscode != null) {
+                        mPasscode.reject();
+                    }
                     mChosenPassword.zeroize();
                 }
             }
@@ -937,6 +955,9 @@ public class ChooseLockPassword extends SettingsActivity {
 
         protected void setNextEnabled(boolean enabled) {
             mNextButton.setEnabled(enabled);
+            if (mPasscode != null) {
+                mPasscode.setSubmitEnabled(enabled);
+            }
         }
 
         protected void setNextText(int text) {

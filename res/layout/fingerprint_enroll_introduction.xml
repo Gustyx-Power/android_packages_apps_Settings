@@ -51,6 +51,17 @@
                 android:contentDescription="@null"
                 android:src="@drawable/fingerprint_enroll_introduction" />
 
+            <com.android.settings.ios.IosFingerprintView
+                android:id="@+id/ios_fingerprint_demo"
+                android:layout_width="170dp"
+                android:layout_height="170dp"
+                android:layout_gravity="center"
+                android:layout_marginTop="28dp"
+                android:layout_marginBottom="8dp"
+                android:importantForAccessibility="no"
+                android:tag="demo"
+                android:visibility="gone" />
+
         </FrameLayout>
 
         <!-- Contains the extra information text at the bottom -->

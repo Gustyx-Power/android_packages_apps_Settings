@@ -76,6 +76,8 @@ import com.android.settings.SetupRedactionInterstitial;
 import com.android.settings.Utils;
 import com.android.settings.accessibility.shared.utils.SetupWizardUtilKt;
 import com.android.settings.flags.Flags;
+import com.android.settings.ios.IosPages;
+import com.android.settings.ios.IosPasscode;
 import com.android.settings.widget.FocusIndicatorDrawable;
 import com.android.settings.widget.ImeAwareTextInputEditText;
 import com.android.settingslib.animation.AppearAnimationUtils;
@@ -147,6 +149,8 @@ public class ConfirmLockPassword extends ConfirmDeviceCredentialBaseActivity {
         private boolean mIsManagedProfile;
         private CharSequence mCheckBoxLabel;
         private boolean mIsExpressiveStyle;
+        /** The dots and the keypad of the iOS style page, or null. */
+        @Nullable private IosPasscode mPasscode;
 
         // Focus ring indicator dimensions
         private static final int FOCUS_RING_HORIZONTAL_PADDING_ADJUSTMENT_DP = -12;
@@ -173,6 +177,11 @@ public class ConfirmLockPassword extends ConfirmDeviceCredentialBaseActivity {
                 case ConfirmCredentialTheme.EXPRESSIVE -> R.layout.confirm_lock_password_expressive;
                 default -> R.layout.confirm_lock_password;
             };
+            final boolean isIos = IosPages.isEnabled(activity)
+                    && activity.getConfirmCredentialTheme() != ConfirmCredentialTheme.DARK;
+            if (isIos) {
+                layoutId = R.layout.ios_confirm_lock_password;
+            }
             View view = inflater.inflate(layoutId, container, false);
             mGlifLayout = view.findViewById(R.id.setup_wizard_layout);
 
@@ -286,6 +295,8 @@ public class ConfirmLockPassword extends ConfirmDeviceCredentialBaseActivity {
                 mPasswordEntry.setContentDescription(
                         getContext().getString(R.string.unlock_accessibility_pin_area));
             }
+            mPasscode = mIsAlpha ? null : IosPasscode.attach(activity, view, mPasswordEntry,
+                    /* isNew= */ false, getKnownPinLength(), this::handleNext);
             // Can't set via XML since setInputType resets the fontFamily to null
             mPasswordEntry.setTypeface(Typeface.create(
                     getContext().getString(com.android.internal.R.string.config_headlineFontFamily),
@@ -383,6 +394,14 @@ public class ConfirmLockPassword extends ConfirmDeviceCredentialBaseActivity {
                         ? R.string.lockpassword_forgot_password
                         : R.string.lockpassword_forgot_pin);
             }
+        }
+
+        /** The length that the lock screen shows as well, if the user turned on auto confirm. */
+        private int getKnownPinLength() {
+            if (mRemoteValidation || !mLockPatternUtils.isAutoPinConfirmEnabled(mEffectiveUserId)) {
+                return 0;
+            }
+            return Math.max(mLockPatternUtils.getPinLength(mEffectiveUserId), 0);
         }
 
         private void onConfirmButtonClick(View view) {
@@ -603,6 +622,13 @@ public class ConfirmLockPassword extends ConfirmDeviceCredentialBaseActivity {
             boolean shouldEnableInput = !isLockedOut && !isRemoteLockscreenValidationInProgress;
             mPasswordEntry.setEnabled(shouldEnableInput);
             mPasswordEntryInputDisabler.setInputEnabled(shouldEnableInput);
+            if (mPasscode != null) {
+                mPasscode.setEnabled(shouldEnableInput);
+                if (shouldEnableInput) {
+                    mPasswordEntry.requestFocus();
+                }
+                return; // The page has a keypad of its own.
+            }
             if (shouldEnableInput) {
                 if (mPasswordEntry instanceof ImeAwareEditText) {
                     ((ImeAwareEditText) mPasswordEntry).scheduleShowSoftInput();
@@ -840,6 +866,9 @@ public class ConfirmLockPassword extends ConfirmDeviceCredentialBaseActivity {
 
         @Override
         protected void onShowError() {
+            if (mPasscode != null && !TextUtils.isEmpty(mPasswordEntry.getText())) {
+                mPasscode.reject();
+            }
             mPasswordEntry.setText(null);
         }
 

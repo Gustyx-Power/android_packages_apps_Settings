@@ -43,41 +43,60 @@
             android:id="@+id/radio_group"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/redaction_vertical_margins"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/ios_card"
+            android:clipToOutline="true"
+            android:divider="@drawable/ios_row_divider"
+            android:showDividers="middle"
             android:checkedButton="@+id/redact_sensitive">
 
             <com.android.settings.RestrictedRadioButton
                 android:id="@+id/show_all"
-                style="@style/SudRadioButton"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
+                android:button="@null"
+                android:background="?android:attr/selectableItemBackground"
+                android:drawableEnd="@drawable/ios_check_button"
+                android:drawablePadding="12dp"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="12dp"
+                android:textSize="17sp"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="0dp"
-                android:minHeight="?android:attr/listPreferredItemHeight"
+                android:minHeight="56dp"
                 android:text="@string/lock_screen_notifications_summary_show"
-                android:textColor="@color/materialColorOnSurfaceVariant"
-                android:fontFamily="@*android:string/config_headlineFontFamily" />
+                android:textColor="@color/ios_label" />
 
             <com.android.settings.RestrictedRadioButton
                 android:id="@+id/redact_sensitive"
-                style="@style/SudRadioButton"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
+                android:button="@null"
+                android:background="?android:attr/selectableItemBackground"
+                android:drawableEnd="@drawable/ios_check_button"
+                android:drawablePadding="12dp"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="12dp"
+                android:textSize="17sp"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="0dp"
-                android:minHeight="?android:attr/listPreferredItemHeight"
+                android:minHeight="56dp"
                 android:text="@string/lock_screen_notifications_summary_hide"
-                android:textColor="@color/materialColorOnSurfaceVariant"
-                android:fontFamily="@*android:string/config_headlineFontFamily" />
+                android:textColor="@color/ios_label" />
 
             <RadioButton
                 android:id="@+id/hide_all"
-                style="@style/SudRadioButton"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
+                android:button="@null"
+                android:background="?android:attr/selectableItemBackground"
+                android:drawableEnd="@drawable/ios_check_button"
+                android:drawablePadding="12dp"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="12dp"
+                android:textSize="17sp"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="0dp"
-                android:minHeight="?android:attr/listPreferredItemHeight"
+                android:minHeight="56dp"
                 android:text="@string/lock_screen_notifications_summary_disable"
-                android:textColor="@color/materialColorOnSurfaceVariant"
-                android:fontFamily="@*android:string/config_headlineFontFamily" />
+                android:textColor="@color/ios_label" />
 
         </RadioGroup>
 

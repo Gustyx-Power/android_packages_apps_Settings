@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Keys of the PIN keypad, and the ridges of the fingerprint that are still empty. -->
+    <color name="ios_passcode_key">#FFFFFFFF</color>
+    <color name="ios_passcode_key_pressed">#FFD1D1D8</color>
+    <color name="ios_fingerprint_empty">#FFD1D1D6</color>
+</resources>

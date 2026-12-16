@@ -422,14 +422,15 @@
     <style name="BiometricEnrollIntroTitle">
         <item name="android:paddingVertical">24dp</item>
         <item name="android:textAppearance">?android:attr/textAppearanceMedium</item>
-        <item name="android:textColor">@color/materialColorOnSurface</item>
+        <item name="android:textColor">@color/ios_label</item>
         <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="BiometricEnrollIntroMessage">
         <item name="android:lineSpacingMultiplier">1.2</item>
         <item name="android:paddingBottom">16dp</item>
-        <item name="android:textColor">@color/materialColorOnSurface</item>
+        <item name="android:textColor">@color/ios_detail</item>
         <item name="android:textSize">16sp</item>
     </style>
 
@@ -494,19 +495,20 @@
         <item name="android:paddingTop">0dp</item>
     </style>
 
+    <!-- iOS style: blue lines, red for a wrong pattern -->
     <style name="LockPatternStyle">
-        <item name="*android:regularColor">?android:attr/colorAccent</item>
-        <item name="*android:successColor">@color/materialColorOnSurface</item>
-        <item name="*android:errorColor">?android:attr/colorError</item>
-        <item name="*android:dotColor">@color/materialColorOnSurfaceVariant</item>
+        <item name="*android:regularColor">@color/ios_accent</item>
+        <item name="*android:successColor">@color/ios_accent</item>
+        <item name="*android:errorColor">@color/ios_red</item>
+        <item name="*android:dotColor">@color/ios_label</item>
     </style>
 
     <style name="LockPatternStyleExpressive">
-        <item name="*android:regularColor">@color/settingslib_materialColorPrimary</item>
-        <item name="*android:successColor">@color/settingslib_materialColorOnPrimaryContainer</item>
-        <item name="*android:errorColor">@color/settingslib_materialColorError</item>
-        <item name="*android:dotColor">@color/settingslib_materialColorOnSurface</item>
-        <item name="*android:dotActivatedColor">@color/settingslib_materialColorOnSurfaceInverse</item>
+        <item name="*android:regularColor">@color/ios_accent</item>
+        <item name="*android:successColor">@color/ios_accent</item>
+        <item name="*android:errorColor">@color/ios_red</item>
+        <item name="*android:dotColor">@color/ios_label</item>
+        <item name="*android:dotActivatedColor">@color/ios_thumb</item>
         <item name="*android:keepDotActivated">false</item>
         <item name="*android:enlargeVertexEntryArea">true</item>
     </style>
@@ -1100,13 +1102,13 @@
     </style>
 
     <style name="ScreenLockPasswordHintTextFontStyleError">
-        <item name="android:textColor">?android:attr/colorError</item>
-        <item name="android:fontFamily">google-sans-text</item>
+        <item name="android:textColor">@color/ios_red</item>
+        <item name="android:fontFamily">variable-body-medium</item>
     </style>
 
     <style name="ScreenLockPasswordHintTextFontStyle">
-        <item name="android:textColor">@color/materialColorOnSurface</item>
-        <item name="android:fontFamily">google-sans-text</item>
+        <item name="android:textColor">@color/ios_detail</item>
+        <item name="android:fontFamily">variable-body-medium</item>
     </style>
 
     <style name="PrivateSpaceSetupTextFontStyle" parent="@android:style/TextAppearance.DeviceDefault">

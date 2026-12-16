@@ -47,6 +47,7 @@ import com.android.settings.biometrics.BiometricEnrollIntroduction;
 import com.android.settings.biometrics.BiometricUtils;
 import com.android.settings.biometrics.GatekeeperPasswordProvider;
 import com.android.settings.biometrics.MultiBiometricEnrollHelper;
+import com.android.settings.ios.IosPages;
 import com.android.settings.password.ChooseLockSettingsHelper;
 import com.android.settingslib.HelpUtils;
 import com.android.settingslib.RestrictedLockUtilsInternal;
@@ -86,6 +87,10 @@ public class FingerprintEnrollIntroduction extends BiometricEnrollIntroduction {
 
         mDevicePolicyManager = getSystemService(DevicePolicyManager.class);
 
+        if (IosPages.isEnabled(this)) {
+            findViewById(R.id.illustrationImage).setVisibility(View.GONE);
+            findViewById(R.id.ios_fingerprint_demo).setVisibility(View.VISIBLE);
+        }
         final ImageView iconFingerprint = findViewById(R.id.icon_fingerprint);
         final ImageView iconDeviceLocked = findViewById(R.id.icon_device_locked);
         final ImageView iconTrashCan = findViewById(R.id.icon_trash_can);

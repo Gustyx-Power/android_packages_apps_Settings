@@ -277,4 +277,8 @@
     <string name="ios_henshin_community" translatable="false">Community</string>
     <string name="ios_henshin_official_description">Official build, approved by the HenshinOS team</string>
     <string name="ios_henshin_community_description">Community build, not reviewed by the HenshinOS team</string>
+
+    <!-- PIN keypad, for screen readers -->
+    <string name="ios_passcode_entered">%1$d digits entered</string>
+    <string name="ios_passcode_delete">Delete</string>
 </resources>

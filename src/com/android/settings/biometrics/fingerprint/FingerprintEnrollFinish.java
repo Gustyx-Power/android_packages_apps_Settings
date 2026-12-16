@@ -32,6 +32,7 @@ import com.android.settings.R;
 import com.android.settings.Utils;
 import com.android.settings.biometrics.BiometricEnrollBase;
 import com.android.settings.biometrics.BiometricUtils;
+import com.android.settings.ios.IosPages;
 
 import com.google.android.setupcompat.template.FooterBarMixin;
 import com.google.android.setupcompat.template.FooterButton;
@@ -64,7 +65,8 @@ public class FingerprintEnrollFinish extends BiometricEnrollBase {
                 mFingerprintManager.getSensorPropertiesInternal();
         mCanAssumeSfps = props != null && props.size() == 1 && props.get(0).isAnySidefpsType();
         if (mCanAssumeSfps) {
-            setContentView(R.layout.sfps_enroll_finish);
+            setContentView(IosPages.select(this, R.layout.ios_fingerprint_finish,
+                    R.layout.sfps_enroll_finish));
         } else {
             setContentView(R.layout.fingerprint_enroll_finish);
         }

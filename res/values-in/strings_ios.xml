@@ -189,4 +189,7 @@
 
     <string name="ios_henshin_official_description">Build resmi yang disetujui tim HenshinOS</string>
     <string name="ios_henshin_community_description">Build komunitas yang tidak ditinjau tim HenshinOS</string>
+
+    <string name="ios_passcode_entered">%1$d digit dimasukkan</string>
+    <string name="ios_passcode_delete">Hapus</string>
 </resources>

@@ -79,6 +79,7 @@ import com.android.settings.biometrics.BiometricsSplitScreenDialog;
 import com.android.settings.biometrics.fingerprint.feature.SfpsEnrollmentFeature;
 import com.android.settings.core.instrumentation.InstrumentedDialogFragment;
 import com.android.settings.flags.Flags;
+import com.android.settings.ios.IosPages;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settingslib.display.DisplayDensityUtils;
 import com.android.systemui.unfold.compat.ScreenSizeFoldProvider;
@@ -265,7 +266,8 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
         } else if (mCanAssumeSfps) {
             mSfpsEnrollmentFeature = FeatureFactory.getFeatureFactory()
                     .getFingerprintFeatureProvider().getSfpsEnrollmentFeature();
-            setContentView(R.layout.sfps_enroll_enrolling);
+            setContentView(IosPages.select(this, R.layout.ios_fingerprint_enrolling,
+                    R.layout.sfps_enroll_enrolling));
             setHelpAnimation();
         } else {
             setContentView(R.layout.fingerprint_enroll_enrolling);
@@ -873,6 +875,10 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
     }
 
     private void announceEnrollmentProgress(CharSequence announcement) {
+        // The service may have been turned off since this page was opened.
+        if (!mAccessibilityManager.isEnabled()) {
+            return;
+        }
         AccessibilityEvent e = AccessibilityEvent.obtain();
         e.setEventType(AccessibilityEvent.TYPE_ANNOUNCEMENT);
         e.setClassName(getClass().getName());

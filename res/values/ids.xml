@@ -62,4 +62,7 @@
     <item type="id" name="display_block_selection_marker" />
 
     <item type="id" name="satellite_prompt_notification_id" />
+
+    <!-- Marks views that IosSetupChrome has changed -->
+    <item type="id" name="ios_setup_chrome" />
 </resources>

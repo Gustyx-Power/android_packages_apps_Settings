@@ -42,6 +42,7 @@ import com.android.settings.Utils;
 import com.android.settings.biometrics.BiometricEnrollBase;
 import com.android.settings.biometrics.BiometricEnrollSidecar;
 import com.android.settings.biometrics.BiometricUtils;
+import com.android.settings.ios.IosSideSensorView;
 import com.android.settings.password.ChooseLockSettingsHelper;
 import com.android.settingslib.widget.LottieColorUtils;
 import com.android.systemui.unfold.compat.ScreenSizeFoldProvider;
@@ -236,6 +237,9 @@ public class FingerprintEnrollFindSensor extends BiometricEnrollBase implements
         mIllustrationLottie = findViewById(R.id.illustration_lottie);
         final int rotation = getRotationFromDefault(
                 getApplicationContext().getDisplay().getRotation());
+        if (IosSideSensorView.show(this, rotation)) {
+            return;
+        }
 
         switch (rotation) {
             case Surface.ROTATION_90:

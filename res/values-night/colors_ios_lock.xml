@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <color name="ios_passcode_key">#FF2C2C2E</color>
+    <color name="ios_passcode_key_pressed">#FF5A5A5F</color>
+    <color name="ios_fingerprint_empty">#FF3A3A3C</color>
+</resources>

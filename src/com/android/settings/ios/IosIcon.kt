@@ -26,6 +26,9 @@ interface IosTileRow {
 object IosIcon {
     private class Spec(@DrawableRes val glyph: Int, @ColorRes val color: Int)
 
+    /** Draw the icon of the row itself in white. */
+    private const val OWN_GLYPH = 0
+
     // Private in DashboardFeatureProviderImpl.
     private const val TILE = "dashboard_tile_pref_"
 
@@ -163,6 +166,16 @@ object IosIcon {
                 Spec(R.drawable.ios_glyph_extension, R.color.ios_icon_blue),
             "supervision_web_content_filters" to
                 Spec(R.drawable.ios_glyph_network, R.color.ios_icon_sky),
+            // The choices of the screen lock keep the shapes of Android, which show what they do.
+            "unlock_set_off" to Spec(OWN_GLYPH, R.color.ios_icon_gray),
+            "unlock_set_none" to Spec(OWN_GLYPH, R.color.ios_icon_green),
+            "unlock_set_pattern" to Spec(OWN_GLYPH, R.color.ios_icon_indigo),
+            "unlock_set_pin" to Spec(OWN_GLYPH, R.color.ios_icon_blue),
+            "unlock_set_password" to Spec(OWN_GLYPH, R.color.ios_icon_orange),
+            "lock_pattern_size_3" to Spec(OWN_GLYPH, R.color.ios_icon_indigo),
+            "lock_pattern_size_4" to Spec(OWN_GLYPH, R.color.ios_icon_indigo),
+            "lock_pattern_size_5" to Spec(OWN_GLYPH, R.color.ios_icon_indigo),
+            "lock_pattern_size_6" to Spec(OWN_GLYPH, R.color.ios_icon_indigo),
             "ios_team_llm" to Spec(R.drawable.ios_glyph_sparkle, R.color.ios_icon_indigo),
             "ios_team_unofficial" to Spec(R.drawable.ios_glyph_legal, R.color.ios_icon_gray),
             "ios_team_aosp" to Spec(R.drawable.ios_glyph_developer, R.color.ios_icon_green),
@@ -196,7 +209,7 @@ object IosIcon {
         background.setTint(context.getColor(color))
         val own =
             original
-                .takeIf { spec == null || preference.key == INTERNET }
+                .takeIf { spec == null || spec.glyph == OWN_GLYPH || preference.key == INTERNET }
                 ?.constantState
                 ?.newDrawable(icon.resources)
                 ?.mutate()
