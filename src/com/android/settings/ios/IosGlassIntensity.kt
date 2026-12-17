@@ -8,6 +8,7 @@ package com.android.settings.ios
 import android.content.Context
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
+import android.provider.Settings
 import android.widget.Toolbar
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
@@ -16,10 +17,11 @@ import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import kotlin.math.roundToInt
 
-/** Local to the current user and Settings. The midpoint preserves the original glass colors. */
+/** Belongs to the current user. The midpoint preserves the original glass colors. */
 object IosGlassIntensity {
     const val DEFAULT = 50
     const val KEY = "glass_intensity"
+    private const val SHARED_KEY = "henshin_glass_intensity"
 
     fun preferences(context: Context) =
         context
@@ -30,6 +32,15 @@ object IosGlassIntensity {
 
     fun save(context: Context, value: Int) {
         preferences(context).edit().putInt(KEY, value.coerceIn(0, 100)).apply()
+        publish(context)
+    }
+
+    /** SystemUI cannot read the preferences of Settings, but draws the same glass. */
+    fun publish(context: Context) {
+        val value = read(context)
+        val resolver = context.contentResolver
+        if (Settings.Secure.getInt(resolver, SHARED_KEY, DEFAULT) != value)
+            Settings.Secure.putInt(resolver, SHARED_KEY, value)
     }
 
     fun opacity(value: Int, original: Float, clear: Float, opaque: Float): Float {

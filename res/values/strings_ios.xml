@@ -301,4 +301,11 @@
     <string name="ios_wifi_join">Connect to “%1$s”</string>
     <!-- Advice before enrolling a fingerprint on a phone with the sensor in the display. -->
     <string name="ios_fingerprint_screen_protector">For best results, use a screen protector made for phones with a fingerprint sensor in the display. With others, your fingerprint may not work.</string>
+    <!-- Notifications and quick settings in one panel -->
+    <string name="ios_panels_combined">Combined</string>
+    <!-- The side of the screen, on which the volume appears -->
+    <string name="ios_volume_side">Volume position</string>
+    <string name="ios_volume_left">Left</string>
+    <string name="ios_volume_right">Right</string>
+    <string name="ios_volume_side_note">You can also drag the volume to the other side of the screen.</string>
 </resources>

@@ -101,6 +101,12 @@ public class ConfigureNotificationSettings extends DashboardFragment implements
             lock.setOrder(-1);
         }
 
+        // The choice of the panels is in Display & brightness.
+        Preference panels = screen.findPreference("shade_panels_settings");
+        if (panels != null && panels.getParent() != null) {
+            panels.getParent().removePreference(panels);
+        }
+
         // Keep the original click handlers and any administrator-disabled summaries.
         PreferenceCategory advanced = screen.findPreference("advanced_section_header");
         if (advanced == null) {

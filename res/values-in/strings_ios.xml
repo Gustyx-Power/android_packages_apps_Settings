@@ -206,4 +206,9 @@
     <string name="ios_wifi_enter_password">Masukkan sandi untuk “%1$s”</string>
     <string name="ios_wifi_join">Hubungkan ke “%1$s”</string>
     <string name="ios_fingerprint_screen_protector">Untuk hasil terbaik, gunakan pelindung layar yang dibuat untuk ponsel dengan sensor sidik jari dalam layar. Dengan pelindung lain, sidik jari Anda mungkin tidak terbaca.</string>
+    <string name="ios_panels_combined">Gabungan</string>
+    <string name="ios_volume_side">Posisi volume</string>
+    <string name="ios_volume_left">Kiri</string>
+    <string name="ios_volume_right">Kanan</string>
+    <string name="ios_volume_side_note">Volume juga bisa diseret ke sisi lain layar.</string>
 </resources>

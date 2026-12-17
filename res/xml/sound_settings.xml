@@ -108,6 +108,21 @@
             settings:controller="com.android.settings.notification.AssistantVolumePreferenceController"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
+    <!-- The side of the volume on the screen -->
+    <PreferenceCategory
+        android:key="ios_volume_side_category"
+        android:order="-155"
+        android:title="@string/ios_volume_side">
+        <com.android.settings.ios.IosVolumeSidePreference
+            android:key="ios_volume_side"
+            android:title="@string/ios_volume_side"/>
+    </PreferenceCategory>
+    <com.android.settings.ios.IosNotePreference
+        android:key="ios_volume_side_note"
+        android:order="-154"
+        android:title="@string/ios_volume_side_note"
+        settings:searchable="false"/>
+
     <!-- Vibrations and haptics category -->
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="vibration_category"

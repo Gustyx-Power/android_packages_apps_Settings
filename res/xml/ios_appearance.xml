@@ -32,6 +32,17 @@
             android:title="@string/ios_glass_title" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
+    <PreferenceCategory
+        android:key="ios_panels_category"
+        android:title="@string/shade_panels_title">
+        <com.android.settings.ios.IosPanelsPreference
+            android:key="ios_panels"
+            android:title="@string/shade_panels_title"
+            settings:keywords="@string/keywords_shade_panels" />
+    </PreferenceCategory>
+
+    <com.android.settings.ios.IosNotePreference android:key="ios_panels_note" />
+
     <com.android.settingslib.widget.UntitledPreferenceCategory>
         <Preference
             android:key="ios_size"

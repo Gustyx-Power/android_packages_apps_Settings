@@ -26,6 +26,8 @@ import com.android.settings.display.darkmode.DarkModeSchedulePreference
 import com.android.settings.display.darkmode.DarkModeScheduleStorage
 import com.android.settings.display.darkmode.DarkModeStorage
 import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settings.system.ShadePanelsPreferenceController
+import com.android.settings.system.ShadePanelsPreferenceController.Companion.isDualShadeEnabled
 import com.android.settingslib.Utils
 import com.android.settingslib.display.DisplayDensityUtils
 import com.android.settingslib.search.SearchIndexable
@@ -70,6 +72,13 @@ class IosAppearanceFragment : DashboardFragment() {
             else setSchedule(getString(R.string.dark_ui_auto_mode_never))
             false // Show only the confirmed schedule.
         }
+        val panels = findPreference<Preference>("ios_panels")
+        findPreference<Preference>("ios_panels_category")?.isVisible = panels?.isVisible == true
+        explainPanels(!requireContext().contentResolver.isDualShadeEnabled())
+        panels?.setOnPreferenceChangeListener { _, combined ->
+            explainPanels(combined as Boolean)
+            true
+        }
         boldText.setOnPreferenceChangeListener { _, enabled ->
             bold.setBoolean(BoldTextDataStore.KEY, enabled as Boolean)
             boldText.isChecked = bold.getBoolean(BoldTextDataStore.KEY) == true
@@ -93,6 +102,7 @@ class IosAppearanceFragment : DashboardFragment() {
 
     override fun onResume() {
         super.onResume()
+        IosGlassIntensity.publish(requireContext())
         refreshTheme()
         boldText.isChecked = bold.getBoolean(BoldTextDataStore.KEY) == true
         val display = DisplayDensityUtils(requireContext())
@@ -113,6 +123,16 @@ class IosAppearanceFragment : DashboardFragment() {
         choices?.dismiss()
         choices = null
         super.onDestroyView()
+    }
+
+    private fun explainPanels(combined: Boolean) {
+        findPreference<Preference>("ios_panels_note")?.apply {
+            isVisible = ShadePanelsPreferenceController.isDualShadeAvailable(requireContext())
+            setTitle(
+                if (combined) R.string.shade_panels_combined_summary
+                else R.string.shade_panels_separate_summary
+            )
+        }
     }
 
     private fun refreshTheme() {
