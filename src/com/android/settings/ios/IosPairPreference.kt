@@ -11,6 +11,7 @@ import android.database.ContentObserver
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
+import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Shader
 import android.net.Uri
@@ -126,6 +127,56 @@ class IosControlsPreference(context: Context, attrs: AttributeSet) :
     companion object {
         /** SystemUI reads it. */
         const val STYLE = "henshin_controls_style"
+    }
+}
+
+/** The panels of HenshinOS are of glass or solid. Those of Android have their own colors. */
+class IosMaterialPreference(context: Context, attrs: AttributeSet) :
+    IosPairPreference(context, attrs) {
+
+    override val uri: Uri = Settings.Secure.getUriFor(MATERIAL)
+    override val labels = R.string.ios_glass_title to R.string.ios_material_solid
+
+    private val styleObserver =
+        object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) = updateVisibility()
+        }
+
+    init {
+        updateVisibility()
+    }
+
+    private fun updateVisibility() {
+        isVisible =
+            ShadePanelsPreferenceController.isDualShadeAvailable(context) &&
+                Settings.Secure.getInt(context.contentResolver, IosControlsPreference.STYLE, 0) == 0
+        parent?.isVisible = isVisible
+    }
+
+    override fun onAttached() {
+        super.onAttached()
+        updateVisibility()
+        val style = Settings.Secure.getUriFor(IosControlsPreference.STYLE)
+        context.contentResolver.registerContentObserver(style, false, styleObserver)
+    }
+
+    override fun onDetached() {
+        context.contentResolver.unregisterContentObserver(styleObserver)
+        super.onDetached()
+    }
+
+    override fun isSecond() = Settings.Secure.getInt(context.contentResolver, MATERIAL, 0) != 0
+
+    override fun choose(second: Boolean) {
+        Settings.Secure.putInt(context.contentResolver, MATERIAL, if (second) 1 else 0)
+        notifyChanged()
+    }
+
+    override fun picture(second: Boolean) = IosMaterialPreview(context, isSolid = second)
+
+    private companion object {
+        /** SystemUI reads it. */
+        const val MATERIAL = "henshin_panel_material"
     }
 }
 
@@ -288,6 +339,59 @@ internal class IosControlsPreview(context: Context, private val isAndroid: Boole
 
     private companion object {
         const val SUN = 0xFFF2A33A.toInt()
+    }
+}
+
+/** The same blocks, through which the backdrop is seen or not. */
+internal class IosMaterialPreview(context: Context, private val isSolid: Boolean) :
+    IosPhonePreview(context) {
+    private val block =
+        if (isSolid) if (isDark) 0xFF222934.toInt() else Color.WHITE
+        else if (isDark) 0x4DFFFFFF else 0x80FFFFFF.toInt()
+    private val line = if (isDark) 0x66FFFFFF else 0xE6FFFFFF.toInt()
+    private val ground = if (isDark) 0xDB07090D.toInt() else 0xE0E3E8F0.toInt()
+
+    override fun drawScreen(canvas: Canvas) {
+        if (isSolid) canvas.drawColor(ground)
+        canvas.block(13f, 16f, 46.5f, 49.5f, 9f, block)
+        for (row in 0..1) {
+            canvas.box(17f, 21f + 13f * row, 26f, 30f + 13f * row, 4.5f, accent)
+            canvas.box(29f, 24.5f + 13f * row, 42f, 26.5f + 13f * row, 1f, text)
+        }
+        for (i in 0..3) {
+            val x = 49.5f + 18.3f * (i % 2)
+            val y = 16f + 18.3f * (i / 2)
+            canvas.block(x, y, x + 15.2f, y + 15.2f, 7.6f, if (i == 1) accent else block)
+        }
+        canvas.block(13f, 54f, 83f, 66f, 6f, block)
+        canvas.save()
+        canvas.clipRect(13f, 54f, 55f, 66f)
+        canvas.box(13f, 54f, 83f, 66f, 6f, accent)
+        canvas.restore()
+        for (i in 0..1) {
+            val y = 71f + 22f * i
+            canvas.block(13f, y, 83f, y + 18f, 7f, block)
+            canvas.box(18f, y + 5f, 26f, y + 13f, 4f, accent)
+            canvas.box(30f, y + 5.5f, 66f, y + 7.5f, 1f, text)
+            canvas.box(30f, y + 10.5f, 56f, y + 12.5f, 1f, text)
+        }
+    }
+
+    /** Glass has a bright edge. */
+    private fun Canvas.block(
+        left: Float,
+        top: Float,
+        right: Float,
+        bottom: Float,
+        radius: Float,
+        color: Int,
+    ) {
+        box(left, top, right, bottom, radius, color)
+        if (isSolid) return
+        ink.style = Paint.Style.STROKE
+        ink.strokeWidth = .8f
+        box(left + .4f, top + .4f, right - .4f, bottom - .4f, radius - .4f, line)
+        ink.style = Paint.Style.FILL
     }
 }
 

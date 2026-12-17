@@ -313,6 +313,9 @@
     <string name="ios_controls_henshin" translatable="false">HenshinOS</string>
     <string name="ios_controls_android" translatable="false">Android</string>
     <string name="ios_controls_note">The HenshinOS style appears with separate panels. Tap the pencil in the control center to move blocks or change their size.</string>
+    <!-- What the panels are made of: Liquid Glass or a solid color -->
+    <string name="ios_panel_material">Panel material</string>
+    <string name="ios_material_solid">Solid</string>
     <string name="ios_controls_shape">Corners</string>
     <string name="ios_controls_square">Square</string>
     <string name="ios_controls_round">Round</string>

@@ -53,6 +53,15 @@
     </PreferenceCategory>
 
     <PreferenceCategory
+        android:key="ios_material_category"
+        android:title="@string/ios_panel_material">
+        <com.android.settings.ios.IosMaterialPreference
+            android:key="ios_material"
+            android:title="@string/ios_panel_material"
+            settings:keywords="@string/keywords_shade_panels" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
         android:key="ios_shape_category"
         android:title="@string/ios_controls_shape">
         <com.android.settings.ios.IosControlsShapePreference

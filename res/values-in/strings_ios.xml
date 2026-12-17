@@ -213,6 +213,8 @@
     <string name="ios_volume_side_note">Volume juga bisa diseret ke sisi lain layar.</string>
     <string name="ios_controls_style">Gaya pusat kontrol</string>
     <string name="ios_controls_note">Gaya HenshinOS tampil di mode Terpisah. Ketuk pensil di pusat kontrol untuk memindahkan blok atau mengubah ukurannya.</string>
+    <string name="ios_panel_material">Bahan panel</string>
+    <string name="ios_material_solid">Solid</string>
     <string name="ios_controls_shape">Bentuk sudut</string>
     <string name="ios_controls_square">Kotak</string>
     <string name="ios_controls_round">Bulat</string>
