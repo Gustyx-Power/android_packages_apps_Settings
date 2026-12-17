@@ -43,6 +43,20 @@
 
     <com.android.settings.ios.IosNotePreference android:key="ios_panels_note" />
 
+    <PreferenceCategory
+        android:key="ios_controls_category"
+        android:title="@string/ios_controls_style">
+        <com.android.settings.ios.IosControlsPreference
+            android:key="ios_controls"
+            android:title="@string/ios_controls_style"
+            settings:keywords="@string/keywords_shade_panels" />
+    </PreferenceCategory>
+
+    <com.android.settings.ios.IosNotePreference
+        android:key="ios_controls_note"
+        android:title="@string/ios_controls_note"
+        settings:searchable="false" />
+
     <com.android.settingslib.widget.UntitledPreferenceCategory>
         <Preference
             android:key="ios_size"

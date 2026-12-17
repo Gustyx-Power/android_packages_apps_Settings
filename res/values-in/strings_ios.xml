@@ -211,4 +211,6 @@
     <string name="ios_volume_left">Kiri</string>
     <string name="ios_volume_right">Kanan</string>
     <string name="ios_volume_side_note">Volume juga bisa diseret ke sisi lain layar.</string>
+    <string name="ios_controls_style">Gaya pusat kontrol</string>
+    <string name="ios_controls_note">Gaya HenshinOS tampil di mode Terpisah. Ketuk pensil di pusat kontrol untuk mengatur susunannya.</string>
 </resources>

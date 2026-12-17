@@ -103,6 +103,32 @@ class IosPanelsPreference(context: Context, attrs: AttributeSet) :
     override fun picture(second: Boolean) = IosPanelsPreview(context, isCombined = second)
 }
 
+/** The control center of HenshinOS, or the quick settings of Android. */
+class IosControlsPreference(context: Context, attrs: AttributeSet) :
+    IosPairPreference(context, attrs) {
+
+    override val uri: Uri = Settings.Secure.getUriFor(STYLE)
+    override val labels = R.string.ios_controls_henshin to R.string.ios_controls_android
+
+    init {
+        isVisible = ShadePanelsPreferenceController.isDualShadeAvailable(context)
+    }
+
+    override fun isSecond() = Settings.Secure.getInt(context.contentResolver, STYLE, 0) != 0
+
+    override fun choose(second: Boolean) {
+        Settings.Secure.putInt(context.contentResolver, STYLE, if (second) 1 else 0)
+        notifyChanged()
+    }
+
+    override fun picture(second: Boolean) = IosControlsPreview(context, isAndroid = second)
+
+    private companion object {
+        /** SystemUI reads it. */
+        const val STYLE = "henshin_controls_style"
+    }
+}
+
 /** The side of the screen, on which the volume appears. */
 class IosVolumeSidePreference(context: Context, attrs: AttributeSet) :
     IosPairPreference(context, attrs) {
@@ -214,6 +240,54 @@ internal class IosPanelsPreview(context: Context, private val isCombined: Boolea
         canvas.box(left + 3f, top + 4f, left + 9f, top + 10f, 3f, accent)
         canvas.box(left + 12f, top + 4f, right - 6f, top + 6f, 1f, text)
         canvas.box(left + 12f, top + 8.5f, right - 11f, top + 10.5f, 1f, text)
+    }
+}
+
+internal class IosControlsPreview(context: Context, private val isAndroid: Boolean) :
+    IosPhonePreview(context) {
+
+    override fun drawScreen(canvas: Canvas) {
+        canvas.box(8f, 10f, 88f, 112f, 11f, glass)
+        if (isAndroid) {
+            canvas.box(14f, 17f, 82f, 27f, 4f, card)
+            canvas.box(14f, 17f, 60f, 27f, 4f, accent)
+            for (row in 0..2) for (column in 0..1) {
+                val x = 14f + 35f * column
+                val y = 33f + 18f * row
+                canvas.box(x, y, x + 33f, y + 15f, 7.5f, if (row == column) accent else card)
+            }
+            for (column in 0..3) {
+                val x = 14f + 18.2f * column
+                canvas.box(x, 88f, x + 13.4f, 101.4f, 6.7f, card)
+            }
+        } else {
+            for (column in 0..1) {
+                val x = 14f + 18f * column
+                canvas.box(x, 17f, x + 14.5f, 50f, 6f, card)
+                canvas.save()
+                canvas.clipRect(x, 33f - 6f * column, x + 14.5f, 50f)
+                canvas.box(x, 17f, x + 14.5f, 50f, 6f, if (column == 0) SUN else accent)
+                canvas.restore()
+            }
+            canvas.box(50f, 17f, 82f, 50f, 6f, card)
+            for (row in 0..1) {
+                canvas.box(53.5f, 21f + 10f * row, 61f, 28.5f + 10f * row, 3.75f, accent)
+                canvas.box(64f, 23.5f + 10f * row, 78f, 26f + 10f * row, 1.2f, text)
+            }
+            for (i in 0..2) canvas.box(53.5f + 9f * i, 41f, 59.5f + 9f * i, 47f, 3f, text)
+            canvas.box(14f, 54f, 82f, 68.5f, 6f, card)
+            canvas.box(17f, 57f, 25.5f, 65.5f, 2.5f, accent)
+            canvas.box(29f, 60f, 56f, 62.5f, 1.2f, text)
+            for (row in 0..1) for (column in 0..3) {
+                val x = 14f + 17.83f * column
+                val y = 72.5f + 18f * row
+                canvas.box(x, y, x + 14.5f, y + 14.5f, 6f, if (row + column == 1) accent else card)
+            }
+        }
+    }
+
+    private companion object {
+        const val SUN = 0xFFF2A33A.toInt()
     }
 }
 

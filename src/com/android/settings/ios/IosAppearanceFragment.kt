@@ -74,6 +74,12 @@ class IosAppearanceFragment : DashboardFragment() {
         }
         val panels = findPreference<Preference>("ios_panels")
         findPreference<Preference>("ios_panels_category")?.isVisible = panels?.isVisible == true
+        for (key in listOf("ios_controls_category", "ios_controls_note")) findPreference<
+                Preference
+            >(
+                key
+            )
+            ?.isVisible = panels?.isVisible == true
         explainPanels(!requireContext().contentResolver.isDualShadeEnabled())
         panels?.setOnPreferenceChangeListener { _, combined ->
             explainPanels(combined as Boolean)

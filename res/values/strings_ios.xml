@@ -308,4 +308,9 @@
     <string name="ios_volume_left">Left</string>
     <string name="ios_volume_right">Right</string>
     <string name="ios_volume_side_note">You can also drag the volume to the other side of the screen.</string>
+    <!-- The look of the quick settings -->
+    <string name="ios_controls_style">Control center style</string>
+    <string name="ios_controls_henshin" translatable="false">HenshinOS</string>
+    <string name="ios_controls_android" translatable="false">Android</string>
+    <string name="ios_controls_note">The HenshinOS style appears with separate panels. Tap the pencil in the control center to arrange it.</string>
 </resources>
