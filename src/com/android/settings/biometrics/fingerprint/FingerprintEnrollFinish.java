@@ -68,7 +68,8 @@ public class FingerprintEnrollFinish extends BiometricEnrollBase {
             setContentView(IosPages.selectSetup(this, R.layout.ios_fingerprint_finish,
                     R.layout.sfps_enroll_finish));
         } else {
-            setContentView(R.layout.fingerprint_enroll_finish);
+            setContentView(IosPages.selectSetup(this, R.layout.ios_fingerprint_finish,
+                    R.layout.fingerprint_enroll_finish));
         }
         setHeaderText(R.string.security_settings_fingerprint_enroll_finish_title);
         setDescriptionText(Utils.isPrivateProfile(mUserId, getApplicationContext())

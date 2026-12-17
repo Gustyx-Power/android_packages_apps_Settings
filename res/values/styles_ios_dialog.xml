@@ -131,4 +131,30 @@
         <item name="alertDialogTheme">@style/Theme.Ios.AlertDialog</item>
         <item name="android:alertDialogTheme">@style/Theme.Ios.AlertDialog.Platform</item>
     </style>
+
+    <!-- The ring around a fingerprint sensor in the display. -->
+    <style name="ThemeOverlay.Ios.Udfps" parent="">
+        <item name="biometricsEnrollStyle">@style/BiometricsEnrollStyle.Ios</item>
+    </style>
+
+    <style name="ThemeOverlay.Ios.Udfps.Wizard">
+        <item name="biometricsEnrollStyle">@style/BiometricsEnrollStyle.Ios.Wizard</item>
+    </style>
+
+    <style name="BiometricsEnrollStyle.Ios">
+        <item name="biometricsEnrollIcon">@color/ios_icon_pink</item>
+        <item name="biometricsMovingTargetFill">@color/ios_udfps_fill</item>
+        <item name="biometricsMovingTargetFillError">@color/ios_udfps_fill_error</item>
+        <item name="biometricsEnrollProgress">@color/ios_icon_pink</item>
+        <item name="biometricsEnrollProgressHelp">@color/ios_udfps_help</item>
+        <item name="biometricsEnrollProgressHelpWithTalkback">@color/ios_red</item>
+    </style>
+
+    <style name="BiometricsEnrollStyle.Ios.Wizard">
+        <item name="biometricsEnrollIcon">@color/ios_udfps_wizard</item>
+        <item name="biometricsMovingTargetFill">@color/ios_udfps_wizard_fill</item>
+        <item name="biometricsMovingTargetFillError">@color/ios_udfps_wizard_fill_error</item>
+        <item name="biometricsEnrollProgress">@color/ios_udfps_wizard</item>
+        <item name="biometricsEnrollProgressHelp">@color/ios_udfps_wizard_help</item>
+    </style>
 </resources>

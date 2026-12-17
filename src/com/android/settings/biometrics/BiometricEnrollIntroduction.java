@@ -228,6 +228,10 @@ public abstract class BiometricEnrollIntroduction extends BiometricEnrollBase
 
         final GlifLayout layout = getLayout();
         mFooterBarMixin = layout.getMixin(FooterBarMixin.class);
+        if (checkMaxEnrolled() != 0) {
+            // Before the mixin below keeps this text for the end of the page.
+            getPrimaryFooterButton().setText(this, R.string.done);
+        }
         mFooterBarMixin.setPrimaryButton(getPrimaryFooterButton());
         mFooterBarMixin.setSecondaryButton(getSecondaryFooterButton(), true /* usePrimaryStyle */);
 
@@ -293,7 +297,10 @@ public abstract class BiometricEnrollIntroduction extends BiometricEnrollBase
         } else {
             mErrorText.setText(errorMsg);
             mErrorText.setVisibility(View.VISIBLE);
-            getNextButton().setText(getResources().getString(R.string.done));
+            if (!mFooterBarMixin.isDownButtonEnabled()) {
+                // The button to scroll down only has room for its arrow.
+                getNextButton().setText(getResources().getString(R.string.done));
+            }
             getNextButton().setVisibility(View.VISIBLE);
             getSecondaryFooterButton().setVisibility(View.INVISIBLE);
         }

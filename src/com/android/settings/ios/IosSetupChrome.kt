@@ -16,15 +16,19 @@ import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.LayerDrawable
+import android.graphics.drawable.RippleDrawable
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
+import android.view.WindowInsets
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.graphics.ColorUtils
 import androidx.core.view.insets.ProtectionLayout
 import com.android.settings.R
 import com.google.android.material.button.MaterialButton
@@ -75,6 +79,14 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
     internal abstract class Style(val activity: Activity, val layout: GlifLayout) :
         ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
         val density = activity.resources.displayMetrics.density
+        val content: ViewGroup = activity.requireViewById(android.R.id.content)
+
+        /** A text at the top, for the pages that have no room for a button below. */
+        val skip = Button(activity)
+
+        /** A sensor in the display is where the buttons are, and has to stay free. */
+        val hasSensorInDisplay: Boolean
+            get() = layout.findViewById<View>(R.id.udfps_animation_view) != null
 
         fun px(dp: Int) = (dp * density).toInt()
 
@@ -90,6 +102,8 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
             layout.viewTreeObserver.removeOnPreDrawListener(this)
             layout.removeOnAttachStateChangeListener(this)
             layout.setTag(R.id.ios_setup_chrome, null)
+            // Not while the window goes through its views.
+            content.post { content.removeView(skip) }
         }
 
         /** SetupCompat sets colors again when a button changes, so this looks before each frame. */
@@ -99,6 +113,68 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
         }
 
         abstract fun apply()
+
+        fun addSkip(color: Int) {
+            skip.setText(R.string.skip_label)
+            skip.setTextColor(color)
+            skip.setTextSize(TypedValue.COMPLEX_UNIT_SP, SKIP_SP)
+            skip.typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+            skip.isAllCaps = false
+            skip.stateListAnimator = null
+            skip.background =
+                RippleDrawable(
+                    ColorStateList.valueOf(ColorUtils.setAlphaComponent(color, 46)),
+                    null,
+                    GradientDrawable().apply {
+                        cornerRadius = BACK_DP * density / 2
+                        setColor(Color.WHITE)
+                    },
+                )
+            skip.minWidth = px(BACK_DP)
+            skip.minimumWidth = px(BACK_DP)
+            skip.setPadding(px(12), 0, px(12), 0)
+            skip.visibility = View.GONE
+            skip.setOnClickListener { skip() }
+            val params =
+                FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    px(BACK_DP),
+                    Gravity.TOP or Gravity.END,
+                )
+            params.marginEnd = px(8)
+            content.addView(skip, params)
+        }
+
+        /** The button of Android does the work, and asks whether this is meant. */
+        open fun skip() {
+            layout.getMixin(FooterBarMixin::class.java)?.secondaryButtonView?.performClick()
+        }
+
+        /** The views around the page do not know where the status bar ends. */
+        fun below(view: View, gap: Int) {
+            val top =
+                content.rootWindowInsets
+                    ?.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout())
+                    ?.top ?: return
+            val params = view.layoutParams as? FrameLayout.LayoutParams ?: return
+            if (params.topMargin == top + px(gap)) return
+            params.topMargin = top + px(gap)
+            view.layoutParams = params
+        }
+
+        /**
+         * Takes the bar with the buttons away. Hiding it is not enough: SetupCompat shows it again
+         * whenever a button changes, which moves the page for a frame.
+         */
+        fun removeFooter() {
+            val bar = layout.getMixin(FooterBarMixin::class.java)?.buttonContainer
+            (bar?.parent as? ViewGroup)?.removeView(bar)
+        }
+
+        val canSkip: Boolean
+            get() =
+                layout.getMixin(FooterBarMixin::class.java)?.secondaryButtonView?.visibility ==
+                    View.VISIBLE
 
         /** Only once: the layout asks for the insets again each time, and so for another frame. */
         fun removeProtections() {
@@ -127,6 +203,7 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
 
         override fun attach() {
             activity.window.setBackgroundDrawable(ColorDrawable(page))
+            if (hasSensorInDisplay) addSkip(activity.getColor(R.color.ios_accent))
             super.attach()
         }
 
@@ -139,6 +216,8 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
             }
             (layout.findViewById<View>(SudR.id.sud_scroll_view) as? ViewGroup)?.let {
                 if (!it.clipToPadding) it.clipToPadding = true
+                // The focus of a keyboard would tint the whole page.
+                it.defaultFocusHighlightEnabled = false
             }
             removeProtections()
             layout.getMixin(StatusBarMixin::class.java)?.let {
@@ -281,11 +360,15 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
         private fun footer(isPasscode: Boolean) {
             val mixin = layout.getMixin(FooterBarMixin::class.java) ?: return
             val bar = mixin.buttonContainer ?: return
-            // The keypad has keys for both buttons. Hiding the bar is not enough: SetupCompat shows
-            // it
-            // again whenever a button changes, which moves the keypad for a frame at each digit.
+            // The keypad has keys for both buttons.
             if (isPasscode) {
-                (bar.parent as? ViewGroup)?.removeView(bar)
+                removeFooter()
+                return
+            }
+            if (hasSensorInDisplay) {
+                removeFooter()
+                below(skip, 4)
+                show(skip, canSkip)
                 return
             }
             plain(bar)
@@ -357,6 +440,7 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
         const val TILE_DP = 60
         const val GLYPH_DP = 40
         const val TILE_RADIUS_DP = 14f
+        const val SKIP_SP = 16f
         const val BACK_DP = 48
         const val EDGE_DP = 14
     }

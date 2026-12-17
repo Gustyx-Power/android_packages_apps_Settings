@@ -263,7 +263,7 @@ public class FingerprintEnrollIntroduction extends BiometricEnrollIntroduction {
 
     @StringRes
     protected int getFooterMessage6() {
-        return R.string.security_settings_fingerprint_v2_enroll_introduction_footer_message_6;
+        return R.string.ios_fingerprint_screen_protector;
     }
 
     @StringRes

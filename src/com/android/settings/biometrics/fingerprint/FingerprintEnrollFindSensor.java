@@ -42,7 +42,8 @@ import com.android.settings.Utils;
 import com.android.settings.biometrics.BiometricEnrollBase;
 import com.android.settings.biometrics.BiometricEnrollSidecar;
 import com.android.settings.biometrics.BiometricUtils;
-import com.android.settings.ios.IosSideSensorView;
+import com.android.settings.ios.IosPages;
+import com.android.settings.ios.IosSensorView;
 import com.android.settings.password.ChooseLockSettingsHelper;
 import com.android.settingslib.widget.LottieColorUtils;
 import com.android.systemui.unfold.compat.ScreenSizeFoldProvider;
@@ -127,7 +128,7 @@ public class FingerprintEnrollFindSensor extends BiometricEnrollBase implements
 
             mIllustrationLottie = findViewById(R.id.illustration_lottie);
             AccessibilityManager am = getSystemService(AccessibilityManager.class);
-            if (am.isEnabled()) {
+            if (am.isEnabled() && mIllustrationLottie != null) {
                 mIllustrationLottie.setAnimation(R.raw.udfps_edu_a11y_lottie);
             }
         } else if (mCanAssumeSfps) {
@@ -221,6 +222,10 @@ public class FingerprintEnrollFindSensor extends BiometricEnrollBase implements
         if (mIllustrationLottie != null) {
             mIllustrationLottie.setOnClickListener(this::onStartButtonClick);
         }
+        final View sensor = findViewById(R.id.ios_sensor);
+        if (sensor != null) {
+            sensor.setOnClickListener(this::onStartButtonClick);
+        }
     }
 
     private int getRotationFromDefault(int rotation) {
@@ -237,7 +242,7 @@ public class FingerprintEnrollFindSensor extends BiometricEnrollBase implements
         mIllustrationLottie = findViewById(R.id.illustration_lottie);
         final int rotation = getRotationFromDefault(
                 getApplicationContext().getDisplay().getRotation());
-        if (IosSideSensorView.show(this, rotation)) {
+        if (IosSensorView.show(this, rotation)) {
             return;
         }
 
@@ -327,9 +332,17 @@ public class FingerprintEnrollFindSensor extends BiometricEnrollBase implements
 
     protected int getContentView() {
         if (mCanAssumeUdfps) {
-            return R.layout.udfps_enroll_find_sensor_layout;
+            return IosPages.selectSetup(this, R.layout.ios_fingerprint_find_sensor,
+                    R.layout.udfps_enroll_find_sensor_layout);
         } else if (mCanAssumeSfps) {
             return R.layout.sfps_enroll_find_sensor_layout;
+        }
+        // The drawing only knows a sensor on the back, not one on the front or on an edge.
+        if (!mCanAssumeStandaloneFps
+                && !getResources().getBoolean(R.bool.config_is_front_facing_fps)
+                && !getResources().getBoolean(R.bool.config_is_side_fps)) {
+            return IosPages.selectSetup(this, R.layout.ios_fingerprint_find_sensor,
+                    R.layout.fingerprint_enroll_find_sensor);
         }
         return R.layout.fingerprint_enroll_find_sensor;
     }

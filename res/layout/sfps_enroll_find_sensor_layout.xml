@@ -32,8 +32,8 @@
         android:clipChildren="false"
         android:layout_marginTop="@dimen/sfps_enroll_find_sensor_lottie_margin">
 
-        <com.android.settings.ios.IosSideSensorView
-            android:id="@+id/ios_side_sensor"
+        <com.android.settings.ios.IosSensorView
+            android:id="@+id/ios_sensor"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:importantForAccessibility="no"

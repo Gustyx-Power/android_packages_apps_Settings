@@ -7,4 +7,12 @@
     <color name="ios_passcode_key">#FF2C2C2E</color>
     <color name="ios_passcode_key_pressed">#FF5A5A5F</color>
     <color name="ios_fingerprint_empty">#FF3A3A3C</color>
+
+    <color name="ios_udfps_fill">#FF4A1A27</color>
+    <color name="ios_udfps_fill_error">#804A1A27</color>
+    <color name="ios_udfps_help">#60FF375F</color>
+    <color name="ios_udfps_wizard">#FF5AA5FF</color>
+    <color name="ios_udfps_wizard_fill">#FF1E3350</color>
+    <color name="ios_udfps_wizard_fill_error">#801E3350</color>
+    <color name="ios_udfps_wizard_help">#605AA5FF</color>
 </resources>

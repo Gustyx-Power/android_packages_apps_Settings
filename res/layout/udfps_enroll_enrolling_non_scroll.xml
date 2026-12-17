@@ -64,6 +64,14 @@
                     android:clipToPadding="false"
                     app:lottie_speed=".85" />
 
+                <com.android.settings.ios.IosFingerprintHintView
+                    android:id="@+id/ios_fingerprint_hint"
+                    android:layout_width="180dp"
+                    android:layout_height="180dp"
+                    android:layout_gravity="center_horizontal|top"
+                    android:layout_marginTop="@dimen/udfps_lottie_translate_y"
+                    android:visibility="gone" />
+
                 <include layout="@layout/udfps_enroll_view" />
 
             </FrameLayout>

@@ -299,4 +299,6 @@
     <string name="ios_wifi_required">Required</string>
     <string name="ios_wifi_enter_password">Enter the password for “%1$s”</string>
     <string name="ios_wifi_join">Connect to “%1$s”</string>
+    <!-- Advice before enrolling a fingerprint on a phone with the sensor in the display. -->
+    <string name="ios_fingerprint_screen_protector">For best results, use a screen protector made for phones with a fingerprint sensor in the display. With others, your fingerprint may not work.</string>
 </resources>

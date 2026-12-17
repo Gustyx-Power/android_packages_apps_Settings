@@ -8,4 +8,14 @@
     <color name="ios_passcode_key">#FFFFFFFF</color>
     <color name="ios_passcode_key_pressed">#FFD1D1D8</color>
     <color name="ios_fingerprint_empty">#FFD1D1D6</color>
+
+    <!-- The ring around a fingerprint sensor in the display, in Settings and during the setup. -->
+    <color name="ios_udfps_fill">#FFF9D3DB</color>
+    <color name="ios_udfps_fill_error">#80F9D3DB</color>
+    <color name="ios_udfps_help">#70FF2D55</color>
+    <!-- As in IosWizardColors. -->
+    <color name="ios_udfps_wizard">#FF1763CF</color>
+    <color name="ios_udfps_wizard_fill">#FFCADDF7</color>
+    <color name="ios_udfps_wizard_fill_error">#80CADDF7</color>
+    <color name="ios_udfps_wizard_help">#701763CF</color>
 </resources>

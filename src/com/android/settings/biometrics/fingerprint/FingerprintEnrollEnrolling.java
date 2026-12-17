@@ -79,7 +79,9 @@ import com.android.settings.biometrics.BiometricsSplitScreenDialog;
 import com.android.settings.biometrics.fingerprint.feature.SfpsEnrollmentFeature;
 import com.android.settings.core.instrumentation.InstrumentedDialogFragment;
 import com.android.settings.flags.Flags;
+import com.android.settings.ios.IosFingerprintHintView;
 import com.android.settings.ios.IosPages;
+import com.android.settings.ios.IosSensorView;
 import com.android.settings.overlay.FeatureFactory;
 import com.android.settingslib.display.DisplayDensityUtils;
 import com.android.systemui.unfold.compat.ScreenSizeFoldProvider;
@@ -255,6 +257,7 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
             final boolean isPortrait = (rotation == Surface.ROTATION_0)
                     || (rotation == Surface.ROTATION_180);
 
+            IosSensorView.applyRingColors(this);
             final UdfpsEnrollEnrollingView layout =
                     (UdfpsEnrollEnrollingView) getLayoutInflater().inflate(
                             R.layout.udfps_enroll_enrolling_non_scroll, null, false);
@@ -270,7 +273,8 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
                     R.layout.sfps_enroll_enrolling));
             setHelpAnimation();
         } else {
-            setContentView(R.layout.fingerprint_enroll_enrolling);
+            setContentView(IosPages.selectSetup(this, R.layout.ios_fingerprint_enrolling,
+                    R.layout.fingerprint_enroll_enrolling));
             setDescriptionText(R.string.security_settings_fingerprint_enroll_start_message);
         }
 
@@ -760,6 +764,9 @@ public class FingerprintEnrollEnrolling extends BiometricsEnrollEnrolling {
     @VisibleForTesting void configureEnrollmentStage(@RawRes int lottie) {
         if (!mCanAssumeSfps) {
             setDescriptionText("");
+        }
+        if (mCanAssumeUdfps && IosFingerprintHintView.show(this, lottie)) {
+            return;
         }
         LottieCompositionFactory.fromRawRes(this, lottie)
                 .addListener((c) -> onLottieComposition(mIllustrationLottie, c));

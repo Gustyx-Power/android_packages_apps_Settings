@@ -205,4 +205,5 @@
     <string name="ios_wifi_required">Wajib diisi</string>
     <string name="ios_wifi_enter_password">Masukkan sandi untuk “%1$s”</string>
     <string name="ios_wifi_join">Hubungkan ke “%1$s”</string>
+    <string name="ios_fingerprint_screen_protector">Untuk hasil terbaik, gunakan pelindung layar yang dibuat untuk ponsel dengan sensor sidik jari dalam layar. Dengan pelindung lain, sidik jari Anda mungkin tidak terbaca.</string>
 </resources>

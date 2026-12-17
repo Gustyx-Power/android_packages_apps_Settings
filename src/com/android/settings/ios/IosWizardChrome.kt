@@ -59,15 +59,12 @@ import com.google.android.setupdesign.R as SudR
 internal class IosWizardStyle(activity: Activity, layout: GlifLayout) :
     IosSetupChrome.Style(activity, layout) {
     private val colors = IosWizardColors(activity)
-    private val content = activity.requireViewById<ViewGroup>(android.R.id.content)
     private val sky = IosWizardSky(activity, colors)
     private val mark = IosWizardMark(activity, colors)
-    private val skip = Button(activity)
     private val rows = IosWizardRows(activity, colors)
     private val primaryText = ColorStateList.valueOf(Color.WHITE)
     private val secondaryText = ColorStateList.valueOf(colors.ink)
     private val accentText = ColorStateList.valueOf(colors.accent)
-    private var top = -1
 
     override fun attach() {
         val window = activity.window
@@ -84,7 +81,7 @@ internal class IosWizardStyle(activity: Activity, layout: GlifLayout) :
                 Gravity.TOP or Gravity.CENTER_HORIZONTAL,
             ),
         )
-        addSkip()
+        addSkip(colors.accent)
         val step = stepOf(activity)
         mark.fill(reached, step)
         reached = step
@@ -95,7 +92,7 @@ internal class IosWizardStyle(activity: Activity, layout: GlifLayout) :
     override fun onViewDetachedFromWindow(view: View) {
         super.onViewDetachedFromWindow(view)
         // Not while the window goes through its views.
-        content.post { for (it in listOf(sky, mark, skip)) content.removeView(it) }
+        content.post { for (it in listOf(sky, mark)) content.removeView(it) }
     }
 
     override fun apply() {
@@ -131,12 +128,8 @@ internal class IosWizardStyle(activity: Activity, layout: GlifLayout) :
                 WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout()
             ) ?: return
         sky.horizon = insets.top + BAR_DP * density
-        if (top == insets.top) return
-        top = insets.top
-        for ((view, gap) in listOf(mark to MARK_TOP_DP, skip to BACK_TOP_DP)) {
-            view.layoutParams =
-                (view.layoutParams as FrameLayout.LayoutParams).apply { topMargin = top + px(gap) }
-        }
+        below(mark, MARK_TOP_DP)
+        below(skip, BACK_TOP_DP)
     }
 
     private fun clear(view: View) {
@@ -145,7 +138,12 @@ internal class IosWizardStyle(activity: Activity, layout: GlifLayout) :
 
     /** What scrolls begins below the bar, and fades out at both ends. */
     private fun body() {
-        val container = layout.findViewById<ViewGroup>(SudR.id.sud_layout_container) ?: return
+        val container = layout.findViewById<ViewGroup>(SudR.id.sud_layout_container)
+        if (container == null) {
+            // The page for a sensor in the display. Only its title moves, the sensor cannot.
+            layout.findViewById<View>(SudR.id.sud_header_scroll_view)?.let { margin(it, BAR_DP) }
+            return
+        }
         if (!container.clipChildren) container.clipChildren = true
         val body = container.getChildAt(0) ?: return
         (body.layoutParams as? ViewGroup.MarginLayoutParams)?.let {
@@ -292,12 +290,17 @@ internal class IosWizardStyle(activity: Activity, layout: GlifLayout) :
         val keypad = layout.findViewById<View>(R.id.ios_passcode_keypad)
         if (keypad?.visibility == View.VISIBLE) {
             // The keypad has keys for both buttons, but none to go on without a PIN.
-            (bar?.parent as? ViewGroup)?.removeView(bar)
+            removeFooter()
             show(
                 skip,
                 second?.visibility == View.VISIBLE &&
                     second.text.toString() == activity.getString(R.string.skip_label),
             )
+            return
+        }
+        if (hasSensorInDisplay) {
+            removeFooter()
+            show(skip, canSkip)
             return
         }
         show(skip, canSkipPicker)
@@ -352,36 +355,6 @@ internal class IosWizardStyle(activity: Activity, layout: GlifLayout) :
         button.setPadding(0, 0, 0, 0)
     }
 
-    /** A text at the end of the bar, for the pages that have no room for a button below. */
-    private fun addSkip() {
-        skip.setText(R.string.skip_label)
-        skip.setTextColor(accentText)
-        skip.setTextSize(TypedValue.COMPLEX_UNIT_SP, LINK_SP)
-        skip.typeface = MEDIUM
-        skip.isAllCaps = false
-        skip.stateListAnimator = null
-        skip.background =
-            RippleDrawable(
-                ripple(colors),
-                null,
-                GradientDrawable().apply {
-                    cornerRadius = BACK_DP * density / 2
-                    setColor(Color.WHITE)
-                },
-            )
-        skip.minWidth = px(BACK_DP)
-        skip.minimumWidth = px(BACK_DP)
-        skip.setPadding(px(12), 0, px(12), 0)
-        skip.visibility = View.GONE
-        skip.setOnClickListener { skip() }
-        content.addView(
-            skip,
-            FrameLayout.LayoutParams(WRAP, px(BACK_DP), Gravity.TOP or Gravity.END).apply {
-                marginEnd = px(8)
-            },
-        )
-    }
-
     /**
      * The choice of a screen lock has a row for this, but not on the way to a fingerprint or a
      * face.
@@ -392,10 +365,9 @@ internal class IosWizardStyle(activity: Activity, layout: GlifLayout) :
             BIOMETRICS.any { activity.intent.getBooleanExtra(it, false) } &&
             !activity.resources.getBoolean(R.bool.config_hide_skip_security_options_in_suw)
 
-    private fun skip() {
+    override fun skip() {
         if (!canSkipPicker) {
-            // Android asks whether this is meant.
-            layout.getMixin(FooterBarMixin::class.java)?.secondaryButtonView?.performClick()
+            super.skip()
             return
         }
         val intent = activity.intent
@@ -413,7 +385,6 @@ internal class IosWizardStyle(activity: Activity, layout: GlifLayout) :
 
     companion object {
         private const val MATCH = ViewGroup.LayoutParams.MATCH_PARENT
-        private const val WRAP = ViewGroup.LayoutParams.WRAP_CONTENT
         /** What the ring of the page before showed: the Wi-Fi page of the setup wizard. */
         private var reached = .22f
 
