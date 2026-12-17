@@ -35,5 +35,8 @@ android_library {
     kotlincflags: ["-Xcontext-parameters"],
     sdk_version: "current",
     min_sdk_version: "31",
-    visibility: ["//packages/apps/Settings:__pkg__"],
+    visibility: [
+        "//frameworks/base/packages/SystemUI:__subpackages__",
+        "//packages/apps/Settings:__pkg__",
+    ],
 }
