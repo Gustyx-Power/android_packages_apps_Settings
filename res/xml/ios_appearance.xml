@@ -52,6 +52,15 @@
             settings:keywords="@string/keywords_shade_panels" />
     </PreferenceCategory>
 
+    <PreferenceCategory
+        android:key="ios_shape_category"
+        android:title="@string/ios_controls_shape">
+        <com.android.settings.ios.IosControlsShapePreference
+            android:key="ios_shape"
+            android:title="@string/ios_controls_shape"
+            settings:keywords="@string/keywords_shade_panels" />
+    </PreferenceCategory>
+
     <com.android.settings.ios.IosNotePreference
         android:key="ios_controls_note"
         android:title="@string/ios_controls_note"

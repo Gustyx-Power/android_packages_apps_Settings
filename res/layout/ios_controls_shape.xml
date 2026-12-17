@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Gustyx-Power
+     SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:paddingVertical="16dp">
+    <com.android.settings.ios.IosShapeSample android:id="@+id/ios_shape_sample"
+        android:layout_width="match_parent" android:layout_height="132dp"
+        android:importantForAccessibility="no" />
+    <com.android.settings.ios.IosLiquidSeekBar android:id="@+id/ios_shape_slider"
+        style="@style/IosPercentageSlider"
+        android:layout_width="match_parent" android:layout_height="52dp"
+        android:layout_marginTop="8dp"
+        android:contentDescription="@string/ios_controls_shape" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="@string/ios_controls_square"
+            android:textSize="15sp" android:textColor="@color/ios_detail" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:gravity="end" android:text="@string/ios_controls_round"
+            android:textSize="15sp" android:textColor="@color/ios_detail" />
+    </LinearLayout>
+</LinearLayout>

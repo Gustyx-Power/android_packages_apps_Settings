@@ -123,7 +123,7 @@ class IosControlsPreference(context: Context, attrs: AttributeSet) :
 
     override fun picture(second: Boolean) = IosControlsPreview(context, isAndroid = second)
 
-    private companion object {
+    companion object {
         /** SystemUI reads it. */
         const val STYLE = "henshin_controls_style"
     }
@@ -262,22 +262,22 @@ internal class IosControlsPreview(context: Context, private val isAndroid: Boole
             }
         } else {
             for (column in 0..1) {
-                val x = 14f + 18f * column
-                canvas.box(x, 17f, x + 14.5f, 50f, 6f, card)
+                val x = 14f + 12.5f * column
+                canvas.box(x, 17f, x + 9f, 68.5f, 4.5f, card)
                 canvas.save()
-                canvas.clipRect(x, 33f - 6f * column, x + 14.5f, 50f)
-                canvas.box(x, 17f, x + 14.5f, 50f, 6f, if (column == 0) SUN else accent)
+                canvas.clipRect(x, 33f + 12f * column, x + 9f, 68.5f)
+                canvas.box(x, 17f, x + 9f, 68.5f, 4.5f, if (column == 0) SUN else accent)
                 canvas.restore()
             }
-            canvas.box(50f, 17f, 82f, 50f, 6f, card)
+            canvas.box(39f, 17f, 82f, 50f, 6f, card)
             for (row in 0..1) {
-                canvas.box(53.5f, 21f + 10f * row, 61f, 28.5f + 10f * row, 3.75f, accent)
-                canvas.box(64f, 23.5f + 10f * row, 78f, 26f + 10f * row, 1.2f, text)
+                canvas.box(42.5f, 21f + 10f * row, 50f, 28.5f + 10f * row, 3.75f, accent)
+                canvas.box(53f, 23.5f + 10f * row, 72f, 26f + 10f * row, 1.2f, text)
             }
-            for (i in 0..2) canvas.box(53.5f + 9f * i, 41f, 59.5f + 9f * i, 47f, 3f, text)
-            canvas.box(14f, 54f, 82f, 68.5f, 6f, card)
-            canvas.box(17f, 57f, 25.5f, 65.5f, 2.5f, accent)
-            canvas.box(29f, 60f, 56f, 62.5f, 1.2f, text)
+            for (i in 0..2) canvas.box(42.5f + 14f * i, 41f, 48.5f + 14f * i, 47f, 3f, text)
+            canvas.box(39f, 54f, 82f, 68.5f, 6f, card)
+            canvas.box(42f, 57f, 50.5f, 65.5f, 2.5f, accent)
+            canvas.box(54f, 60f, 72f, 62.5f, 1.2f, text)
             for (row in 0..1) for (column in 0..3) {
                 val x = 14f + 17.83f * column
                 val y = 72.5f + 18f * row
