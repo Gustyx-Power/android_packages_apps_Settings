@@ -193,7 +193,11 @@ class IosFaceProgressView(context: Context, attrs: AttributeSet) :
     private val ring = IosFaceRing(context)
     private val hole = Path()
     private val page =
-        Paint(Paint.ANTI_ALIAS_FLAG).apply { color = context.getColor(R.color.ios_bg) }
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color =
+                if (IosPages.isWizard(context)) IosWizardColors(context).ground
+                else context.getColor(R.color.ios_bg)
+        }
     private val green = context.getColor(R.color.ios_icon_green)
     private val empty = context.getColor(R.color.ios_fingerprint_empty)
     private val orange = context.getColor(R.color.ios_icon_orange)

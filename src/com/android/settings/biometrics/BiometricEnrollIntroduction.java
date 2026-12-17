@@ -600,7 +600,7 @@ public abstract class BiometricEnrollIntroduction extends BiometricEnrollBase
     @NonNull
     protected PorterDuffColorFilter getIconColorFilter() {
         if (mIconColorFilter == null) {
-            mIconColorFilter = IosPages.isEnabled(this)
+            mIconColorFilter = IosPages.isSetupEnabled(this)
                     ? new PorterDuffColorFilter(getColor(R.color.ios_accent),
                             PorterDuff.Mode.SRC_IN)
                     : new PorterDuffColorFilter(

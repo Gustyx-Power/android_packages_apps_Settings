@@ -65,7 +65,7 @@ public class FingerprintEnrollFinish extends BiometricEnrollBase {
                 mFingerprintManager.getSensorPropertiesInternal();
         mCanAssumeSfps = props != null && props.size() == 1 && props.get(0).isAnySidefpsType();
         if (mCanAssumeSfps) {
-            setContentView(IosPages.select(this, R.layout.ios_fingerprint_finish,
+            setContentView(IosPages.selectSetup(this, R.layout.ios_fingerprint_finish,
                     R.layout.sfps_enroll_finish));
         } else {
             setContentView(R.layout.fingerprint_enroll_finish);

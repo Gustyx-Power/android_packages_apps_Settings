@@ -148,7 +148,7 @@ public class FaceEnrollIntroduction extends BiometricEnrollIntroduction {
             return;
         }
 
-        if (IosPages.isEnabled(this)) {
+        if (IosPages.isSetupEnabled(this)) {
             findViewById(R.id.illustrationImage).setVisibility(View.GONE);
             findViewById(R.id.ios_face).setVisibility(View.VISIBLE);
         }

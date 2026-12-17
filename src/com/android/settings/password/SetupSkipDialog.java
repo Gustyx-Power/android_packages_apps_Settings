@@ -26,7 +26,6 @@ import static com.android.settings.password.ChooseLockSettingsHelper.EXTRA_KEY_I
 import static com.android.settings.password.ChooseLockSettingsHelper.EXTRA_KEY_USE_EXPRESSIVE_STYLE;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.app.Dialog;
 import android.app.settings.SettingsEnums;
 import android.content.Context;
@@ -38,6 +37,7 @@ import android.view.inputmethod.InputMethodManager;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.FragmentManager;
 
 import com.android.internal.widget.LockPatternUtils;
@@ -45,6 +45,7 @@ import com.android.settings.R;
 import com.android.settings.Utils;
 import com.android.settings.biometrics.BiometricUtils;
 import com.android.settings.core.instrumentation.InstrumentedDialogFragment;
+import com.android.settings.ios.IosPages;
 
 public class SetupSkipDialog extends InstrumentedDialogFragment
         implements DialogInterface.OnClickListener {
@@ -115,6 +116,9 @@ public class SetupSkipDialog extends InstrumentedDialogFragment
     }
 
     private Context getExpressiveContext() {
+        if (IosPages.isSetupEnabled(getContext())) {
+            return getContext();
+        }
         return new ContextThemeWrapper(getContext(), R.style.Theme_LockSettings_Expressive);
     }
 

@@ -48,7 +48,7 @@ public class FaceEnrollAccessibilityToggle extends LinearLayout {
         super(context, attrs, defStyleAttr);
 
         LayoutInflater.from(context).inflate(
-                IosPages.select(context, R.layout.ios_face_accessibility_toggle,
+                IosPages.selectSetup(context, R.layout.ios_face_accessibility_toggle,
                         R.layout.face_enroll_accessibility_toggle),
                 this, true /* attachToRoot */);
 

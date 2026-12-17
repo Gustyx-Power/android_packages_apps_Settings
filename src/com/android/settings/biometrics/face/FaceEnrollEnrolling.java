@@ -102,7 +102,7 @@ public class FaceEnrollEnrolling extends BiometricsEnrollEnrolling {
             BiometricsSplitScreenDialog.newInstance(TYPE_FACE, true /*destroyActivity*/)
                     .show(getSupportFragmentManager(), BiometricsSplitScreenDialog.class.getName());
         }
-        setContentView(IosPages.select(this, R.layout.ios_face_enroll_enrolling,
+        setContentView(IosPages.selectSetup(this, R.layout.ios_face_enroll_enrolling,
                 R.layout.face_enroll_enrolling));
         setHeaderText(R.string.security_settings_face_enroll_repeat_title);
         mErrorText = findViewById(R.id.error_text);

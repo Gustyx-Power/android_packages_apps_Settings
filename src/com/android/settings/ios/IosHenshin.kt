@@ -98,12 +98,7 @@ class IosHenshinBannerPreference(context: Context, attrs: AttributeSet? = null) 
  */
 class IosHenshinMark(context: Context, attrs: AttributeSet? = null) : View(context, attrs) {
 
-    private val letter =
-        PathParser.createPathFromPathData(
-            "M171,3V56Q171,67 185,68Q153,77 123,94V48Q123,34 134,25Z" +
-                "M301,1V32Q274,37 248,47Q257,41 257,31Q257,22 265,16Z" +
-                "M123,122Q176,82 239,66Q270,58 301,52V129Q301,143 290,152L253,182V109Q253,95 239,96Q213,97 194,104Q170,112 170,132Q170,146 160,157L123,199Z"
-        )
+    private val letter = PathParser.createPathFromPathData(LETTER)
     private val ring =
         RectF(
             RING_X - RING_WIDTH / 2,
@@ -288,7 +283,11 @@ class IosHenshinMark(context: Context, attrs: AttributeSet? = null) : View(conte
         canvas.restoreToCount(saved)
     }
 
-    private companion object {
+    internal companion object {
+        const val LETTER =
+            "M171,3V56Q171,67 185,68Q153,77 123,94V48Q123,34 134,25Z" +
+                "M301,1V32Q274,37 248,47Q257,41 257,31Q257,22 265,16Z" +
+                "M123,122Q176,82 239,66Q270,58 301,52V129Q301,143 290,152L253,182V109Q253,95 239,96Q213,97 194,104Q170,112 170,132Q170,146 160,157L123,199Z"
         const val WIDTH = 400f
         const val HEIGHT = 220f
         const val RING_X = 200f

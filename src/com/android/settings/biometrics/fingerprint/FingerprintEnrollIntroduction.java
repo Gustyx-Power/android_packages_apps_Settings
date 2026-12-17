@@ -87,7 +87,7 @@ public class FingerprintEnrollIntroduction extends BiometricEnrollIntroduction {
 
         mDevicePolicyManager = getSystemService(DevicePolicyManager.class);
 
-        if (IosPages.isEnabled(this)) {
+        if (IosPages.isSetupEnabled(this)) {
             findViewById(R.id.illustrationImage).setVisibility(View.GONE);
             findViewById(R.id.ios_fingerprint_demo).setVisibility(View.VISIBLE);
         }

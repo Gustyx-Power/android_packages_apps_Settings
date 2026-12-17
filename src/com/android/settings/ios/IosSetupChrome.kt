@@ -38,22 +38,27 @@ import com.google.android.setupdesign.R as SudR
  * reset. They take their colors and shapes from the wallpaper and from a partner overlay, some of
  * it after inflation, so a theme alone cannot change them.
  *
- * The setup wizard itself keeps the look of Android.
+ * In the setup wizard the pages continue the ones before them instead, see [IosWizardStyle].
  */
 class IosSetupChrome : Application.ActivityLifecycleCallbacks {
 
     /** Comes before the fragments start, so that a dialog that returns has the look as well. */
     override fun onActivityStarted(activity: Activity) {
-        if (!IosPages.isEnabled(activity)) return
-        activity.window.decorView.findGlifLayout() ?: return
+        if (!IosPages.isSetupEnabled(activity)) return
+        val layout = activity.window.decorView.findGlifLayout() ?: return
+        if (IosPages.isWizard(activity) && !IosWizardStyle.knows(activity, layout)) return
         activity.theme.applyStyle(R.style.ThemeOverlay_Ios_SetupDialogs, /* force= */ true)
     }
 
     override fun onActivityResumed(activity: Activity) {
-        if (!IosPages.isEnabled(activity)) return
+        if (!IosPages.isSetupEnabled(activity)) return
         val layout = activity.window.decorView.findGlifLayout() ?: return
         if (layout.getTag(R.id.ios_setup_chrome) != null) return
-        val style = Style(activity, layout)
+        val isWizard = IosPages.isWizard(activity)
+        if (isWizard && !IosWizardStyle.knows(activity, layout)) return
+        // On the first start there is no layout yet where a fragment brings it.
+        activity.theme.applyStyle(R.style.ThemeOverlay_Ios_SetupDialogs, /* force= */ true)
+        val style = if (isWizard) IosWizardStyle(activity, layout) else PlainStyle(activity, layout)
         layout.setTag(R.id.ios_setup_chrome, style)
         style.attach()
     }
@@ -66,21 +71,14 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
             else -> null
         }
 
-    private class Style(private val activity: Activity, private val layout: GlifLayout) :
+    /** Keeps the look of a page while SetupCompat works against it. */
+    internal abstract class Style(val activity: Activity, val layout: GlifLayout) :
         ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
-        private val density = activity.resources.displayMetrics.density
-        private val label = activity.getColor(R.color.ios_label)
-        private val detail = activity.getColor(R.color.ios_detail)
-        private val page = activity.getColor(R.color.ios_bg)
-        private val primaryText = activity.getColorStateList(R.color.ios_alert_button_primary_text)
-        private val secondaryText = activity.getColorStateList(R.color.ios_alert_button_text)
-        private val symbol = tile()
-        private val accentText = ColorStateList.valueOf(activity.getColor(R.color.ios_accent))
+        val density = activity.resources.displayMetrics.density
 
-        private fun px(dp: Int) = (dp * density).toInt()
+        fun px(dp: Int) = (dp * density).toInt()
 
-        fun attach() {
-            activity.window.setBackgroundDrawable(ColorDrawable(page))
+        open fun attach() {
             layout.addOnAttachStateChangeListener(this)
             layout.viewTreeObserver.addOnPreDrawListener(this)
             apply()
@@ -100,7 +98,39 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
             return true
         }
 
-        private fun apply() {
+        abstract fun apply()
+
+        /** Only once: the layout asks for the insets again each time, and so for another frame. */
+        fun removeProtections() {
+            val view =
+                layout.findViewById<View>(SudR.id.sud_layout_protection) as? ProtectionLayout
+                    ?: return
+            if (view.getTag(R.id.ios_setup_chrome) != null) return
+            view.setTag(R.id.ios_setup_chrome, true)
+            view.setProtections(emptyList())
+        }
+
+        fun show(view: View?, isShown: Boolean) {
+            val wanted = if (isShown) View.VISIBLE else View.GONE
+            if (view != null && view.visibility != wanted) view.visibility = wanted
+        }
+    }
+
+    private class PlainStyle(activity: Activity, layout: GlifLayout) : Style(activity, layout) {
+        private val label = activity.getColor(R.color.ios_label)
+        private val detail = activity.getColor(R.color.ios_detail)
+        private val page = activity.getColor(R.color.ios_bg)
+        private val primaryText = activity.getColorStateList(R.color.ios_alert_button_primary_text)
+        private val secondaryText = activity.getColorStateList(R.color.ios_alert_button_text)
+        private val symbol = tile()
+        private val accentText = ColorStateList.valueOf(activity.getColor(R.color.ios_accent))
+
+        override fun attach() {
+            activity.window.setBackgroundDrawable(ColorDrawable(page))
+            super.attach()
+        }
+
+        override fun apply() {
             plain(layout)
             for (id in CONTAINERS) layout.findViewById<View>(id)?.let(::plain)
             // Long pages scroll below the status bar otherwise.
@@ -110,8 +140,7 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
             (layout.findViewById<View>(SudR.id.sud_scroll_view) as? ViewGroup)?.let {
                 if (!it.clipToPadding) it.clipToPadding = true
             }
-            (layout.findViewById<View>(SudR.id.sud_layout_protection) as? ProtectionLayout)
-                ?.setProtections(emptyList())
+            removeProtections()
             layout.getMixin(StatusBarMixin::class.java)?.let {
                 if ((it.statusBarBackground as? ColorDrawable)?.color != page) {
                     it.statusBarBackground = ColorDrawable(page)
@@ -293,11 +322,6 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
             button.setTextSize(TypedValue.COMPLEX_UNIT_SP, TEXT_SP)
             button.typeface = MEDIUM
         }
-
-        private fun show(view: View?, isShown: Boolean) {
-            val wanted = if (isShown) View.VISIBLE else View.GONE
-            if (view != null && view.visibility != wanted) view.visibility = wanted
-        }
     }
 
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
@@ -310,7 +334,7 @@ class IosSetupChrome : Application.ActivityLifecycleCallbacks {
 
     override fun onActivityDestroyed(activity: Activity) = Unit
 
-    private companion object {
+    internal companion object {
         val CONTAINERS =
             intArrayOf(
                 SudR.id.suc_layout_status,

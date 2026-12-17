@@ -177,7 +177,9 @@ public class ConfirmLockPassword extends ConfirmDeviceCredentialBaseActivity {
                 case ConfirmCredentialTheme.EXPRESSIVE -> R.layout.confirm_lock_password_expressive;
                 default -> R.layout.confirm_lock_password;
             };
-            final boolean isIos = IosPages.isEnabled(activity)
+            // Whoever got the phone back after a reset has to pass the page of Android.
+            final boolean isIos = (mFrp ? IosPages.isEnabled(activity)
+                            : IosPages.isSetupEnabled(activity))
                     && activity.getConfirmCredentialTheme() != ConfirmCredentialTheme.DARK;
             if (isIos) {
                 layoutId = R.layout.ios_confirm_lock_password;

@@ -52,7 +52,9 @@ class IosFingerprintView(context: Context, attrs: AttributeSet? = null) :
             strokeWidth = 5f
         }
     private val empty = context.getColor(R.color.ios_fingerprint_empty)
-    private val full = context.getColor(R.color.ios_icon_pink)
+    private val full =
+        if (IosPages.isWizard(context)) IosWizardColors(context).accent
+        else context.getColor(R.color.ios_icon_pink)
     private val red = context.getColor(R.color.ios_red)
     private val errorColors =
         setOf(
@@ -288,7 +290,7 @@ class IosSideSensorView(context: Context, attrs: AttributeSet? = null) : View(co
         @JvmStatic
         fun show(activity: Activity, rotation: Int): Boolean {
             val view = activity.findViewById<View>(R.id.ios_side_sensor) ?: return false
-            val shown = rotation == Surface.ROTATION_0 && IosPages.isEnabled(activity)
+            val shown = rotation == Surface.ROTATION_0 && IosPages.isSetupEnabled(activity)
             view.visibility = if (shown) View.VISIBLE else View.GONE
             if (shown) {
                 activity.findViewById<View>(R.id.illustration_lottie)?.visibility = View.GONE

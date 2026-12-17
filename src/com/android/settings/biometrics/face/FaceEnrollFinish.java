@@ -35,7 +35,7 @@ public class FaceEnrollFinish extends BiometricEnrollBase {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(IosPages.select(this, R.layout.ios_face_enroll_finish,
+        setContentView(IosPages.selectSetup(this, R.layout.ios_face_enroll_finish,
                 R.layout.face_enroll_finish));
         setHeaderText(R.string.security_settings_face_enroll_finish_title);
 

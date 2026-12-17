@@ -575,7 +575,7 @@ public class ChooseLockPassword extends SettingsActivity {
         @Override
         public View onCreateView(LayoutInflater inflater, ViewGroup container,
                 Bundle savedInstanceState) {
-            if (IosPages.isEnabled(getActivity())) {
+            if (IosPages.isSetupEnabled(getActivity())) {
                 return inflater.inflate(R.layout.ios_choose_lock_password, container, false);
             }
             return mIsExpressiveStyle

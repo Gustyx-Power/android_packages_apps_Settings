@@ -161,7 +161,7 @@ public class FaceEnrollEducation extends BiometricEnrollBase {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        setContentView(IosPages.select(this, R.layout.ios_face_enroll_education,
+        setContentView(IosPages.selectSetup(this, R.layout.ios_face_enroll_education,
                 R.layout.face_enroll_education));
         mIosFace = findViewById(R.id.ios_face);
 

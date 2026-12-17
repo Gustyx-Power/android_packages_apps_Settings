@@ -162,7 +162,8 @@ public class ChooseLockPatternSize extends SettingsActivity {
 
         @Override
         protected RecyclerView.Adapter onCreateAdapter(PreferenceScreen preferenceScreen) {
-            if (!IosPages.isEnabled(requireActivity())
+            if ((!IosPages.isSetupEnabled(requireActivity())
+                    || IosPages.isWizard(requireActivity()))
                     && ThemeHelper.shouldApplyGlifExpressiveStyle(requireContext())) {
                 return new PreferenceAdapterInSuw(preferenceScreen);
             }

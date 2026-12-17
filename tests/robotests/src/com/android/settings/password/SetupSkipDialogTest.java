@@ -28,12 +28,13 @@ import static org.mockito.Mockito.when;
 import android.hardware.face.FaceManager;
 import android.hardware.fingerprint.FingerprintManager;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.FragmentActivity;
-import androidx.test.core.app.ApplicationProvider;
 
 import com.android.settings.R;
 import com.android.settings.biometrics.BiometricUtils;
 import com.android.settings.testutils.FakeFeatureFactory;
+import com.android.settings.testutils.shadow.ShadowAlertDialogCompat;
 import com.android.settings.testutils.shadow.ShadowUtils;
 
 import org.junit.Before;
@@ -46,13 +47,10 @@ import org.mockito.junit.MockitoRule;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.annotation.Config;
-import org.robolectric.shadow.api.Shadow;
-import org.robolectric.shadows.ShadowAlertDialog;
-import org.robolectric.shadows.ShadowApplication;
 import org.robolectric.shadows.ShadowLooper;
 
 @RunWith(RobolectricTestRunner.class)
-@Config(shadows = {ShadowUtils.class, ShadowAlertDialog.class})
+@Config(shadows = {ShadowUtils.class, ShadowAlertDialogCompat.class})
 public class SetupSkipDialogTest {
 
     @Rule
@@ -70,18 +68,17 @@ public class SetupSkipDialogTest {
         ShadowUtils.setFaceManager(mFaceManager);
         mFakeFeatureFactory = FakeFeatureFactory.setupForTest();
         mActivity = Robolectric.setupActivity(FragmentActivity.class);
+        mActivity.setTheme(androidx.appcompat.R.style.Theme_AppCompat);
 
         when(mFakeFeatureFactory.mFaceFeatureProvider.isSetupWizardSupported(any())).thenReturn(
                 true);
     }
 
-    private ShadowAlertDialog getShadowAlertDialog() {
+    private ShadowAlertDialogCompat getShadowAlertDialog() {
         ShadowLooper.idleMainLooper();
-        ShadowApplication shadowApplication = Shadow.extract(
-                ApplicationProvider.getApplicationContext());
-        ShadowAlertDialog shadowAlertDialog = shadowApplication.getLatestAlertDialog();
-        assertThat(shadowAlertDialog).isNotNull();
-        return shadowAlertDialog;
+        AlertDialog alertDialog = ShadowAlertDialogCompat.getLatestAlertDialog();
+        assertThat(alertDialog).isNotNull();
+        return ShadowAlertDialogCompat.shadowOf(alertDialog);
     }
 
     private String getSkipSetupTitle(int credentialType, boolean hasFingerprint,
@@ -118,7 +115,7 @@ public class SetupSkipDialogTest {
                 /* isExpressiveStyle */ false);
         setupSkipDialog.show(mActivity.getSupportFragmentManager());
 
-        ShadowAlertDialog shadowAlertDialog = getShadowAlertDialog();
+        ShadowAlertDialogCompat shadowAlertDialog = getShadowAlertDialog();
         assertThat(shadowAlertDialog.getTitle().toString()).isEqualTo(
                 mActivity.getString(R.string.lock_screen_intro_skip_title));
         assertThat(shadowAlertDialog.getMessage().toString()).isEqualTo(
@@ -139,7 +136,7 @@ public class SetupSkipDialogTest {
                 /* isExpressiveStyle */ false);
         setupSkipDialog.show(mActivity.getSupportFragmentManager());
 
-        ShadowAlertDialog shadowAlertDialog = getShadowAlertDialog();
+        ShadowAlertDialogCompat shadowAlertDialog = getShadowAlertDialog();
         assertThat(shadowAlertDialog.getTitle().toString()).isEqualTo(
                 mActivity.getString(R.string.lock_screen_intro_skip_title));
         assertThat(shadowAlertDialog.getMessage().toString()).isEqualTo(
@@ -163,7 +160,7 @@ public class SetupSkipDialogTest {
                 /* isExpressiveStyle */ true);
         setupSkipDialog.show(mActivity.getSupportFragmentManager());
 
-        ShadowAlertDialog shadowAlertDialog = getShadowAlertDialog();
+        ShadowAlertDialogCompat shadowAlertDialog = getShadowAlertDialog();
         assertThat(shadowAlertDialog.getTitle().toString()).isEqualTo(
                 getSkipSetupTitle(CREDENTIAL_TYPE_PIN, hasFingerprint, hasFace));
         assertThat(shadowAlertDialog.getMessage().toString()).isEqualTo(
@@ -187,7 +184,7 @@ public class SetupSkipDialogTest {
                 /* isExpressiveStyle */ true);
         setupSkipDialog.show(mActivity.getSupportFragmentManager());
 
-        ShadowAlertDialog shadowAlertDialog = getShadowAlertDialog();
+        ShadowAlertDialogCompat shadowAlertDialog = getShadowAlertDialog();
         assertThat(shadowAlertDialog.getTitle().toString()).isEqualTo(
                 getSkipSetupTitle(CREDENTIAL_TYPE_PIN, hasFingerprint, hasFace));
         assertThat(shadowAlertDialog.getMessage().toString()).isEqualTo(
@@ -211,7 +208,7 @@ public class SetupSkipDialogTest {
                 /* isExpressiveStyle */ true);
         setupSkipDialog.show(mActivity.getSupportFragmentManager());
 
-        ShadowAlertDialog shadowAlertDialog = getShadowAlertDialog();
+        ShadowAlertDialogCompat shadowAlertDialog = getShadowAlertDialog();
         assertThat(shadowAlertDialog.getTitle().toString()).isEqualTo(
                 getSkipSetupTitle(CREDENTIAL_TYPE_PATTERN, hasFingerprint, hasFace));
         assertThat(shadowAlertDialog.getMessage().toString()).isEqualTo(
@@ -235,7 +232,7 @@ public class SetupSkipDialogTest {
                 /* isExpressiveStyle */ true);
         setupSkipDialog.show(mActivity.getSupportFragmentManager());
 
-        ShadowAlertDialog shadowAlertDialog = getShadowAlertDialog();
+        ShadowAlertDialogCompat shadowAlertDialog = getShadowAlertDialog();
         assertThat(shadowAlertDialog.getTitle().toString()).isEqualTo(
                 getSkipSetupTitle(CREDENTIAL_TYPE_PATTERN, hasFingerprint, hasFace));
         assertThat(shadowAlertDialog.getMessage().toString()).isEqualTo(
@@ -259,7 +256,7 @@ public class SetupSkipDialogTest {
                 /* isExpressiveStyle */ false);
         setupSkipDialog.show(mActivity.getSupportFragmentManager());
 
-        ShadowAlertDialog shadowAlertDialog = getShadowAlertDialog();
+        ShadowAlertDialogCompat shadowAlertDialog = getShadowAlertDialog();
         assertThat(shadowAlertDialog.getTitle().toString()).isEqualTo(
                 getSkipSetupTitle(CREDENTIAL_TYPE_PIN, hasFingerprint, hasFace));
         assertThat(shadowAlertDialog.getMessage().toString()).isEqualTo(
@@ -283,7 +280,7 @@ public class SetupSkipDialogTest {
                 /* isExpressiveStyle */ false);
         setupSkipDialog.show(mActivity.getSupportFragmentManager());
 
-        ShadowAlertDialog shadowAlertDialog = getShadowAlertDialog();
+        ShadowAlertDialogCompat shadowAlertDialog = getShadowAlertDialog();
         assertThat(shadowAlertDialog.getTitle().toString()).isEqualTo(
                 getSkipSetupTitle(CREDENTIAL_TYPE_PASSWORD, hasFingerprint, hasFace));
         assertThat(shadowAlertDialog.getMessage().toString()).isEqualTo(
@@ -307,7 +304,7 @@ public class SetupSkipDialogTest {
                 /* isExpressiveStyle */ false);
         setupSkipDialog.show(mActivity.getSupportFragmentManager());
 
-        ShadowAlertDialog shadowAlertDialog = getShadowAlertDialog();
+        ShadowAlertDialogCompat shadowAlertDialog = getShadowAlertDialog();
         assertThat(shadowAlertDialog.getTitle().toString()).isEqualTo(
                 getSkipSetupTitle(CREDENTIAL_TYPE_PATTERN, hasFingerprint, hasFace));
         assertThat(shadowAlertDialog.getMessage().toString()).isEqualTo(
@@ -331,7 +328,7 @@ public class SetupSkipDialogTest {
                 /* isExpressiveStyle */ false);
         setupSkipDialog.show(mActivity.getSupportFragmentManager());
 
-        ShadowAlertDialog shadowAlertDialog = getShadowAlertDialog();
+        ShadowAlertDialogCompat shadowAlertDialog = getShadowAlertDialog();
         assertThat(shadowAlertDialog.getTitle().toString()).isEqualTo(
                 getSkipSetupTitle(CREDENTIAL_TYPE_PIN, hasFingerprint, hasFace));
         assertThat(shadowAlertDialog.getMessage().toString()).isEqualTo(
@@ -355,7 +352,7 @@ public class SetupSkipDialogTest {
                 /* isExpressiveStyle */ false);
         setupSkipDialog.show(mActivity.getSupportFragmentManager());
 
-        ShadowAlertDialog shadowAlertDialog = getShadowAlertDialog();
+        ShadowAlertDialogCompat shadowAlertDialog = getShadowAlertDialog();
         assertThat(shadowAlertDialog.getTitle().toString()).isEqualTo(
                 getSkipSetupTitle(CREDENTIAL_TYPE_PASSWORD, hasFingerprint, hasFace));
         assertThat(shadowAlertDialog.getMessage().toString()).isEqualTo(
@@ -379,7 +376,7 @@ public class SetupSkipDialogTest {
                 /* isExpressiveStyle */ false);
         setupSkipDialog.show(mActivity.getSupportFragmentManager());
 
-        ShadowAlertDialog shadowAlertDialog = getShadowAlertDialog();
+        ShadowAlertDialogCompat shadowAlertDialog = getShadowAlertDialog();
         assertThat(shadowAlertDialog.getTitle().toString()).isEqualTo(
                 getSkipSetupTitle(CREDENTIAL_TYPE_PATTERN, hasFingerprint, hasFace));
         assertThat(shadowAlertDialog.getMessage().toString()).isEqualTo(
@@ -403,7 +400,7 @@ public class SetupSkipDialogTest {
                 /* isExpressiveStyle */ false);
         setupSkipDialog.show(mActivity.getSupportFragmentManager());
 
-        ShadowAlertDialog shadowAlertDialog = getShadowAlertDialog();
+        ShadowAlertDialogCompat shadowAlertDialog = getShadowAlertDialog();
         assertThat(shadowAlertDialog.getTitle().toString()).isEqualTo(
                 getSkipSetupTitle(CREDENTIAL_TYPE_PIN, hasFingerprint, hasFace));
         assertThat(shadowAlertDialog.getMessage().toString()).isEqualTo(
@@ -427,7 +424,7 @@ public class SetupSkipDialogTest {
                 /* isExpressiveStyle */ false);
         setupSkipDialog.show(mActivity.getSupportFragmentManager());
 
-        ShadowAlertDialog shadowAlertDialog = getShadowAlertDialog();
+        ShadowAlertDialogCompat shadowAlertDialog = getShadowAlertDialog();
         assertThat(shadowAlertDialog.getTitle().toString()).isEqualTo(
                 getSkipSetupTitle(CREDENTIAL_TYPE_PASSWORD, hasFingerprint, hasFace));
         assertThat(shadowAlertDialog.getMessage().toString()).isEqualTo(
@@ -451,7 +448,7 @@ public class SetupSkipDialogTest {
                 /* isExpressiveStyle */ false);
         setupSkipDialog.show(mActivity.getSupportFragmentManager());
 
-        ShadowAlertDialog shadowAlertDialog = getShadowAlertDialog();
+        ShadowAlertDialogCompat shadowAlertDialog = getShadowAlertDialog();
         assertThat(shadowAlertDialog.getTitle().toString()).isEqualTo(
                 getSkipSetupTitle(CREDENTIAL_TYPE_PATTERN, hasFingerprint, hasFace));
         assertThat(shadowAlertDialog.getMessage().toString()).isEqualTo(
