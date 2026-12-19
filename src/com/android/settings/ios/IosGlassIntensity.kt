@@ -13,6 +13,9 @@ import android.widget.Toolbar
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.lerp
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import kotlin.math.roundToInt
@@ -47,6 +50,22 @@ object IosGlassIntensity {
         val delta = (value - DEFAULT) / 50f
         return original + delta * (if (delta < 0) original - clear else opaque - original)
     }
+
+    /** How much the glass blurs, in dp: the same curve as HenshinGlass.frost of SystemUI. */
+    fun frost(value: Int): Float =
+        if (value < DEFAULT) 5f + 9f * value / DEFAULT
+        else 14f + 16f * (value - DEFAULT) / (100 - DEFAULT)
+
+    /** The old intensity of a blur in dp, so that older readers of the setting stay in step. */
+    fun intensity(blur: Float): Int =
+        if (blur <= 14f) ((blur - 5f) / 9f * DEFAULT).roundToInt().coerceIn(0, 50)
+        else (DEFAULT + (blur - 14f) / 16f * 50).roundToInt().coerceIn(50, 100)
+
+    /** The corners of HenshinOS blocks: the same curve as HenshinGlass.corner of SystemUI. */
+    fun corner(roundness: Int): Dp =
+        if (roundness < GlassStyle.DEFAULT_CORNER)
+            lerp(8.dp, 26.dp, roundness / GlassStyle.DEFAULT_CORNER.toFloat())
+        else lerp(26.dp, 40.dp, (roundness - GlassStyle.DEFAULT_CORNER) / 50f)
 
     /** Adjust only the translucent fill, leaving text, rim and navigation glyph intact. */
     fun attach(fragment: SettingsPreferenceFragment) {

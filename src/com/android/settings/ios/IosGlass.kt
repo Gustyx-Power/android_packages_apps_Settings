@@ -6,6 +6,7 @@
 package com.android.settings.ios
 
 import android.content.SharedPreferences
+import android.provider.Settings
 import android.view.View
 import android.view.ViewGroup
 import androidx.annotation.ColorInt
@@ -14,8 +15,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.MutableIntState
-import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -36,9 +37,13 @@ import com.android.settings.R
 import com.kyant.backdrop.backdrops.rememberCanvasBackdrop
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
+import com.kyant.backdrop.effects.colorControls
 import com.kyant.backdrop.effects.lens
-import com.kyant.backdrop.effects.vibrancy
-import com.kyant.shapes.Capsule
+import com.kyant.backdrop.highlight.Highlight
+import com.kyant.backdrop.highlight.HighlightStyle
+import com.kyant.backdrop.shadow.Shadow
+import com.kyant.shapes.RoundedRectangle
+import androidx.compose.ui.unit.DpOffset
 
 private const val HEADER_SCALE = 2
 
@@ -75,9 +80,9 @@ object IosGlass {
         while (anchor.parent !== container) anchor = anchor.parent as View
 
         // The glass samples the list; bump this whenever the list moves or relayouts.
-        val revision = mutableIntStateOf(0)
-        source.viewTreeObserver.addOnScrollChangedListener { revision.intValue++ }
-        source.viewTreeObserver.addOnGlobalLayoutListener { revision.intValue++ }
+        val revision = mutableStateOf(0)
+        source.viewTreeObserver.addOnScrollChangedListener { revision.value++ }
+        source.viewTreeObserver.addOnGlobalLayoutListener { revision.value++ }
 
         val glass =
             ComposeView(container.context).apply {
@@ -104,7 +109,7 @@ object IosGlass {
                 }
                 glass.translationX = (targetLocation[0] - containerLocation[0]).toFloat()
                 glass.translationY = (targetLocation[1] - containerLocation[1]).toFloat()
-                revision.intValue++
+                revision.value++
             }
         target.addOnLayoutChangeListener(follow)
         container.addOnLayoutChangeListener(follow)
@@ -115,26 +120,42 @@ object IosGlass {
 @Composable
 private fun GlassContent(
     source: View,
-    revision: MutableIntState,
+    revision: MutableState<Int>,
     style: IosGlass.Style,
     @ColorInt base: Int,
 ) {
     val dark = isSystemInDarkTheme()
-    val intensity = remember(source) { mutableIntStateOf(IosGlassIntensity.read(source.context)) }
+    val glassStyle = remember(source) { mutableStateOf(IosGlassFragment.readStyle(source.context)) }
     DisposableEffect(source) {
+        val resolver = source.context.contentResolver
         val preferences = IosGlassIntensity.preferences(source.context)
-        val listener =
+        val listener: (() -> Unit) = { glassStyle.value = IosGlassFragment.readStyle(source.context) }
+        val preferenceListener =
             SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-                if (key == IosGlassIntensity.KEY)
-                    intensity.intValue = IosGlassIntensity.read(source.context)
+                if (key == IosGlassIntensity.KEY) listener()
             }
-        preferences.registerOnSharedPreferenceChangeListener(listener)
-        onDispose { preferences.unregisterOnSharedPreferenceChangeListener(listener) }
+        val settingListener =
+            object :
+                android.database.ContentObserver(
+                    android.os.Handler(android.os.Looper.getMainLooper())
+                ) {
+                override fun onChange(selfChange: Boolean, uri: android.net.Uri?) {
+                    listener()
+                }
+            }
+        preferences.registerOnSharedPreferenceChangeListener(preferenceListener)
+        resolver.registerContentObserver(Settings.Secure.getUriFor(GlassStyle.KEY), false, settingListener)
+        onDispose {
+            preferences.unregisterOnSharedPreferenceChangeListener(preferenceListener)
+            resolver.unregisterContentObserver(settingListener)
+        }
     }
+    val styleNow = glassStyle.value
+    val intensity = remember(styleNow) { IosGlassIntensity.intensity(styleNow.blur) }
     val glassPosition = remember { FloatArray(2) }
     val sourcePosition = remember { IntArray(2) }
     val backdrop = rememberCanvasBackdrop {
-        revision.intValue // Redraw when the list scrolls or relayouts.
+        revision.value // Redraw when the list scrolls or relayouts.
         source.getLocationInWindow(sourcePosition)
         drawIntoCanvas { canvas ->
             val native = canvas.nativeCanvas
@@ -163,38 +184,106 @@ private fun GlassContent(
             IosGlass.Style.SEARCH,
             IosGlass.Style.FIELD -> {
                 val field = style == IosGlass.Style.FIELD
-                // Values of the spike the owner reviewed.
+                val shape = RoundedRectangle(IosGlassIntensity.corner(styleNow.corner))
                 val surface =
-                    if (field)
-                        colorResource(R.color.ios_card)
-                            .copy(
+                    styleNow.surfaceColor?.let { Color(it) }
+                        ?: if (field)
+                            colorResource(R.color.ios_card)
+                                .copy(
+                                    alpha =
+                                        IosGlassIntensity.opacity(
+                                            intensity,
+                                            .6f,
+                                            .42f,
+                                            .88f,
+                                        )
+                                )
+                        else
+                            Color.White.copy(
                                 alpha =
-                                    IosGlassIntensity.opacity(intensity.intValue, .6f, .42f, .88f)
+                                    if (dark)
+                                        IosGlassIntensity.opacity(intensity, .08f, .04f, .18f)
+                                    else
+                                        IosGlassIntensity.opacity(intensity, .35f, .22f, .68f)
                             )
-                    else
-                        Color.White.copy(
-                            alpha =
-                                if (dark)
-                                    IosGlassIntensity.opacity(intensity.intValue, .08f, .04f, .18f)
-                                else IosGlassIntensity.opacity(intensity.intValue, .35f, .22f, .68f)
-                        )
                 positioned.drawBackdrop(
                     backdrop = backdrop,
-                    shape = { Capsule() },
+                    shape = { shape },
                     effects = {
-                        vibrancy()
-                        blur((if (field) 12 else 4).dp.toPx())
-                        lens(16.dp.toPx(), 32.dp.toPx())
+                        blur(styleNow.blur.dp.toPx())
+                        lens(
+                            styleNow.refractionHeight.dp.toPx(),
+                            styleNow.refractionAmount.dp.toPx(),
+                            depthEffect = styleNow.depth,
+                            chromaticAberration = styleNow.chromaticAberration,
+                        )
+                        colorControls(
+                            brightness = styleNow.brightness,
+                            contrast = styleNow.contrast,
+                            saturation = styleNow.saturation,
+                        )
+                    },
+                    highlight = {
+                        if (!styleNow.highlight) null
+                        else
+                            Highlight(
+                                width = styleNow.highlightWidth.dp,
+                                blurRadius = styleNow.highlightBlur.dp,
+                                alpha =
+                                    if (dark) styleNow.highlightAlpha * .8f
+                                    else styleNow.highlightAlpha,
+                                style =
+                                    styleNow.highlightColor?.let {
+                                        HighlightStyle.Default(color = Color(it))
+                                    } ?: HighlightStyle.Default,
+                            )
+                    },
+                    shadow = {
+                        if (!styleNow.shadow) null
+                        else
+                            Shadow(
+                                radius = styleNow.shadowRadius.dp,
+                                offset = DpOffset(0.dp, styleNow.shadowOffset.dp),
+                                color =
+                                    (styleNow.shadowColor?.let { Color(it) }
+                                            ?: Color(0xFF0B1220))
+                                        .copy(
+                                            alpha =
+                                                if (dark) styleNow.shadowAlpha * .6f
+                                                else styleNow.shadowAlpha
+                                        ),
+                            )
                     },
                     onDrawSurface = { drawRect(surface) },
+                    onDrawFront = {
+                        if (styleNow.border) {
+                            val edge =
+                                styleNow.borderColor?.let { Color(it) }
+                                    ?: Color.White.copy(alpha = .35f)
+                            val line = 1.dp.toPx()
+                            drawRoundRect(
+                                color = edge.copy(alpha = edge.alpha * styleNow.borderAlpha),
+                                topLeft = androidx.compose.ui.geometry.Offset(line / 2, line / 2),
+                                size =
+                                    androidx.compose.ui.geometry.Size(
+                                        size.width - line,
+                                        size.height - line,
+                                    ),
+                                cornerRadius =
+                                    androidx.compose.ui.geometry.CornerRadius(
+                                        IosGlassIntensity.corner(styleNow.corner).toPx()
+                                    ),
+                                style = androidx.compose.ui.graphics.drawscope.Stroke(line),
+                            )
+                        }
+                    },
                 )
             }
             IosGlass.Style.HEADER -> {
                 val surface =
-                    colorResource(R.color.ios_bg)
-                        .copy(
-                            alpha = IosGlassIntensity.opacity(intensity.intValue, .7f, .46f, .94f)
-                        )
+                    styleNow.surfaceColor?.let { Color(it) }
+                        ?: colorResource(R.color.ios_bg)
+                            .copy(alpha = IosGlassIntensity.opacity(intensity, .7f, .46f, .94f))
                 // Only the diffuse background needs filtering. Keep the title at full resolution.
                 positioned
                     .clipToBounds()
@@ -220,8 +309,12 @@ private fun GlassContent(
                         backdrop = backdrop,
                         shape = { RectangleShape },
                         effects = {
-                            vibrancy()
-                            blur(12.dp.toPx() / HEADER_SCALE)
+                            blur(styleNow.blur.dp.toPx() / HEADER_SCALE)
+                            colorControls(
+                                brightness = styleNow.brightness,
+                                contrast = styleNow.contrast,
+                                saturation = styleNow.saturation,
+                            )
                         },
                         highlight = null,
                         shadow = null,
@@ -231,3 +324,4 @@ private fun GlassContent(
         }
     Box(glass)
 }
+

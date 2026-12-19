@@ -4,11 +4,30 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res-auto"
     android:key="ios_glass_settings" android:title="@string/ios_glass_title">
     <com.android.settingslib.widget.UntitledPreferenceCategory>
-        <com.android.settings.ios.IosGlassPreviewPreference
-            android:key="ios_preview"
-            android:selectable="false" />
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="ios_glass_preview"
+            settings:searchable="false" />
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="ios_glass_shape"
+            settings:searchable="false" />
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="ios_glass_refraction"
+            settings:searchable="false" />
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="ios_glass_colors"
+            settings:searchable="false" />
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="ios_glass_light"
+            settings:searchable="false" />
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="ios_glass_shadow"
+            settings:searchable="false" />
+        <com.android.settings.spa.preference.ComposePreference
+            android:key="ios_glass_interaction"
+            settings:searchable="false" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
     <com.android.settings.ios.IosNotePreference
         android:key="ios_glass_note" android:title="@string/ios_glass_hint" />

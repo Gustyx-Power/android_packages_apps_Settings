@@ -7,19 +7,23 @@ package com.android.settings.ios
 
 import android.app.settings.SettingsEnums
 import android.content.Context
-import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.Paint
 import android.os.Bundle
-import android.util.AttributeSet
-import android.view.View
-import android.widget.SeekBar
-import android.widget.TextView
+import android.provider.Settings
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.preference.Preference
-import androidx.preference.PreferenceViewHolder
 import com.android.settings.R
 import com.android.settings.dashboard.DashboardFragment
-import com.android.settingslib.Utils
+import com.android.settings.ios.compose.GlassColorsCard
+import com.android.settings.ios.compose.GlassInteractionCard
+import com.android.settings.ios.compose.GlassLightCard
+import com.android.settings.ios.compose.GlassPreviewCard
+import com.android.settings.ios.compose.GlassRefractionCard
+import com.android.settings.ios.compose.GlassShapeCard
+import com.android.settings.ios.compose.GlassShadowCard
+import com.android.settings.spa.preference.ComposePreference
 
 class IosGlassFragment : DashboardFragment() {
     override fun getLogTag() = "IosGlass"
@@ -28,23 +32,28 @@ class IosGlassFragment : DashboardFragment() {
 
     override fun getPreferenceScreenResId() = R.xml.ios_glass_settings
 
-    private val preview
-        get() = requireNotNull(findPreference<IosGlassPreviewPreference>("ios_preview"))
+    private lateinit var editor: IosGlassEditor
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         super.onCreatePreferences(savedInstanceState, rootKey)
-        preview.reset(
-            savedInstanceState?.getInt(
-                IosGlassIntensity.KEY,
-                IosGlassIntensity.read(requireContext()),
-            ) ?: IosGlassIntensity.read(requireContext())
-        )
+        editor =
+            IosGlassEditor(
+                savedInstanceState?.getString(STYLE_STATE)?.let { GlassStyle.parse(it) }
+                    ?: readStyle(requireContext())
+            )
+        card("ios_glass_preview") { GlassPreviewCard(it) }
+        card("ios_glass_shape") { GlassShapeCard(it) }
+        card("ios_glass_refraction") { GlassRefractionCard(it) }
+        card("ios_glass_colors") { GlassColorsCard(it) }
+        card("ios_glass_light") { GlassLightCard(it) }
+        card("ios_glass_shadow") { GlassShadowCard(it) }
+        card("ios_glass_interaction") { GlassInteractionCard(it) }
         findPreference<Preference>("ios_default")?.setOnPreferenceClickListener {
-            preview.reset(IosGlassIntensity.DEFAULT)
+            editor.style = GlassStyle.Liquid
             true
         }
         findPreference<Preference>("ios_apply")?.setOnPreferenceClickListener {
-            IosGlassIntensity.save(requireContext(), preview.value)
+            save(requireContext(), editor.style)
             finish()
             true
         }
@@ -54,90 +63,45 @@ class IosGlassFragment : DashboardFragment() {
         }
     }
 
+    private fun card(key: String, content: @Composable (IosGlassEditor) -> Unit) {
+        findPreference<ComposePreference>(key)?.setContent { content(editor) }
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
-        outState.putInt(IosGlassIntensity.KEY, preview.value)
+        outState.putString(STYLE_STATE, editor.style.toText())
         super.onSaveInstanceState(outState)
     }
-}
 
-class IosGlassPreviewPreference(context: Context, attrs: AttributeSet) :
-    Preference(context, attrs) {
-    init {
-        layoutResource = R.layout.ios_glass_preview
-    }
+    companion object {
+        private const val STYLE_STATE = "glass_style"
 
-    var value = IosGlassIntensity.DEFAULT
-        private set
-
-    fun reset(percent: Int) {
-        value = percent
-        notifyChanged()
-    }
-
-    override fun onBindViewHolder(holder: PreferenceViewHolder) {
-        super.onBindViewHolder(holder)
-        val bar = holder.findViewById(R.id.ios_glass_slider) as SeekBar
-        val percent = holder.findViewById(R.id.ios_glass_percent) as TextView
-        val preview = holder.findViewById(R.id.ios_glass_preview) as IosGlassPreview
-        fun show(progress: Int) {
-            percent.text = Utils.formatPercentage(progress)
-            preview.intensity = progress
-            preview.invalidate()
+        /** The saved style, or the old intensity as the blur until a style is saved once. */
+        fun readStyle(context: Context): GlassStyle {
+            val text = Settings.Secure.getString(context.contentResolver, GlassStyle.KEY)
+            if (!text.isNullOrBlank()) return GlassStyle.parse(text)
+            return GlassStyle.Liquid.copy(
+                blur = IosGlassIntensity.frost(IosGlassIntensity.read(context))
+            )
         }
-        bar.progress = value
-        show(value)
-        bar.setOnSeekBarChangeListener(
-            object : SeekBar.OnSeekBarChangeListener {
-                override fun onStartTrackingTouch(view: SeekBar) = Unit
 
-                override fun onStopTrackingTouch(view: SeekBar) = Unit
-
-                override fun onProgressChanged(view: SeekBar, progress: Int, fromUser: Boolean) {
-                    if (!fromUser) return
-                    value = progress
-                    show(progress)
-                }
-            }
-        )
+        /** Writes the style and the blur as the old intensity, so older readers stay in step. */
+        fun save(context: Context, style: GlassStyle) {
+            Settings.Secure.putString(context.contentResolver, GlassStyle.KEY, style.toText())
+            IosGlassIntensity.save(context, IosGlassIntensity.intensity(style.blur))
+        }
     }
 }
 
-class IosGlassPreview(context: Context, attrs: AttributeSet) : View(context, attrs) {
-    var intensity = IosGlassIntensity.DEFAULT
-    private val light = IosThemePreview(context, false)
-    private val dark = IosThemePreview(context, true)
-    private val ink = Paint(Paint.ANTI_ALIAS_FLAG)
+/** What the page edits, shared by every card and the preview. */
+class IosGlassEditor(initial: GlassStyle) {
+    var style by mutableStateOf(initial)
+    var picking by mutableStateOf<GlassColorField?>(null)
+}
 
-    override fun onDraw(canvas: Canvas) {
-        val density = resources.displayMetrics.density
-        val w = minOf(width * .44f, 112f * density)
-        for (i in 0..1) {
-            val sample = if (i == 0) light else dark
-            val x = width * (0.25f + i * .5f)
-            sample.setBounds((x - w / 2).toInt(), 0, (x + w / 2).toInt(), height)
-            sample.draw(canvas)
-            ink.color = if (i == 0) Color.WHITE else Color.BLACK
-            ink.alpha = (255 * IosGlassIntensity.opacity(intensity, .7f, .46f, .94f)).toInt()
-            val radius = 14f * density
-            canvas.drawRoundRect(
-                x - w * .42f,
-                12f * density,
-                x + w * .42f,
-                40f * density,
-                radius,
-                radius,
-                ink,
-            )
-            ink.color = if (i == 0) Color.BLACK else Color.WHITE
-            canvas.drawRoundRect(
-                x - w * .2f,
-                24f * density,
-                x + w * .2f,
-                28f * density,
-                radius,
-                radius,
-                ink,
-            )
-        }
-    }
+enum class GlassColorField {
+    TINT,
+    SURFACE,
+    HIGHLIGHT,
+    BORDER,
+    SHADOW,
 }
