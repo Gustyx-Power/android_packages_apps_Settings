@@ -81,6 +81,7 @@ class IosAppearanceFragment : DashboardFragment() {
             )
             ?.isVisible = panels?.isVisible == true
         explainPanels(!requireContext().contentResolver.isDualShadeEnabled())
+        findPreference<Preference>("ios_status_note")?.setTitle(R.string.ios_status_note)
         panels?.setOnPreferenceChangeListener { _, combined ->
             explainPanels(combined as Boolean)
             true

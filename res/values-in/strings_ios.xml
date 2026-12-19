@@ -261,6 +261,8 @@
     <string name="ios_volume_right">Kanan</string>
     <string name="ios_volume_side_note">Volume juga bisa diseret ke sisi lain layar.</string>
     <string name="ios_controls_style">Gaya pusat kontrol</string>
+    <string name="ios_status_style">Gaya status bar</string>
+    <string name="ios_status_note">HenshinOS adalah gaya bawaan sistem ini, iOS menambahkan pil di sekeliling baterai, dan OEM mengikuti tampilan bawaan pabrikan (ColorOS di OPPO). Langsung berlaku pada status bar.</string>
     <string name="ios_controls_note">Gaya HenshinOS tampil di mode Terpisah. Ketuk pensil di pusat kontrol untuk memindahkan blok atau mengubah ukurannya.</string>
     <string name="ios_panel_material">Bahan panel</string>
     <string name="ios_material_solid">Solid</string>

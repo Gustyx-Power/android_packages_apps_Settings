@@ -33,6 +33,17 @@
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
     <PreferenceCategory
+        android:key="ios_status_category"
+        android:title="@string/ios_status_style">
+        <com.android.settings.ios.IosStatusStylePreference
+            android:key="ios_status"
+            android:title="@string/ios_status_style"
+            settings:keywords="@string/keywords_shade_panels" />
+    </PreferenceCategory>
+
+    <com.android.settings.ios.IosNotePreference android:key="ios_status_note" />
+
+    <PreferenceCategory
         android:key="ios_panels_category"
         android:title="@string/shade_panels_title">
         <com.android.settings.ios.IosPanelsPreference

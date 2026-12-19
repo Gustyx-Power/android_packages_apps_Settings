@@ -359,6 +359,11 @@
     <string name="ios_volume_side_note">You can also drag the volume to the other side of the screen.</string>
     <!-- The look of the quick settings -->
     <string name="ios_controls_style">Control center style</string>
+    <string name="ios_status_style">Status bar style</string>
+    <string name="ios_status_henshin" translatable="false">HenshinOS</string>
+    <string name="ios_status_ios" translatable="false">iOS</string>
+    <string name="ios_status_oem" translatable="false">OEM</string>
+    <string name="ios_status_note">HenshinOS is the style of this system, iOS puts a pill around the battery, and OEM follows the stock look of the maker (ColorOS on OPPO). It applies to the status bar at once.</string>
     <string name="ios_controls_henshin" translatable="false">HenshinOS</string>
     <string name="ios_controls_android" translatable="false">Android</string>
     <string name="ios_controls_note">The HenshinOS style appears with separate panels. Tap the pencil in the control center to move blocks or change their size.</string>
